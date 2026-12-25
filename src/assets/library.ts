@@ -2,10 +2,13 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { AssetHandle, AssetLibrary, Quality, Uniforms } from '../core/contracts';
+import pack from '../../tools/pack.json';
 import { getFile, getJson } from './files';
 import { patchBaked } from './bakedLight';
 
-interface Meta { id: string; lods: { file: string; tris: number; bytes: number; /** set in the single-file build, which carries only some levels */ level?: number }[] }
+interface Meta { id: string; lods: { file: string; tris: number; bytes: number; /** set in the single-file build, which carries only some levels */ level?: number; /** hosted build: stored gzipped as file + '.gz' */ gz?: boolean }[] }
+/** Phones start at these detail levels; the same list the single-file build carries. Keeps a ride near 25 MB. */
+const PHONE = pack as Record<string, number[]>;
 /** Metres covered by one repeat of each tiling set; sizes come from public/textures/sets.json when present. */
 type Sets = Record<string, { size: number; normalScale?: number }>;
 
@@ -36,15 +39,15 @@ export function createLibrary(renderer: THREE.WebGLRenderer, u: Uniforms, qualit
     } catch (e) { console.warn('texture set', k, e); } }
     patchBaked(m, u, { baked });
   }
-  async function loadLod(file: string): Promise<THREE.Object3D> {
-    const g = await gltf.parseAsync(await getFile(file), ''); const jobs: Promise<void>[] = [], seen = new Set<THREE.Material>();
+  async function loadLod(file: string, gz?: boolean): Promise<THREE.Object3D> {
+    const g = await gltf.parseAsync(await getFile(file, gz), ''); const jobs: Promise<void>[] = [], seen = new Set<THREE.Material>();
     g.scene.traverse((o) => { const mesh = o as THREE.Mesh; if (!mesh.isMesh) return; mesh.castShadow = mesh.receiveShadow = true; const baked = !!mesh.geometry.getAttribute('color'); for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) if (!seen.has(m)) { seen.add(m); jobs.push(dress(m as THREE.MeshStandardMaterial, baked)); } });
     await Promise.all(jobs); return g.scene;
   }
   const load = (id: string, maxLod = 0): Promise<AssetHandle> => {
     const key = `${id}@${maxLod}`; let h = handles.get(key);
     if (!h) handles.set(key, (h = track((async () => {
-      const m = await meta(id); if (!m) throw new Error(`asset ${id} not built`); const budget = { low: 2.6e6, medium: 3.2e6, high: 7.5e6, ultra: Infinity }[quality().tier]; let from = maxLod; while (from < m.lods.length - 1 && m.lods[from].bytes > budget) from++; const use = m.lods.slice(Math.min(from, m.lods.length - 1)); const got = await Promise.allSettled(use.map((l) => loadLod(l.file))), lods: THREE.Object3D[] = [], tris: number[] = []; got.forEach((g, i) => { if (g.status === 'fulfilled') { /* absolute detail level, 0 = full */ g.value.userData.level = use[i].level ?? m.lods.indexOf(use[i]); lods.push(g.value); tris.push(use[i].tris); } }); if (!lods.length) throw (got[0] as PromiseRejectedResult).reason; return { id, lods, tris, bbox: new THREE.Box3().setFromObject(lods[0]) };
+      const m = await meta(id); if (!m) throw new Error(`asset ${id} not built`); const budget = { low: 2.6e6, medium: 3.2e6, high: 7.5e6, ultra: Infinity }[quality().tier]; const phone = ['low', 'medium'].includes(quality().tier) ? PHONE[id] : undefined; let from = Math.max(maxLod, phone ? Math.max(0, m.lods.findIndex((l, i) => (l.level ?? i) >= phone[0])) : 0); while (from < m.lods.length - 1 && m.lods[from].bytes > budget) from++; const use = m.lods.slice(Math.min(from, m.lods.length - 1)); const got = await Promise.allSettled(use.map((l) => loadLod(l.file, l.gz))), lods: THREE.Object3D[] = [], tris: number[] = []; got.forEach((g, i) => { if (g.status === 'fulfilled') { /* absolute detail level, 0 = full */ g.value.userData.level = use[i].level ?? m.lods.indexOf(use[i]); lods.push(g.value); tris.push(use[i].tris); } }); if (!lods.length) throw (got[0] as PromiseRejectedResult).reason; return { id, lods, tris, bbox: new THREE.Box3().setFromObject(lods[0]) };
     })(), id)));
     return h;
   };

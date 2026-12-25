@@ -9,11 +9,11 @@ function from91(t: string): Uint8Array {
   for (let i = 0; i < t.length; i++) { const c = D91[t.charCodeAt(i)]; if (c === 255) continue; if (v < 0) { v = c; continue; } v += c * 91; b |= v << n; n += (v & 8191) > 88 ? 13 : 14; do { out[o++] = b & 255; b >>= 8; n -= 8; } while (n > 7); v = -1; }
   if (v >= 0) out[o++] = (b | (v << n)) & 255; return out.slice(0, o);
 }
-export async function getFile(path: string): Promise<ArrayBuffer> {
+export async function getFile(path: string, gz = false): Promise<ArrayBuffer> {
   const tag = document.getElementById(`f:${path}`);
   if (tag) { const t = tag.textContent!.trim(), u = tag.dataset.e === '91' ? from91(t) : Uint8Array.from(atob(t), (c) => c.charCodeAt(0)); tag.remove(); keep.set(path, u); }
   const k = keep.get(path); if (k) return tag?.dataset.z || packed.has(path) ? (packed.add(path), new Response(new Blob([k as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : (k.buffer.slice(0) as ArrayBuffer);
-  const r = await fetch(BASE + path); if (!r.ok || (r.headers.get('content-type') ?? '').includes('text/html')) throw new Error(`missing file ${path}`); return r.arrayBuffer();
+  const r = await fetch(BASE + path + (gz ? '.gz' : '')); if (!r.ok || (r.headers.get('content-type') ?? '').includes('text/html')) throw new Error(`missing file ${path}`); return gz ? new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : r.arrayBuffer();
 }
 /** Gzip JSON: `x.json.gz` is inflated in the browser. */
 export async function getJson<T>(path: string): Promise<T> {
