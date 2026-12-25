@@ -1,0 +1,22 @@
+// Water views in the REAL app, one browser: tools/slot.sh node dev/water.shots.mjs <prefix> <q> <w>x<h> "name;s=166450&t=2026-12-25T17:00&eye=ahead,up,right&at=ahead,up,right" ...
+// Without eye the app's own camera (cam=seat|chase|...) is used. Needs the dev server (PORT, default 5173).
+import chromium from '@sparticuz/chromium'; import puppeteer from 'puppeteer-core'; import { existsSync, readFileSync, renameSync } from 'fs';
+// After the list it watches $CMDS (default /tmp/wa/cmd): first line "prefix|reload or keep", then one view per line. Stops after 50 idle seconds or 7 minutes.
+let [prefix, q, size, ...views] = process.argv.slice(2); const cmds = process.env.CMDS ?? '/tmp/wa/cmd'; const [w, h] = size.split('x').map(Number), T0 = Date.now(), log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(0) + 's', ...a);
+const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), headless: 'shell', protocolTimeout: 400000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
+try {
+  const open = async () => {
+  const p = await b.newPage(); await p.evaluateOnNewDocument(() => { window.WebSocket = class { addEventListener() {} send() {} close() {} }; }); await p.setViewport({ width: w, height: h }); p.on('console', (m) => { if (['error', 'warn', 'warning'].includes(m.type())) log(`[${m.type()}]`, m.text().slice(0, 1500)); }); p.on('pageerror', (e) => log('[pageerror]', String(e.stack ?? e).slice(0, 900)));
+  const first = Object.fromEntries(new URLSearchParams(views[0].split(';')[1])); await p.goto(`http://127.0.0.1:${process.env.PORT ?? 5173}/index.html?train=22102&cam=${first.cam ?? 'drone'}&q=${q}&t=${first.t ?? '2026-12-25T17:00'}`, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction('window.__ready===true', { timeout: 300000, polling: 500 }); log('ready');
+  await p.evaluate(() => { const E = window.__khidki.engine, P = (window.__probe = { o: null }); const st = E.sim.state.bind(E.sim); E.sim.state = (n) => { const r = st(n); return P.o?.s !== undefined ? { ...r, s: P.o.s, speed: 0, status: 'halted' } : r; }; E.clock.now = () => P.ms ?? Date.now();
+    E.ready.push({ name: 'probe', update(c) { const o = P.o; if (!o?.eye) return; const f = c.track.frameAt(o.s), at = (a) => c.camera.position.clone().set(f.x - c.origin.x + f.tx * a[0] + f.rx * a[2], f.y - c.origin.y + a[1], f.z - c.origin.z + f.tz * a[0] + f.rz * a[2]); c.camera.fov = o.fov ?? 55; c.camera.updateProjectionMatrix(); c.camera.position.copy(at(o.eye)); c.camera.lookAt(at(o.at)); c.camera.updateMatrixWorld(); c.cameraInside = false; } }); document.getElementById('ui').style.display = 'none'; if (window.__terrain) window.__terrain.fast = true; });
+  return p; };
+  let p = await open(), idle = Date.now(); const run = async () => {
+  for (const v of views) { const [name, qs] = v.split(';'), o = Object.fromEntries(new URLSearchParams(qs)), t = Date.now(); await p.evaluate((o) => { const P = window.__probe, E = window.__khidki.engine; P.ms = Date.parse((o.t ?? '2026-12-25T17:00') + '+05:30'); P.o = { s: +o.s, fov: o.fov ? +o.fov : undefined, eye: o.eye?.split(',').map(Number), at: (o.at ?? '0,0,60').split(',').map(Number) }; if (o.cam) E.setCamera(o.cam); if (o.js) (0, eval)(o.js); }, o);
+    const t1 = Date.now(); let ok = 0; while (Date.now() - t1 < 75000 && ok < 3) { await new Promise((r) => setTimeout(r, 900)); ok = (await p.evaluate(() => (window.__terrain?.pending?.() ?? 0) === 0)) ? ok + 1 : 0; }
+    await p.screenshot({ path: `shots/${prefix}-${name}.png` }); log(name, await p.evaluate(() => { let n = 0, t = 0; window.__khidki.engine.ctx.scene.traverseVisible((m) => { if (m.name?.startsWith('water') && m.isMesh !== false) { n++; t += (m.geometry?.index?.count ?? 0) / 3; } }); return JSON.stringify({ ...window.__stats, waterDraws: n, waterTris: t }); }), Date.now() - t); }
+  };
+  await run(); idle = Date.now();
+  while (Date.now() - idle < 50000 && Date.now() - T0 < 420000) { if (existsSync(cmds)) { renameSync(cmds, cmds + '.run'); const [head, ...L] = readFileSync(cmds + '.run', 'utf8').split('\n').filter(Boolean), [pre, how] = head.split('|'); prefix = pre; views = L; try { if (how === 'reload') { await p.close(); p = await open(); } await run(); } catch (e) { log('fail', String(e).slice(0, 300)); p = await open(); } log('batch done'); idle = Date.now(); } await new Promise((r) => setTimeout(r, 300)); }
+} finally { await b.close(); }

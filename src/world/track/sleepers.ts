@@ -1,0 +1,40 @@
+/** Concrete sleepers with clips, long turnout sleepers, and loose stones, all instanced around the camera. */
+import * as THREE from 'three';
+import type { Ctx } from '../../core/contracts';
+import { mulberry } from '../../core/rng';
+import { bumps, stoneMaterial, type StoneMaps, stonePatch } from './ballast';
+import { bedHeight } from './bed';
+import { bridgeAt, bridgesOf, G, openSky, type Track, tracksIn } from './layout';
+import { InstPool, placeAt, Solid } from './util';
+
+/** Mono-block body lofted along its length: [z, top y, half width top, half width base]. */
+function body(hi: boolean): THREE.BufferGeometry {
+  const st = hi ? [[1.375, -0.216, 0.078, 0.118], [1.33, -0.199, 0.084, 0.125], [1.05, -0.18, 0.078, 0.125], [0.7, -0.18, 0.078, 0.125], [0.42, -0.206, 0.086, 0.115], [0.15, -0.211, 0.088, 0.11]] : [[1.375, -0.205, 0.08, 0.12], [0.7, -0.182, 0.08, 0.125]]; const rows = [...st, ...st.slice().reverse().map(([z, y, a, b]) => [-z, y, a, b])]; const P: number[] = [], I: number[] = [];
+  for (const [z, y, a, b] of rows) for (const [x, h] of [[b, -0.36], [a, y - 0.012], [a - 0.014, y], [-a + 0.014, y], [-a, y - 0.012], [-b, -0.36]]) P.push(x, h, z); const n = 6; for (let i = 0; i < rows.length - 1; i++) for (let k = 0; k < n - 1; k++) { const A = i * n + k; I.push(A, A + n, A + n + 1, A, A + n + 1, A + 1); } for (const e of [0, rows.length - 1]) for (let k = 1; k < n - 1; k++) e ? I.push(e * n, e * n + k + 1, e * n + k) : I.push(0, k, k + 1);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const u = g.toNonIndexed(); u.computeVertexNormals(); return u;
+}
+function clips(S: Solid) { for (const r of [-1, 1]) for (const s of [-1, 1]) for (const o of [-1, 1]) { void s; const z = r * G.railD + o * 0.118, y = -0.15; if (s > 0) continue; S.color('#3a2a22').tube([[-0.05, y, z], [0.04, y, z], [0.078, y + 0.008, z + o * 0.02], [0.05, y + 0.02, z + o * 0.052], [-0.018, y + 0.034, z + o * 0.012], [-0.055, y + 0.022, z - o * 0.04], [-0.01, y + 0.002, z - o * 0.058], [0.036, y, z - o * 0.055]], 0.0102, 26, 6); S.color('#4a3a30').box(0, -0.168, z, 0.09, 0.03, 0.03); } for (const r of [-1, 1]) S.color('#1c1c1e').box(0, -0.175, r * G.railD, 0.14, 0.008, 0.16); }
+
+export class Sleepers {
+  readonly root = new THREE.Group(); private pool = new InstPool('sleepers', 1400); private long = new InstPool('sleepersLong', 240); private stones: InstPool | null = null; private last = NaN; private lastH = 0; private anchor = { x: 0, y: 0, z: 0 }; private uRange = { value: 8 }; private uOcc = { value: 1 }; private m = new THREE.Matrix4(); private far!: THREE.Mesh; private mat: THREE.MeshStandardMaterial;
+  constructor(private ctx: Ctx, maps: StoneMaps) {
+    this.root.userData.world = this.anchor; this.root.name = 'trackInst'; ctx.scene.add(this.root); this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, name: 'TRK_sleeper' });
+    const mat = this.mat, mk = (hi: boolean, c: boolean) => { const S = new Solid().color('#a39a8b').geo(body(hi)); if (c) clips(S); return S.mesh(mat); }; this.far = mk(false, false); this.far.castShadow = false; this.pool.set([mk(true, true), mk(true, false), this.far], [60, 200, 1200]); this.long.set([mk(true, false)], [240]); this.root.add(this.pool.group, this.long.group);
+    if (ctx.quality.tier !== 'low') { const n = ctx.quality.tier === 'ultra' ? 1100 : ctx.quality.tier === 'high' ? 760 : 300, sm = stoneMaterial(ctx, maps, this.uRange, this.uOcc); this.stones = new InstPool('stones', 26, ctx.quality.tier === 'ultra'); const g = [1, 2].map((k) => stonePatch(mulberry(k * 77), n, (d) => bedHeight(d))); this.stones.set(g.map((q) => new THREE.Mesh(q, sm)), [13, 13]); this.root.add(this.stones.group); }
+    // The track kit's sleeper replaces the stand-in for the three nearer steps.
+    ctx.assets.part('track_kit', 'sleeper').then((h) => { this.pool.set([...h.lods, this.far], [60, 110, 260, 1200]); this.kit = true; this.last = NaN; }).catch(() => {});
+  }
+  private kit = false; /** set when the bridge kit is in: its open decks bring their own sleepers */ openDecks = false;
+  ranges() { const q = this.ctx.quality, k = (q.lod0Range / 40) * (q.tier === 'medium' ? 0.75 : 1); return { r0: 5.5 * k, r1: 16 * k, r2: 42 * k, far: q.tier === 'low' ? 70 : q.tier === 'medium' ? 110 : q.tier === 'high' ? 170 : 240, stone: q.tier === 'medium' ? 4 : q.tier === 'high' ? 7 : 12 }; }
+  update(camS: number, camD: number, camH: number) {
+    const ctx = this.ctx, R = this.ranges(); if (Math.abs(camS - this.last) < 1.2 && Math.abs(camH - this.lastH) < 0.5) return; this.last = camS; this.lastH = camH; const f = ctx.track.frameAt(camS); if (Math.hypot(f.x - this.anchor.x, f.z - this.anchor.z) > 400) { this.anchor.x = f.x; this.anchor.y = f.y; this.anchor.z = f.z; }
+    const tr = tracksIn(ctx.route, camS - R.far, camS + R.far), P = this.pool, m = this.m; P.begin(); this.long.begin(); this.stones?.begin(); this.uRange.value = R.stone; this.uOcc.value = openSky(ctx.route, camS);
+    const turn = tr.filter((t) => t.lead); const joined = (t: Track, s: number): number => { for (const l of turn) if (l !== t && s > l.s0 && s < l.s1 && Math.abs(t.d(s) - l.dFrom) < 0.05) { const o = l.d(s) - t.d(s); if (Math.abs(o) > 0.03 && Math.abs(o) < 2.95) return o; } return 0; };
+    const decks = bridgesOf(ctx.route).filter((b) => !b.ballasted && b.s1 > camS - R.far && b.s0 < camS + R.far); for (const t of tr) { const i0 = Math.ceil((Math.max(t.s0, camS - R.far) - 0.3) / 0.6), i1 = Math.floor((Math.min(t.s1, camS + R.far) - 0.3) / 0.6);
+      for (let i = i0; i <= i1; i++) { const s = 0.3 + i * 0.6, d = t.d(s); if (this.openDecks && decks.some((b) => s > b.s0 && s < b.s1)) continue; if (t.lead && Math.abs(d - t.dFrom) < 2.95) continue; const o = joined(t, s), D = Math.hypot(s - camS, Math.max(0, Math.abs(d - camD) - 1.4), camH); if (o) { placeAt(ctx, this.anchor, s, d + o / 2, -0.004, m, { sz: (2.75 + Math.abs(o)) / 2.75 }); this.long.add(0, m); continue; }
+        placeAt(ctx, this.anchor, s, d, 0, m, { slope: t.lead ? (t.d(s + 0.5) - t.d(s - 0.5)) : 0 }); if (this.kit) P.add(D < R.r0 ? 0 : D < R.r1 ? 1 : D < R.r2 ? 2 : 3, m); else P.add(D < R.r0 * 1.5 ? 0 : D < R.r2 ? 1 : 2, m); }
+      if (this.stones && camH < R.stone && !t.lead && Math.abs(t.d(camS) - camD) < R.stone * 0.75 + 1) for (let i = Math.floor((camS - R.stone) / 2.4); i <= Math.floor((camS + R.stone) / 2.4); i++) { const s = i * 2.4; const br = bridgeAt(ctx.route, s + 1.2, 1.5); if (br && !br.ballasted) continue; placeAt(ctx, this.anchor, s, t.d(s), bumps(s, 0) * 0, m); this.stones.add(i & 1, m); } }
+    P.end(); this.long.end(); this.stones?.end();
+  }
+  dispose() { this.pool.dispose(); this.long.dispose(); this.stones?.dispose(); this.ctx.scene.remove(this.root); }
+}

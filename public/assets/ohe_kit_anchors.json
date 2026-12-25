@@ -1,0 +1,115 @@
+{
+ "axes": "glTF: +X along the track, +Y up, +Z right. Metres.",
+ "tris": {
+  "mast": 5248,
+  "mast_lattice": 9992,
+  "cantilever": 17322,
+  "cantilever_b": 17322,
+  "portal_upright": 11702,
+  "portal_beam": 7096,
+  "portal_end": 4408,
+  "drop_arm": 2292,
+  "insulator": 7096,
+  "dropper": 728,
+  "tension_weights": 26692,
+  "sectioning_post": 62254
+ },
+ "anchors": {
+  "mast": {
+   "numberFront": [
+    0,
+    2.4,
+    -0.083
+   ],
+   "numberSize": 0.09,
+   "cantilever": [
+    0,
+    0,
+    0
+   ],
+   "earthWire": [
+    0,
+    7.99,
+    0.27
+   ]
+  },
+  "mast_lattice": {
+   "numberFront": [
+    0,
+    2.4,
+    -0.124
+   ],
+   "numberSize": 0.09
+  },
+  "cantilever": {
+   "contact": [
+    0,
+    5.6,
+    -3.3
+   ],
+   "catenary": [
+    0,
+    7.0,
+    -3.1
+   ]
+  },
+  "cantilever_b": {
+   "contact": [
+    0,
+    5.6,
+    -2.9
+   ],
+   "catenary": [
+    0,
+    7.0,
+    -3.1
+   ]
+  },
+  "portal_upright": {
+   "beamCentreHeight": 8.55,
+   "numberFront": [
+    0,
+    2.4,
+    -0.241
+   ]
+  },
+  "portal_beam": {
+   "length": 2.65,
+   "axis": "across the track, centred, tile every 2.65 m (two per 5.3 m track pitch)",
+   "centreHeight": 8.55
+  },
+  "portal_end": {
+   "note": "knee between an upright and the first beam piece, beam starts at 1.05 m"
+  },
+  "drop_arm": {
+   "note": "mast stub hung under the portal beam; takes a cantilever at the same origin as a mast"
+  },
+  "insulator": {
+   "ends": [
+    -0.42,
+    0.42
+   ],
+   "note": "9 tonne tension insulator, axis along the wire"
+  },
+  "dropper": {
+   "length": 1.0,
+   "note": "from contact wire (0) up to catenary (1); scale along up"
+  },
+  "tension_weights": {
+   "catenary": [
+    2.87,
+    6.59,
+    0
+   ],
+   "contact": [
+    2.87,
+    6.15,
+    0
+   ],
+   "note": "fits a mast at the same origin; line runs to +X"
+  },
+  "sectioning_post": {
+   "note": "origin on local ground, centre of a 5.2 x 7.2 m compound; place about 9 m from the track"
+  }
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 or WAP-5 from Vadodara or Valsad shed",
+   "approx": true
+  },
+  {
+   "label": "EOG1",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B5",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B6",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B7",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B8",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B9",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B10",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B11",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "PC",
+   "kind": "pantry",
+   "asset": "lhb_ac3",
+   "real": "pantry car; AC-3 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "H1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class; AC-2 body and AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A3",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A4",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A5",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "EOG2",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "HCP",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "high capacity parcel van; generator car body used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "tejas",
+ "source": "Order from etrain.info, easemytrip.com and trainman.in, which agree: engine, power car, B1 to B11, pantry, H1, A1 to A5, power car, parcel van. Wikipedia: Tejas LHB rake since 19 July 2021, WAP-7 or WAP-5 of Vadodara or Valsad, 130 km/h; it lists 12 AC-3 coaches. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 21,
+ "reversals": [],
+ "runningDays": "daily",
+ "sources": [
+  "https://etrain.info/train/Mumbai-Rajdhani-12951/schedule",
+  "https://www.easemytrip.com/railways/train-coach/12951/",
+  "https://trainman.in/coach-position/12951",
+  "https://www.ixigo.com/trains/12951",
+  "https://en.wikipedia.org/wiki/Mumbai_Central%E2%80%93New_Delhi_Tejas_Rajdhani_Express"
+ ]
+}

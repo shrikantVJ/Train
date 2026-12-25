@@ -1,0 +1,4 @@
+// Lists nodes and materials of a built interior: node dev/interior.inspect.mjs int_sleeper
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; await MeshoptDecoder.ready;
+const d = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }).read(`public/assets/${process.argv[2]}.lod${process.argv[3] ?? 0}.glb`);
+for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); console.log(n.getName(), 'T', n.getTranslation().map((x) => x.toFixed(2)).join(','), 'S', n.getScale()[0].toFixed(3), m ? m.listPrimitives().map((p) => `${p.getMaterial()?.getName()}:${p.getIndices().getCount() / 3}${p.getAttribute('COLOR_0') ? 'c' : ''}`).join(' ') : '-', n.getParentNode()?.getName() ?? ''); }

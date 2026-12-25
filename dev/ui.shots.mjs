@@ -1,0 +1,25 @@
+// UI screens of the real app in one browser. tools/slot.sh node dev/ui.shots.mjs 412 915 shots/ui2-p home,station,between,train,ride,view,more,seat,stops,settings,photo [port] [dev/ui.html for the quick bench without 3D]
+import chromium from '@sparticuz/chromium'; import puppeteer from 'puppeteer-core';
+const [w, h, pre, list, port = '5173', page = 'index.html'] = process.argv.slice(2), W = +w, H = +h, touch = W < 1000, want = list.split(','), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), headless: 'shell', protocolTimeout: 240000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
+const p = await b.newPage(); await p.setViewport({ width: W, height: H, deviceScaleFactor: 1, isMobile: touch, hasTouch: touch }); p.on('pageerror', (e) => console.log('[pageerror]', String(e.stack ?? e).slice(0, 500))); p.on('console', (m) => { if (m.type() === 'error') console.log('[error]', m.text().slice(0, 300)); });
+const shot = async (n) => { await p.screenshot({ path: `${pre}-${n}.png` }); console.log('saved', n); };
+/** press by visible text or label, in page, so slow frames do not matter */
+const press = (t) => p.evaluate((t) => { const e = [...document.querySelectorAll('#ui button')].filter((x) => x.offsetParent).find((x) => (x.getAttribute('aria-label') ?? '').startsWith(t) || x.textContent.trim().startsWith(t)); if (!e) return console.error('no button', t); e.click(); }, t), type = (sel, v) => p.evaluate((s, v) => { const i = document.querySelector(s); i.focus(); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); }, sel, v);
+const base = `http://127.0.0.1:${port}`, t = 't=2026-12-25T17:35', ride = ['load', 'ride', 'view', 'bay', 'more', 'seat', 'stops', 'onboard', 'settings', 'source', 'credits', 'photo', 'idle'];
+try {
+  if (want.some((x) => !ride.includes(x))) {
+    await p.goto(`${base}/${page}?${t}`, { waitUntil: 'domcontentloaded' }); await p.waitForFunction('document.querySelectorAll("#ui .k-list .k-row").length > 2', { timeout: 60000 }); await wait(4000); if (want.includes('home')) await shot('home');
+    if (want.includes('search')) { await type('#ui .k-find input', 'mdu'); await wait(700); await shot('search'); await type('#ui .k-find input', 'bombay'); await wait(600); await shot('search2'); }
+    if (want.includes('station')) { await type('#ui .k-find input', 'madurai'); await wait(300); await press('Madurai Jn'); await wait(1500); await shot('station'); await press('Back'); }
+    if (want.includes('between')) { await type('#ui .k-find input', ''); await wait(200); await press('Trains between'); await type('#ui .k-pair input', 'mumbai'); await wait(200); await press('Mumbai'); await type('#ui .k-pair input:nth-of-type(2)', 'nagp'); await wait(200); await press('Nagpur'); await wait(600); await shot('between'); await press('Back'); }
+    if (want.includes('train')) { await type('#ui .k-find input', '22102'); await wait(300); await press('Madurai–'); await wait(3500); await shot('train'); await p.evaluate(() => document.querySelector('.k-grip')?.click()); await wait(600); await p.evaluate(() => { document.querySelector('.k-body').scrollTop = 260; }); await wait(300); await shot('train2'); }
+    if (want.includes('other')) { await press('Back'); await type('#ui .k-find input', '12951'); await wait(300); await press('Mumbai Central–'); await wait(3500); await p.evaluate(() => document.querySelector('.k-badge')?.click()); await wait(300); await shot('other'); }
+  }
+  if (want.some((x) => ride.includes(x))) {
+    await p.goto(`${base}/${page}?train=22102&cam=seat&q=low&${t}`, { waitUntil: 'domcontentloaded' }); if (want.includes('load')) { await wait(3500); await shot('load'); }
+    await p.waitForFunction('window.__ready === true', { timeout: 200000, polling: 500 }); await wait(page === 'index.html' ? 9000 : 1500); const wake = () => p.evaluate(() => dispatchEvent(new Event('pointerdown'))); await wake(); await wait(1500); if (want.includes('ride')) await shot('ride');
+    for (const [n, a, sub] of [['view', 'Window seat'], ['bay', 'In the bay'], ['more', 'More'], ['seat', 'More', 'My seat'], ['onboard', 'More', 'I’m on'], ['settings', 'More', 'Picture and'], ['credits', 'More', 'About'], ['stops', 'Stations'], ['source', 'Estimated']]) if (want.includes(n)) { await wake(); await press(a === 'Estimated' && !(await p.$('.k-badge.timetable')) ? 'Another time' : a); await wait(400); if (sub) await press(sub); await wait(900); await shot(n); await press('Close'); }
+    if (want.includes('photo')) { await wake(); await press('Photo'); await wait(500); await press('4:5'); await wait(1200); await shot('photo'); await press('Take the photo'); await wait(5000); await shot('photo2'); await press('Close'); await press('Close photo'); } if (want.includes('idle')) { await wait(7000); await shot('idle'); }
+  }
+} catch (e) { console.log(String(e)); await shot('fail'); } finally { await b.close(); }

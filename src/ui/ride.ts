@@ -1,0 +1,51 @@
+import type { CameraMode, RouteData } from '../core/contracts';
+import { getJson } from '../assets/files';
+import { el, istTime, span } from './dom';
+import { GENERATED, qualityOf, SOURCE } from './honesty';
+import { icon, type IconName } from './icons';
+import type { UIDeps } from './index';
+import { createLoading } from './loading';
+import { photoMode } from './photo';
+import { createRibbon } from './ribbon';
+import { baySheet, dropSync, moreSheet, setSound, sheet, soundOn, sourceSheet, stopsSheet } from './sheets';
+
+const VIEWS: [CameraMode, string, string][] = [['seat', 'Window seat', 'Your own berth'], ['door', 'Open door', 'Wind and the whole train'], ['cab', 'Driver', 'The line ahead'], ['chase', 'Alongside', 'Flying next to it'], ['trackside', 'Trackside', 'Watch it go past'], ['platform', 'Platform', 'At the next station'], ['drone', 'From above', 'The land around'], ['orbit', 'The train', 'Look at each coach']];
+interface Fact { km: number; side: number; title: string; text: string }
+const QUIET = 4500;
+
+/** Ride screen. It fades while you look out of the window and returns on touch. */
+export function createRide(d: UIDeps) {
+  const root = el('div', { hidden: true }), hud = el('div.k-hud'), load = createLoading(), label = el('span.k-over'), name = el('b'), sub = el('span'), badge = el('button.k-badge', { onclick: () => open(sourceSheet) }, el('i'), el('span'), icon('info', 14)), speed = el('b'), cap = el('aside.k-cap', { hidden: true });
+  const ribbon = createRibbon({ seek: (ms) => d.setTime(ms), now: () => d.setTime(null), awake: () => wake() }), open = (f: (x: UIDeps) => HTMLElement | null) => { root.querySelector('.k-back')?.remove(); const s = f(d); if (s) root.append(s); };
+  const tab = (i: IconName, text: string, f: () => void) => el('button', { onclick: f }, icon(i), el('span', {}, text)), viewTab = tab('view', 'View', () => open(viewSheet)), viewName = viewTab.lastElementChild as HTMLElement;
+  const dock = el('nav.k-dock', { ariaLabel: 'Ride' }, viewTab, tab('bay', 'In the bay', () => open(baySheet)), tab('stations', 'Stations', () => open(stopsSheet)), tab('photo', 'Photo', () => shoot()), tab('more', 'More', () => open((x) => moreSheet(x, open, shoot))));
+  hud.append(el('div.k-shade.k-fade'), el('header.k-ridetop.k-fade', {}, el('button.k-ib.k-glass', { onclick: () => d.closeRide(), ariaLabel: 'Back to the map' }, icon('back')), el('div.k-next', {}, label, name, sub), el('div.k-speed', {}, speed, el('span', {}, 'km/h')), badge), el('footer.k-foot', {}, cap, el('div.k-controls.k-fade', {}, ribbon.root, dock))); root.append(hud, load.root); d.root.append(root);
+  let facts: Fact[] = [], shown = -1, closed = -1, lastT = 0, active = false, idle = 0, route: RouteData | null = null, live = true, mode: CameraMode = 'seat', told = '';
+
+  function viewSheet() { const box = sheet('View', '', el('div.k-views', {}, ...VIEWS.map(([m, l, s]) => el(`button.k-soft${m === mode ? '.on' : ''}`, { 'aria-pressed': String(m === mode), onclick: () => { d.setCamera(m); box.remove(); } }, el('b', {}, l), el('span', {}, s))))); return box; }
+  function shoot() { root.querySelector('.k-back')?.remove(); hud.hidden = true; root.append(photoMode(d, () => { hud.hidden = false; wake(); })); }
+  function wake() { idle = performance.now(); hud.classList.remove('idle'); }
+  addEventListener('pointerdown', () => { if (active) wake(); }, true); addEventListener('pointermove', (e) => { if (active && e.pointerType === 'mouse') wake(); }); addEventListener('keydown', () => { if (active) wake(); });
+  const showView = (m: CameraMode) => { mode = m; viewName.textContent = VIEWS.find((v) => v[0] === m)?.[1] ?? 'View'; };
+  d.bus.on('camera', (e) => showView(e.mode)); d.bus.on('time', (e) => { live = e.live; ribbon.live(e.live); shown = -1; }); d.bus.on('loading', (e) => { if (active) load.on(e); });
+
+  function begin(R: RouteData, length: number, timeAt: (s: number) => number) {
+    route = R; facts = []; load.train(R.trainNo, R.stops[0].name.replace(/ (Jn|Junction)$/, ''), R.stops[R.stops.length - 1].name); ribbon.set({ route: R, length, timeAt }); ribbon.live(live);
+    if (qualityOf(R.trainNo) === 'detailed') void getJson<Fact[]>(`data/facts_${R.trainNo}.json`).then((f) => { if (route === R) facts = f; }).catch(() => 0);
+  }
+  function caption(km: number) { const i = facts.findIndex((f) => km > f.km - 0.8 && km < f.km + 1.8); if (i === shown) return; shown = i; cap.hidden = i < 0 || i === closed; if (i < 0) return; const f = facts[i], where = f.side ? `Look ${f.side > 0 ? 'right' : 'left'}` : 'Right here'; cap.replaceChildren(el('div', {}, el('span.k-over', {}, where), el('b', {}, f.title), el('p', {}, f.text)), el('button.k-ib', { ariaLabel: 'Close this note', onclick: () => { closed = i; cap.hidden = true; } }, icon('close', 18))); }
+
+  return {
+    show() { active = true; root.hidden = false; hud.hidden = true; route = null; shown = closed = -1; cap.hidden = true; load.start(); },
+    hide() { active = false; root.hidden = true; dropSync(); root.querySelectorAll('.k-back,.k-photo').forEach((x) => x.remove()); },
+    ready() { hud.hidden = false; load.finish(); setSound(d, soundOn()); wake(); idle += 5000; const no = route?.trainNo ?? d.ride()?.ctx.route.trainNo; if (no && no !== told && qualityOf(no) === 'generated') { told = no; d.bus.emit('toast', { text: GENERATED }); } },
+    update() {
+      if (!active) return; const r = d.ride(), t = performance.now(); if (t - idle > QUIET && !ribbon.dragging && !root.querySelector('.k-back') && !hud.matches(':focus-visible') && !hud.querySelector(':focus-visible')) hud.classList.add('idle');
+      if (!r || t - lastT < 250) return; lastT = t; const c = r.ctx, tr = c.train, R = c.route; if (route !== R) begin(R, c.track.length, (s) => r.sim.timeAt(s)); if (c.cameraMode !== mode) showView(c.cameraMode);
+      const here = R.stops[tr.prev], nx = R.stops[tr.next] ?? R.stops[R.stops.length - 1], in_ = span(tr.etaNextMs - d.now()), at = istTime(tr.etaNextMs);
+      if (tr.status === 'arrived') { label.textContent = 'Arrived'; name.textContent = nx.name; sub.textContent = 'End of the line'; } else if (tr.status === 'scheduled') { label.textContent = 'Not left yet'; name.textContent = R.stops[0].name; sub.textContent = `Leaves at ${istTime(r.sim.runStartMs)}`; } else if (tr.status === 'halted') { label.textContent = 'Stopped at'; name.textContent = here?.name ?? nx.name; sub.textContent = `Then ${nx.name} at ${at}`; } else { label.textContent = 'Next stop'; name.textContent = nx.name; sub.textContent = `${at}, in ${in_}`; }
+      badge.className = `k-badge ${live ? tr.source : 'travel'}`; badge.children[1].textContent = live ? SOURCE[tr.source].short : `Another time, ${istTime(d.now())}`; speed.textContent = String(Math.round(Math.abs(c.speed) * 3.6));
+      if (hud.classList.contains('idle') === false) ribbon.update(c.visualS); caption((c.visualS / c.track.length) * R.stops[R.stops.length - 1].km);
+    },
+  };
+}

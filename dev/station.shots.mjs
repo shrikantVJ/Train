@@ -1,0 +1,10 @@
+// Several looks at the station bench per page load. node dev/station.shots.mjs name "<query>" "eye|at|fov" "eye|at|fov" @ name2 "<query2>" "eye|at" ... [--w 960 --h 600]
+import chromium from '@sparticuz/chromium'; import puppeteer from 'puppeteer-core';
+const a = process.argv.slice(2), o = { w: 960, h: 600, wait: 1500 }; for (let i = a.length - 1; i >= 0; i--) if (a[i].startsWith('--')) { const [k, v] = a.splice(i, 2); o[k.slice(2)] = +v; }
+const sets = []; let cur = []; for (const x of [...a, '@']) if (x === '@') { if (cur.length) sets.push(cur); cur = []; } else cur.push(x);
+const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), headless: 'shell', protocolTimeout: 240000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
+for (const [name, q, ...views] of sets) { const p = await b.newPage(); await p.setViewport({ width: o.w, height: o.h, deviceScaleFactor: 1 }); const seen = new Set(); p.on('console', (m) => { const t = m.text().slice(0, 700); if ((['error', 'warn', 'warning'].includes(m.type()) || t.startsWith('[k]')) && !seen.has(t)) { seen.add(t); console.log(`[${m.type()}]`, t); } }); p.on('pageerror', (e) => console.log('[pageerror]', String(e.stack ?? e).slice(0, 900)));
+try { const t0 = Date.now(); await p.goto(`http://127.0.0.1:5173/dev/station.html?${q}`, { waitUntil: 'domcontentloaded', timeout: 120000 }); await p.waitForFunction('window.__ready === true', { timeout: 200000, polling: 500 }).catch(() => console.log('not ready')); console.log('ready', Date.now() - t0);
+  for (const [i, v] of views.entries()) { const [eye, at, fov] = v.split('|'); await p.evaluate((e, t, f) => { const Q = window.__Q; Q.set('eye', e); Q.set('at', t); Q.set('fov', f ?? '55'); }, eye, at, fov); await new Promise((r) => setTimeout(r, i ? o.wait : o.wait + 1500)); const f = `shots/station-${name}-${i}.png`; await p.screenshot({ path: f }); console.log(f, await p.evaluate('JSON.stringify(window.__stats)')); }
+} catch (e) { console.log('[fail]', name, String(e).slice(0, 300)); } await p.close(); }
+await b.close();

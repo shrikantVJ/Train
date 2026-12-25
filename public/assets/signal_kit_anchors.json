@@ -1,0 +1,63 @@
+{
+ "axes": "glTF: +X along the track, +Y up, +Z right. Metres.",
+ "tris": {
+  "signal_4aspect": 20368,
+  "signal_shunt": 8324,
+  "relay_box": 6188,
+  "level_crossing_gate": 16328,
+  "gate_lodge": 16212,
+  "axle_counter": 5532
+ },
+ "anchors": {
+  "signal_4aspect": {
+   "red": [
+    -0.161,
+    4.26,
+    0
+   ],
+   "yellow": [
+    -0.161,
+    4.66,
+    0
+   ],
+   "green": [
+    -0.161,
+    5.06,
+    0
+   ],
+   "yellow2": [
+    -0.161,
+    5.46,
+    0
+   ],
+   "numberPlate": [
+    -0.087,
+    3.35,
+    0
+   ],
+   "order": "top to bottom yellow2, green, yellow, red"
+  },
+  "signal_shunt": {
+   "note": "stop: lamps a and b lit (horizontal); proceed: a and c lit. Lamp pairing approximate"
+  },
+  "relay_box": {
+   "note": "long side along the track, doors on both long sides"
+  },
+  "level_crossing_gate": {
+   "hinge": [
+    0,
+    1.0,
+    0
+   ],
+   "boomLength": 7.5,
+   "openRadians": 1.45,
+   "note": "road lamps face glTF +Z (Blender -Y): put the gate with +Z towards the oncoming road user"
+  },
+  "gate_lodge": {
+   "note": "porch and door face Blender +Y (glTF -Z); lamp light is baked"
+  },
+  "axle_counter": {
+   "note": "left rail (glTF -Z); ballast hides the cables from about -0.2 down"
+  }
+ }
+}

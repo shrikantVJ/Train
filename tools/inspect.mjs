@@ -1,0 +1,4 @@
+// What each model file spends its bytes on.
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; import fs from 'node:fs'; import zlib from 'node:zlib';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+for (const f of process.argv.slice(2)) { const d = await io.read(f), r = d.getRoot(); let t = 0; for (const x of r.listTextures()) t += x.getImage().byteLength; const b = fs.readFileSync(f); console.log(f.replace('public/assets/', ''), 'nodes', r.listNodes().length, 'mats', r.listMaterials().length, 'tex', (t / 1e6).toFixed(2), 'total', (b.length / 1e6).toFixed(2), 'gz', (zlib.gzipSync(b).length / 1e6).toFixed(2)); }

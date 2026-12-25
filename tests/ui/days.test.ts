@@ -1,0 +1,2 @@
+import fs from 'node:fs'; import zlib from 'node:zlib'; import { expect, it } from 'vitest'; import { Network } from '../../src/data/network'; import { KNOWN_DAYS } from '../../src/sim/runs';
+it('the map and the ride agree on which days 22102 runs', () => { const b = zlib.gunzipSync(fs.readFileSync('public/data/india.bin.gz')), n = new Network(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer), t = n.trains[n.index.get('22102')!]; expect(t.days).toBe(KNOWN_DAYS['22102']); });

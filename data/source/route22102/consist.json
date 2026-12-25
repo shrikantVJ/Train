@@ -1,0 +1,166 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7"
+  },
+  {
+   "label": "SLR",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "LSLRD: guard, luggage and disabled-access coach with 31 to 46 seats",
+   "assetAlt": "lhb_eog",
+   "approx": true
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "board": "GS"
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "board": "GS"
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B7",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "approx": true
+  },
+  {
+   "label": "B6",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B5",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "S9",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S8",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S7",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S6",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S5",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S4",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S3",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "board": "GS"
+  },
+  {
+   "label": "EOG",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car, with luggage space and guard"
+  }
+ ],
+ "livery": "lhb_red_grey",
+ "source": "Order from two sites (etrain.info, easemytrip.com), each listing 22102 and 22101. The two directions are mirror images (etrain leaves out one GN), which fits a rake that is never turned: from Madurai the AC coaches are next to the engine, S1 is near the back. LHB coaches, Kalyan shed WAP-7: Wikipedia. Not certain for today: ixigo and trainman still show S1 at the front for 22102 and six AC-3 coaches; livery is our assumption.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 22,
+ "reversals": [],
+ "sources": [
+  "https://etrain.info/train/22102/schedule",
+  "https://etrain.info/train/Ltt-Mdu-Sf-Exp-22101/schedule",
+  "https://www.easemytrip.com/railways/train-coach/22102/",
+  "https://www.easemytrip.com/railways/train-coach/22101/",
+  "https://trainman.in/train/22102",
+  "https://trainman.in/train/22101",
+  "https://www.ixigo.com/trains/22102",
+  "https://en.wikipedia.org/wiki/Lokmanya_Tilak_Terminus%E2%80%93Madurai_Express",
+  "https://en.wikipedia.org/wiki/LHB_coach",
+  "https://en.wikipedia.org/wiki/WAP7"
+ ]
+}
