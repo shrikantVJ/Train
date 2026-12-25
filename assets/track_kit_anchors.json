@@ -1,0 +1,76 @@
+{
+ "axes": "glTF: +X along the track, +Y up, +Z right. Metres.",
+ "tris": {
+  "sleeper": 3570,
+  "ballast_a": 688,
+  "ballast_b": 722,
+  "ballast_c": 604,
+  "ballast_d": 490,
+  "ballast_patch": 63570,
+  "joint": 1876,
+  "check_rail": 8748,
+  "buffer_stop": 14816,
+  "km_post": 864,
+  "digit_0": 160,
+  "digit_1": 40,
+  "digit_2": 152,
+  "digit_3": 204,
+  "digit_4": 80,
+  "digit_5": 136,
+  "digit_6": 188,
+  "digit_7": 72,
+  "digit_8": 244,
+  "digit_9": 188,
+  "whistle_board": 1376,
+  "gradient_post": 1528,
+  "cable_marker": 2172
+ },
+ "anchors": {
+  "sleeper": {
+   "railSeatLeft": [
+    0,
+    -0.172,
+    -0.874
+   ],
+   "railSeatRight": [
+    0,
+    -0.172,
+    0.874
+   ],
+   "spacing": 0.6
+  },
+  "ballast_patch": {
+   "sleeperX": [
+    -0.3,
+    0.3
+   ],
+   "length": 1.2,
+   "crestHalfWidth": 1.74,
+   "toeHalfWidth": 2.62,
+   "top": -0.2,
+   "base": -0.75
+  },
+  "check_rail": {
+   "length": 6.0,
+   "flangeway": 0.057
+  },
+  "km_post": {
+   "textFront": [
+    -0.047,
+    0.33,
+    0
+   ],
+   "textBack": [
+    0.047,
+    0.33,
+    0
+   ],
+   "textWidth": 0.44,
+   "textHeight": 0.16
+  },
+  "digit_0": {
+   "note": "digits 0-9: 150 mm high, centred, facing -X; turn 180 deg about up for the back face",
+   "advance": 0.114
+  }
+ }
+}
