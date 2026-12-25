@@ -8,6 +8,8 @@ import { GENERATED, qualityOf, timetableNote } from './honesty';
 import { icon } from './icons';
 import type { UIDeps } from './index';
 import { createMap, MAP_CREDITS, type MapView } from './map';
+/** Stands in for the map on a browser without WebGL, so search and timetables still work. */
+const flatMap = (): MapView => ({ show() {}, hide() {}, update() {}, focusTrain: () => Promise.resolve(), clear() {}, setInsets() {}, follow() {}, home() {}, setFilter() {}, flyTo() {}, running: () => 0, ready: Promise.resolve(), dispose() {} });
 import { Directory, type Call, type Place } from './places';
 import { whereNow } from './running';
 import { creditsSheet } from './sheets';
@@ -97,7 +99,7 @@ export function createHome(d: UIDeps) {
     async show() {
       on = true; root.hidden = false;
       if (!map) {
-        map = createMap({ root: host, bus: d.bus, store: d.store, now: d.now, insets: () => (innerWidth < WIDE ? { bottom: Math.min(panel.offsetHeight, innerHeight * 0.62), top: 70 } : { left: panel.offsetWidth + 30, top: 20 }), onSelect: (no) => { if (no) { back = home; void pick(no); } else leave(); }, onStation: (code) => { const p = dir?.byCode(code); if (p) station(p); } });
+        try { map = createMap({ root: host, bus: d.bus, store: d.store, now: d.now, insets: () => (innerWidth < WIDE ? { bottom: Math.min(panel.offsetHeight, innerHeight * 0.62), top: 70 } : { left: panel.offsetWidth + 30, top: 20 }), onSelect: (no) => { if (no) { back = home; void pick(no); } else leave(); }, onStation: (code) => { const p = dir?.byCode(code); if (p) station(p); } }); } catch (e) { console.error('[map]', e); map = flatMap(); d.bus.emit('toast', { text: 'This browser has no 3D graphics, so the map and rides will not show here. Search still works.' }); }
         home(); map.show();
         try { trains = await d.store.trains(); } catch { count.textContent = 'The timetable did not load. Check your connection.'; return; } redraw?.();
         try { net = new Network(await getBytes('data/india.bin.gz')); dir = new Directory(net); redraw?.(); } catch (e) { console.warn('station search is off', e); } return;
