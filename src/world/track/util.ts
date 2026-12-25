@@ -12,7 +12,7 @@ export class Builder {
   quad(a: number, b: number, c: number, d: number) { this.idx.push(a, b, c, a, c, d); }
   build(): THREE.BufferGeometry | null {
     if (!this.idx.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nrm, 3));
-    for (const k in this.extra) g.setAttribute(k, new THREE.Float32BufferAttribute(this.extra[k].data, this.extra[k].size)); g.setIndex(this.count > 65535 ? new THREE.Uint32BufferAttribute(this.idx, 1) : new THREE.Uint16BufferAttribute(this.idx, 1)); g.computeBoundingSphere(); return g;
+    for (const k in this.extra) { const { size, data } = this.extra[k]; /* light and tint are 0..1: a byte each is enough */ g.setAttribute(k, size === 4 && (k === 'color' || k === 'aS') ? new THREE.BufferAttribute(Uint8Array.from(data, (v) => (v <= 0 ? 0 : v >= 1 ? 255 : Math.round(v * 255))), 4, true) : new THREE.Float32BufferAttribute(data, size)); } g.setIndex(this.count > 65535 ? new THREE.Uint32BufferAttribute(this.idx, 1) : new THREE.Uint16BufferAttribute(this.idx, 1)); g.computeBoundingSphere(); return g;
   }
 }
 
@@ -40,27 +40,29 @@ export class Solid {
   mesh(mat: THREE.Material): THREE.Mesh { const m = new THREE.Mesh(this.b.build()!, mat); m.castShadow = m.receiveShadow = true; return m; }
 }
 
+const CASTER = new THREE.MeshBasicMaterial({ name: 'TRK_caster', colorWrite: false, depthWrite: false });
 interface Sub { mesh: THREE.InstancedMesh; local: THREE.Matrix4 | null }
 const _m = new THREE.Matrix4();
 const LEAN = /mast|lattice|upright|mouth|gate|signal|hut|cabin/i;
 /** Instances of one model with LODs, refilled in place. begin(), add(lod, matrix)..., end(). */
 export class InstPool {
   /** phones: only big things throw shadows */ static lean = false;
-  readonly group = new THREE.Group(); private lods: Sub[][] = []; private n: number[] = []; cap: number; lodCount = 0; private caps: number[] = [];
+  readonly group = new THREE.Group(); private lods: Sub[][] = []; private n: number[] = []; private caster: { mesh: THREE.InstancedMesh; n: number } | null = null; cap: number; lodCount = 0; private caps: number[] = [];
   constructor(name: string, cap: number, private shadow = true) { this.group.name = name; this.cap = cap; }
   get ready() { return this.lodCount > 0; }
-  /** caps: per-LOD capacity, so detailed LODs need little memory */
-  set(lods: THREE.Object3D[], caps?: number[], mapMat?: (m: THREE.Material) => THREE.Material) {
+  /** caps: per-LOD capacity, so detailed LODs need little memory. caster: one plain mesh that throws the shadow for the two nearest levels, in one call. */
+  set(lods: THREE.Object3D[], caps?: number[], mapMat?: (m: THREE.Material) => THREE.Material, caster?: THREE.Mesh | null) {
     this.clearMeshes(); this.lodCount = lods.length; this.caps = lods.map((_, i) => caps?.[i] ?? this.cap);
     this.lods = lods.map((o, i) => { const subs: Sub[] = []; o.updateMatrixWorld(true); const inv = o.matrixWorld.clone(); if (o.parent) inv.copy(o.parent.matrixWorld).invert().multiply(o.matrixWorld); void inv;
-      o.traverse((c) => { const m = c as THREE.Mesh; if (!m.isMesh) return; const mat = mapMat ? (Array.isArray(m.material) ? m.material.map(mapMat) : mapMat(m.material)) : m.material; const im = new THREE.InstancedMesh(m.geometry, mat as THREE.Material, this.caps[i]); im.count = 0; im.frustumCulled = false; im.castShadow = this.shadow && i < 2 && (!InstPool.lean || LEAN.test(this.group.name)); im.receiveShadow = true; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); const local = m.matrixWorld.clone(); subs.push({ mesh: im, local: local.equals(new THREE.Matrix4()) ? null : local }); this.group.add(im); }); return subs; });
+      o.traverse((c) => { const m = c as THREE.Mesh; if (!m.isMesh) return; const mat = mapMat ? (Array.isArray(m.material) ? m.material.map(mapMat) : mapMat(m.material)) : m.material; const im = new THREE.InstancedMesh(m.geometry, mat as THREE.Material, this.caps[i]); im.count = 0; im.frustumCulled = false; im.castShadow = !caster && this.shadow && i < 2 && (!InstPool.lean || LEAN.test(this.group.name)); im.receiveShadow = true; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); const local = m.matrixWorld.clone(); subs.push({ mesh: im, local: local.equals(new THREE.Matrix4()) ? null : local }); this.group.add(im); }); return subs; });
     this.n = lods.map(() => 0);
+    if (caster && this.shadow && (!InstPool.lean || LEAN.test(this.group.name))) { const c = { mesh: new THREE.InstancedMesh(caster.geometry, CASTER, this.caps[0] + (this.caps[1] ?? 0)), n: 0 }, im = c.mesh; im.frustumCulled = false; im.castShadow = true; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.count = 0; im.onBeforeRender = () => { im.count = 0; }; im.onAfterRender = im.onBeforeShadow = () => { im.count = c.n; }; this.caster = c; this.group.add(im); }
   }
   setHandle(h: AssetHandle, caps?: number[], mapMat?: (m: THREE.Material) => THREE.Material) { this.set(h.lods, caps, mapMat); }
-  begin() { this.n.fill(0); }
-  add(lod: number, m: THREE.Matrix4) { if (!this.lodCount) return; const l = lod >= this.lodCount ? this.lodCount - 1 : lod, i = this.n[l]; if (i >= this.caps[l]) return; this.n[l]++; for (const s of this.lods[l]) { if (s.local) { _m.multiplyMatrices(m, s.local); _m.toArray(s.mesh.instanceMatrix.array as Float32Array, i * 16); } else m.toArray(s.mesh.instanceMatrix.array as Float32Array, i * 16); } }
-  end() { this.lods.forEach((subs, l) => { for (const s of subs) { s.mesh.count = this.n[l]; s.mesh.visible = this.n[l] > 0; if (this.n[l]) { s.mesh.instanceMatrix.clearUpdateRanges(); s.mesh.instanceMatrix.addUpdateRange(0, this.n[l] * 16); s.mesh.instanceMatrix.needsUpdate = true; } } }); }
-  private clearMeshes() { for (const l of this.lods) for (const s of l) { this.group.remove(s.mesh); s.mesh.dispose(); } this.lods = []; this.lodCount = 0; }
+  begin() { this.n.fill(0); if (this.caster) this.caster.n = 0; }
+  add(lod: number, m: THREE.Matrix4) { if (!this.lodCount) return; const l = lod >= this.lodCount ? this.lodCount - 1 : lod, i = this.n[l]; if (i >= this.caps[l]) return; this.n[l]++; if (l < 2 && this.caster) m.toArray(this.caster.mesh.instanceMatrix.array as Float32Array, this.caster.n++ * 16); for (const s of this.lods[l]) { if (s.local) { _m.multiplyMatrices(m, s.local); _m.toArray(s.mesh.instanceMatrix.array as Float32Array, i * 16); } else m.toArray(s.mesh.instanceMatrix.array as Float32Array, i * 16); } }
+  end() { const c = this.caster; if (c) { c.mesh.count = c.n; c.mesh.visible = c.n > 0; if (c.n) { c.mesh.instanceMatrix.clearUpdateRanges(); c.mesh.instanceMatrix.addUpdateRange(0, c.n * 16); c.mesh.instanceMatrix.needsUpdate = true; } } this.lods.forEach((subs, l) => { for (const s of subs) { s.mesh.count = this.n[l]; s.mesh.visible = this.n[l] > 0; if (this.n[l]) { s.mesh.instanceMatrix.clearUpdateRanges(); s.mesh.instanceMatrix.addUpdateRange(0, this.n[l] * 16); s.mesh.instanceMatrix.needsUpdate = true; } } }); }
+  private clearMeshes() { if (this.caster) { this.group.remove(this.caster.mesh); this.caster.mesh.dispose(); this.caster = null; } for (const l of this.lods) for (const s of l) { this.group.remove(s.mesh); s.mesh.dispose(); } this.lods = []; this.lodCount = 0; }
   dispose() { this.clearMeshes(); }
 }
 

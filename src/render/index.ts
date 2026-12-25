@@ -4,12 +4,12 @@
  * Low tier runs scene → small glow → the same final pass, so colour never shifts between tiers.
  */
 import * as THREE from 'three';
-import type { CameraMode, Ctx, Quality, TrackFrame } from '../core/contracts'; import { clamp, damp, smooth } from '../core/rng';
+import type { CameraMode, Ctx, Quality, TrackFrame } from '../core/contracts'; import { clamp, damp, lerp, smooth } from '../core/rng';
 import { VERT } from './shaders/common'; import { AO, AO_BLUR } from './shaders/ao'; import { DOWN, UP } from './shaders/bloom'; import { FOCUS, GATHER, PREP } from './shaders/lens'; import { SHAFTS_A, SHAFTS_B } from './shaders/shafts'; import { FINAL } from './shaders/final';
 import { createGrade, gradeFor } from './grade'; import { Governor, GpuTimer } from './governor';
 
 /** Switches for test pages and settings; every one defaults to on. */
-export interface Effects { ao: boolean; bloom: boolean; dof: boolean; motion: boolean; shafts: boolean; grade: boolean; vignette: boolean; grain: boolean; dither: boolean; aa: boolean; rain: boolean; sharpen: boolean }
+export interface Effects { ao: boolean; bloom: boolean; dof: boolean; motion: boolean; shafts: boolean; grade: boolean; vignette: boolean; grain: boolean; dither: boolean; aa: boolean; rain: boolean; sharpen: boolean; /** automatic exposure, whole picture and local */ meter: boolean }
 export interface RenderPipeline { render(ctx: Ctx): void; resize(w: number, h: number): void; setQuality(ctx: Ctx): void; dispose(): void; readonly fx: Effects; readonly governor: Governor }
 
 type U = Record<string, THREE.IUniform>;
@@ -25,7 +25,7 @@ export function createRenderPipeline(ctx: Ctx): RenderPipeline {
   const saved = { cs: r.outputColorSpace, tm: r.toneMapping, ar: r.info.autoReset }; r.toneMapping = THREE.NoToneMapping; r.info.autoReset = false; if (hdr) r.outputColorSpace = THREE.LinearSRGBColorSpace; // same shader programs on and off screen
   const query = new URLSearchParams(location.search), dbg = gl.getExtension('WEBGL_debug_renderer_info'), software = /swiftshader|llvmpipe|software/i.test(dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '');
   const governor = new Governor(ctx.bus, ctx.quality.tier, software, query.has('q')), perf = governor.perf; (window as never as Record<string, unknown>).__perf = perf; let timer = new GpuTimer(gl);
-  const fx: Effects = { ao: true, bloom: true, dof: true, motion: true, shafts: true, grade: true, vignette: true, grain: true, dither: true, aa: true, rain: true, sharpen: true }; (query.get('fxoff') ?? '').split(',').forEach((k) => { if (k in fx) fx[k as keyof Effects] = false; });
+  const fx: Effects = { ao: true, bloom: true, dof: true, motion: true, shafts: true, grade: true, vignette: true, grain: true, dither: true, aa: true, rain: true, sharpen: true, meter: true }; (query.get('fxoff') ?? '').split(',').forEach((k) => { if (k in fx) fx[k as keyof Effects] = false; });
 
   // ---------- full-screen drawing ----------
   const tri = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3))), quad = new THREE.Scene(), flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); tri.frustumCulled = false; quad.add(tri); quad.matrixWorldAutoUpdate = false;
@@ -43,7 +43,7 @@ export function createRenderPipeline(ctx: Ctx): RenderPipeline {
   const gather = new Pass(GATHER, { tColor: T(), tInfo: T(), uTexel: v2(), uMaxCoc: V() }, { VTAPS: 10, DTAPS: 24 });
   const downFirst = new Pass(DOWN, { tSrc: T(), uTexel: v2(), uExposure: s.exposure }, { FIRST: 1 }), down = new Pass(DOWN, { tSrc: T(), uTexel: v2(), uExposure: s.exposure }), up = new Pass(UP, { tSrc: T(), uTexel: v2(), uSpread: V(0.7) }, {}, true);
   const shA = new Pass(SHAFTS_A, { tDepth: s.tDepth, tBright: T(), uLight: s.light, uAspect: s.aspect, uExposure: s.exposure, uFrame: V(), uProj: s.proj, uDepth: s.depth }), shB = new Pass(SHAFTS_B, { tSrc: T(), uLight: s.light, uAspect: s.aspect });
-  const final = new Pass(FINAL, { tScene: s.tScene, tLens: T(), tAo: s.tAo, tBloom: T(), tShafts: T(), tDepth: s.tDepth, uProj: s.proj, uDepth: s.depth, uFull: s.full, uOut: v2(), uExposure: s.exposure, uBloom: V(), uShaft: V(), uAoAmount: s.aoAmount, uVignette: V(), uGrain: V(), uDither: V(1), uSharpen: V(), uRain: V(), uTime: V(), uAspect: s.aspect, uEdge: V(0.12), uFrame: { value: 0 }, uShaftColor: v3(), uWhite: v3(), uShadow: v3(), uHigh: v3(), uFloor: v3(), uLook: v2() });
+  const final = new Pass(FINAL, { tScene: s.tScene, tLens: T(), tAo: s.tAo, tBloom: T(), tShafts: T(), tLocal: T(), uLocal: V(), tDepth: s.tDepth, uProj: s.proj, uDepth: s.depth, uFull: s.full, uOut: v2(), uExposure: s.exposure, uTrim: V(1), uBloom: V(), uShaft: V(), uAoAmount: s.aoAmount, uVignette: V(), uGrain: V(), uDither: V(1), uSharpen: V(), uRain: V(), uTime: V(), uAspect: s.aspect, uEdge: V(0.12), uFrame: { value: 0 }, uShaftColor: v3(), uWhite: v3(), uShadow: v3(), uHigh: v3(), uFloor: v3(), uLook: v2(), uDim: V(1) });
   const passes = [ao, aoBlur, focus, prep, gather, downFirst, down, up, shA, shB, final];
 
   // ---------- targets ----------
@@ -79,6 +79,15 @@ export function createRenderPipeline(ctx: Ctx): RenderPipeline {
     if (sun) col.set(e.sunColor.r, e.sunColor.g, e.sunColor.b).multiplyScalar(0.21 * smooth(0, 2, e.sunIntensity)); else col.set(0.62, 0.72, 0.95).multiplyScalar(0.09 * smooth(0, 0.1, e.moonIntensity)); return k;
   }
 
+  // ---------- metering ----------
+  /** The smallest glow level is a thumbnail of the picture: read it back without stalling a few times a second and trim exposure like a phone does. */
+  const meter = { trim: 0, want: 0, wait: 0, busy: false, ok: true, buf: new Uint16Array(0) };
+  function measure(c: Ctx) {
+    const cut = c.dt === 0; meter.trim += (meter.want - meter.trim) * (cut ? 1 : damp(meter.want < meter.trim ? 2.2 : 1.1, Math.max(c.dt, 0.001))); const t = bloomT[bloomT.length - 1]; if (!meter.ok || meter.busy || !t || --meter.wait > 0) return; meter.wait = 9; meter.busy = true;
+    const w = t.width, h = t.height, X = s.exposure.value, night = Math.max(clamp(c.env.night, 0, 1), c.env.inTunnel), inside = c.cameraInside; if (meter.buf.length !== w * h * 4) meter.buf = new Uint16Array(w * h * 4);
+    r.readRenderTargetPixelsAsync(t, 0, 0, w, h, meter.buf).then(() => { let sum = 0, W = 0; const b = meter.buf, f = THREE.DataUtils.fromHalfFloat; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = (y * w + x) * 4, u = (x + 0.5) / w - 0.5, v = (y + 0.5) / h - 0.5, q = 1.3 - 2 * (u * u + v * v); sum += q * Math.log2(Math.max(0, f(b[k]) * 0.2126 + f(b[k + 1]) * 0.7152 + f(b[k + 2]) * 0.0722) * X + 0.004); W += q; }
+      const m = sum / W; if (Number.isFinite(m)) meter.want = clamp((-2.05 - (inside ? 1.5 : 2.2) * night - m) * 0.6, -0.7, 0.85 - (inside ? 0.15 : 0.45) * night); (perf as unknown as Record<string, number>).meter = +m.toFixed(2); }).catch(() => { meter.ok = false; meter.want = 0; }).finally(() => { meter.busy = false; });
+  }
   function render(c: Ctx) {
     if (lost) return; const now = performance.now(); if (governor.frame(now)) build(); perf.passes.length = 0; r.info.reset(); frame = (frame + 1) % 65536; timer.begin(); s.exposure.value = Math.max(1e-3, c.env.exposure);
     if (!sceneT) { r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = c.env.exposure; r.setRenderTarget(null); r.render(c.scene, c.camera); timer.end(); return; } // no float targets on this device
@@ -100,12 +109,14 @@ export function createRenderPipeline(ctx: Ctx): RenderPipeline {
     const g = fx.grade ? gradeFor(c.env, grade) : null, useBloom = bloomT.length > 1 && fx.bloom;
     if (useBloom) {
       let src: THREE.Texture = sceneT.texture, sw = fw, sh = fh; bloomT.forEach((t, i) => { const p = i ? down : downFirst; p.u.tSrc.value = src; const k = i === 0 && q.tier === 'low' ? 1.6 : 1; (p.u.uTexel.value as THREE.Vector2).set(k / sw, k / sh); draw(p, t); src = t.texture; sw = t.width; sh = t.height; }); r.autoClear = false;
-      for (let i = bloomT.length - 1; i > 0; i--) { up.u.tSrc.value = bloomT[i].texture; (up.u.uTexel.value as THREE.Vector2).set(1 / bloomT[i].width, 1 / bloomT[i].height); up.u.uSpread.value = i > 4 ? 0.6 : 0.7 + 0.1 * clamp(c.env.night, 0, 1); draw(up, bloomT[i - 1]); } r.autoClear = true; perf.passes.push('bloom'); u.tBloom.value = bloomT[0].texture;
+      for (let i = bloomT.length - 1; i > 0; i--) { up.u.tSrc.value = bloomT[i].texture; (up.u.uTexel.value as THREE.Vector2).set(1 / bloomT[i].width, 1 / bloomT[i].height); up.u.uSpread.value = i > 4 ? 0.6 : 0.7 + 0.1 * clamp(c.env.night, 0, 1); draw(up, bloomT[i - 1]); } r.autoClear = true; perf.passes.push('bloom'); u.tBloom.value = bloomT[0].texture; u.tLocal.value = bloomT[Math.min(q.tier === 'low' ? 2 : 3, bloomT.length - 1)].texture; if (fx.meter) measure(c); else meter.trim = 0;
     } else u.tBloom.value = black;
     // shafts
     const sk = shT.length && fx.shafts ? light(c) : 0; if (sk > 0.01) { shA.u.tBright.value = useBloom ? bloomT[Math.min(2, bloomT.length - 1)].texture : sceneT.texture; draw(shA, shT[0]); shB.u.tSrc.value = shT[0].texture; draw(shB, shT[1], 'shafts'); u.tShafts.value = shT[1].texture; } else u.tShafts.value = black; u.uShaft.value = sk;
     // final
+    if (useBloom && fx.meter) { { const n = clamp(c.env.night, 0, 1); u.uLocal.value = lerp(0.18, 0.12, n) + (c.cameraInside ? 0 : 0.5 * n * (1 - n)); } final.u.uTrim.value = Math.pow(2, meter.trim); } else { u.uLocal.value = 0; final.u.uTrim.value = 1; }
     u.uBloom.value = useBloom ? g?.bloom ?? 0.05 : 0; u.uVignette.value = fx.vignette ? g?.vignette ?? 0.3 : 0; u.uGrain.value = P.grain && fx.grain ? g?.grain ?? 0.03 : 0; u.uDither.value = fx.dither ? 1 : 0; u.uSharpen.value = fx.sharpen ? (governor.scale < 0.97 ? 0.14 : q.tier === 'low' ? 0.04 : 0.06) : 0; u.uRain.value = fx.rain && !inside ? smooth(0.05, 0.8, c.env.rain) : 0; u.uTime.value = c.time % 3600; u.uFrame.value = frame; (u.uEdge as { value: number }).value = !fx.aa ? 1e3 : sceneT.samples ? 0.2 : 0.125;
+    u.uDim.value = 1 - (inside ? 0.1 : 0.42) * smooth(0.3, 1, c.env.night);
     if (g) { (u.uWhite.value as THREE.Vector3).copy(g.white); (u.uShadow.value as THREE.Vector3).copy(g.shadow); (u.uHigh.value as THREE.Vector3).copy(g.high); (u.uFloor.value as THREE.Vector3).copy(g.floor); (u.uLook.value as THREE.Vector2).set(g.contrast, g.saturation); } else { (u.uWhite.value as THREE.Vector3).set(1, 1, 1); (u.uShadow.value as THREE.Vector3).set(0, 0, 0); (u.uHigh.value as THREE.Vector3).set(0, 0, 0); (u.uFloor.value as THREE.Vector3).set(0, 0, 0); (u.uLook.value as THREE.Vector2).set(1, 1); }
     draw(final, null, 'final'); timer.end(); perf.gpuMs = +timer.ms.toFixed(2); perf.calls = r.info.render.calls; perf.tris = r.info.render.triangles; const t0 = document.timeline?.currentTime as number | null; const cpu = t0 ? performance.now() - t0 : 0; if (cpu > 0 && cpu < 250) perf.cpuMs = +(perf.cpuMs + (cpu - perf.cpuMs) * 0.1).toFixed(2);
   }

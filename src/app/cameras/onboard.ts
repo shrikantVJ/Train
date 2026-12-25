@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import type { Ctx } from '../../core/contracts';
 import { clamp, damp, lerp, smooth } from '../../core/rng';
-import { LHB, LOCO, vehicleFrame } from './railway';
+import { LHB, LOCO, cabOf, doorXOf, vehicleFrame } from './railway';
 import { Look, RAD, Spring, lookAlong, wander, yawPitch } from './motion';
 import type { Pose, Rig, RigFrame } from './types';
+import { defaultSeat, doorView, isSeatInterior, seatAtBay, seatCount, seatView } from '../../world/interior/seats';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), QL = new THREE.Quaternion(), D = new THREE.Vector3(), P = new THREE.Vector3(), S1 = new THREE.Vector3();
 
@@ -37,7 +38,7 @@ abstract class Onboard implements Rig {
 }
 
 /** Where a numbered berth puts your head. Bay order as in LHB coaches: 1-3 facing 4-6 on the left, 7 and 8 along the right. */
-interface Berth { bay: number; side: -1 | 1; facing: -1 | 1; x: number; y: number; z: number; lying: boolean }
+interface Berth { bay: number; side: -1 | 1; facing: -1 | 1; x: number; y: number; z: number; lying: boolean; /** first look from straight ahead, degrees */ look?: number }
 function berth(n: number, bays: number, bay0: number): Berth {
   const i = clamp(Math.floor((n - 1) / 8), 0, bays - 1), k = ((n - 1) % 8) + 1, c = bay0 + i * LHB.bay, fl = LHB.floor;
   if (k === 7) return { bay: i, side: 1, facing: 1, x: c - 0.5, y: fl + 1.19, z: 1.0, lying: false };
@@ -52,17 +53,17 @@ export class SeatRig extends Onboard {
   enter(f: RigFrame) { this.resolve(f.ctx); this.snap(); this.standing = false; this.up.set(0); this.walkX = this.vx = 0; this.lean.set(0); this.placed = false; this.frameUp(f); }
   /** "S5-33", "S5", 33, "bay:6" or "side:L", as the interior system reads them. */
   choose(ctx: Ctx, v: string | number | boolean | undefined): boolean {
-    const w = /^\s*(bay|side)?[:= ]?\s*(\d+|[LR])\s*$/i.exec(String(v ?? '')); if (w && (w[1] || /[LR]/i.test(w[2]))) { const right = this.b.side > 0, bay = this.b.bay; this.number = w[1]?.toLowerCase() === 'bay' ? (clamp(+w[2], 1, 10) - 1) * 8 + (right ? 7 : 1) : bay * 8 + (/R/i.test(w[2]) ? 7 : 1); this.chosen = true; this.resolve(ctx); return true; }
-    const m = /^\s*([A-Za-z]+\d*)?\s*[-\s/]?\s*(\d+)?\s*$/.exec(String(v ?? '')); if (!m || (!m[1] && !m[2])) return false; if (m[1] && /[A-Za-z]/.test(m[1])) { const l = m[1].toUpperCase(); if (!ctx.route.consist.coaches.some((c) => c.label.toUpperCase() === l)) return false; this.label = l; } if (m[2]) this.number = clamp(+m[2], 1, 80); this.chosen = true; this.resolve(ctx); return true;
+    const w = /^\s*(bay|side)?[:= ]?\s*(\d+|[LR])\s*$/i.exec(String(v ?? '')); if (w && (w[1] || /[LR]/i.test(w[2]))) { const right = this.b.side > 0, bay = this.b.bay; const own = ctx.route.consist.coaches[this.index]?.interior; if (isSeatInterior(own)) this.number = seatAtBay(own, w[1]?.toLowerCase() === 'bay' ? +w[2] : bay + 1, w[1]?.toLowerCase() === 'bay' ? this.b.side : /R/i.test(w[2]) ? 1 : -1); else this.number = w[1]?.toLowerCase() === 'bay' ? (clamp(+w[2], 1, 10) - 1) * 8 + (right ? 7 : 1) : bay * 8 + (/R/i.test(w[2]) ? 7 : 1); this.chosen = true; this.resolve(ctx); return true; }
+    const m = /^\s*([A-Za-z]+\d*)?\s*[-\s/]?\s*(\d+)?\s*$/.exec(String(v ?? '')); if (!m || (!m[1] && !m[2])) return false; if (m[1] && /[A-Za-z]/.test(m[1])) { const l = m[1].toUpperCase(); if (!ctx.route.consist.coaches.some((c) => c.label.toUpperCase() === l)) return false; this.label = l; } if (m[2]) this.number = clamp(+m[2], 1, 90); this.chosen = true; this.resolve(ctx); return true;
   }
   resolve(ctx: Ctx) {
     const c = ctx.route.consist.coaches; let i = c.findIndex((q) => q.label.toUpperCase() === this.label); if (i < 0 || (!this.chosen && c[i].kind === 'loco')) { const s = c.map((q, k) => [q, k] as const).filter(([q]) => q.interior || q.kind === 'sleeper'); i = (s[Math.floor(s.length / 2)] ?? [null, Math.min(1, c.length - 1)])[1]; if (c[i]) this.label = c[i].label.toUpperCase(); }
-    this.index = Math.max(0, i); const ac = c[this.index]?.interior === 'int_ac3'; this.b = ac ? berth(Math.min(this.number, 72), 9, -7.2) : berth(this.number, 10, LHB.bay0); this.out.set(0, 0.06, this.b.side);
+    this.index = Math.max(0, i); const own = c[this.index]?.interior, ac = own === 'int_ac3'; if (isSeatInterior(own)) { if (!this.chosen || this.number > seatCount(own)) this.number = defaultSeat(own); const v = seatView(own, this.number); this.b = { bay: v.bay - 1, side: v.side, facing: v.facing, x: v.x, y: v.y, z: v.z, lying: false, look: v.look }; } else this.b = ac ? berth(Math.min(this.number, 72), 9, -7.2) : berth(this.number, 10, LHB.bay0); this.out.set(0, 0.06, this.b.side);
   }
   /** First look: past the window frame, the land running toward you. */
   frameUp(f: RigFrame) { const v = this.view(f.tall); this.look.set(v.yaw, v.pitch, lerp(60, 72, f.tall)); }
   /** Upper berths have no window of their own: from up there you look down across the bay to the far windows. */
-  private view(tall: number) { const { side, facing, lying } = this.b, off = (lying ? -34 : lerp(48, 39, tall)) * RAD; return { yaw: facing > 0 ? side * off : side * (Math.PI - off), pitch: lying ? -0.42 : -0.045 }; }
+  private view(tall: number) { const { side, facing, lying, look } = this.b, off = (lying ? -34 : look !== undefined ? look + 24 * tall : lerp(48, 39, tall)) * RAD; return { yaw: facing > 0 ? side * off : side * (Math.PI - off), pitch: lying ? -0.42 : -0.045 }; }
   toggleStand() { this.standing = !this.standing; if (!this.standing) { this.vx = 0; const v = this.view(this.tall); this.look.glide(v.yaw, v.pitch); } else this.look.glide(this.b.facing > 0 ? this.b.side * 0.07 : this.b.side * (Math.PI - 0.07), -0.1); }
   private tall = 0;
   get stands() { return this.standing; }
@@ -89,7 +90,7 @@ export class DoorRig extends Onboard {
   aim(f: RigFrame) { if (f.input.doubleTap) this.swap(); this.cross.to(this.side, f.dt); this.out.set(0, 0.08, this.side); const a = -0.75, b = 3.35; this.look.update(f.dt, f.input, this.side > 0 ? { yaw0: a, yaw1: b, pitch0: -1.2, pitch1: 0.9 } : { yaw0: -b, yaw1: -a, pitch0: -1.2, pitch1: 0.9 }, this.gyro.yaw, this.gyro.pitch); }
   protected eye(f: RigFrame, o: THREE.Vector3) {
     const y = this.look.y * this.side, out = Math.sin(y); // lean out to see along the train, step back in when looking inside
-    const L = this.lean.to(smooth(-0.45, 0.1, out) * (0.62 + 0.38 * Math.abs(Math.cos(y))), f.dt), c = this.cross.x; o.set(LHB.doorX - 0.02 - 0.1 * Math.cos(y) * L, LHB.floor + 1.5, c * lerp(1.12, 1.76, L)); this.near = 0.04; return o;
+    const L = this.lean.to(smooth(-0.45, 0.1, out) * (0.62 + 0.38 * Math.abs(Math.cos(y))), f.dt), c = this.cross.x; o.set(doorXOf(f.ctx.route.consist.coaches[this.index]) - 0.02 - 0.1 * Math.cos(y) * L, LHB.floor + 1.5, c * lerp(1.12, 1.76, L)); const own = f.ctx.route.consist.coaches[this.index]?.interior; if (own === 'int_emu') { const d = doorView(own, this.side); o.x = d.x - 0.1 * Math.cos(y) * L; o.y = d.y; o.z = c * lerp(1.4, d.wall + 0.215, L); } this.near = 0.04; return o;
   }
   protected shake(f: RigFrame, t: { yaw: number; pitch: number; roll: number }, p: THREE.Vector3) {
     const v = clamp(f.ctx.speed / 30, 0, 1.2), T = f.ctx.time, gust = (0.55 + 0.45 * wander(T * 0.9, 21)) * v * v * this.lean.x * (f.opt.reducedMotion ? 0.12 : 1); // wind in the face: quick flutter that comes in gusts
@@ -102,5 +103,5 @@ export class CabRig extends Onboard {
   readonly mode = 'cab'; out = new THREE.Vector3(0.6, 0.5, -0.8); protected neck = 0.45; protected loose = 0.7; private side = -1; private cross = new Spring(-LOCO.seatZ, 4);
   enter(f: RigFrame) { this.index = Math.max(0, f.ctx.route.consist.coaches.findIndex((c) => c.kind === 'loco')); this.snap(); this.cross.set(this.side * LOCO.seatZ); this.look.set(0.015 * -this.side, -0.07, lerp(56, 68, f.tall)); }
   aim(f: RigFrame) { if (f.input.doubleTap) this.side = -this.side; this.look.update(f.dt, f.input, { yaw0: -2.0, yaw1: 2.0, pitch0: -0.8, pitch1: 0.6 }, this.gyro.yaw, this.gyro.pitch); }
-  protected eye(f: RigFrame, o: THREE.Vector3) { this.near = 0.05; return o.set(LOCO.cabX, f.ctx.route.consist.coaches[this.index]?.asset === 'wdp4d' ? 3.1 : LOCO.eyeY, this.cross.to(this.side * LOCO.seatZ, f.dt)); }
+  protected eye(f: RigFrame, o: THREE.Vector3) { this.near = 0.05; const c = cabOf(f.ctx.route.consist.coaches[this.index]); return o.set(c.x, c.y, this.cross.to(this.side * LOCO.seatZ, f.dt)); }
 }

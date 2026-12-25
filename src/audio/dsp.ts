@@ -31,7 +31,18 @@ export function struck(rate: number, len: number, modes: [number, number, number
 }
 
 /** One wheel over one rail joint: rail knock, sleeper thump, a trace of ballast crunch. */
-export const wheelHit = (rate: number, v: number) => struck(rate, 0.3, [[58 + v * 5, 1, 0.055], [97 + v * 7, 0.75, 0.042], [214 + v * 16, 0.42, 0.024], [455 + v * 31, 0.24, 0.014], [930 + v * 60, 0.13, 0.009], [1730 + v * 90, 0.05, 0.006]], { gain: 1.1, decay: 0.011, tone: 1350 }, 11 + v, 0.0012);
+export const wheelHit = (rate: number, v: number) => struck(rate, 0.3, [[58 + v * 5, 0.5, 0.05], [97 + v * 7, 0.55, 0.04], [214 + v * 16, 0.72, 0.028], [455 + v * 31, 0.42, 0.018], [930 + v * 60, 0.34, 0.013], [1730 + v * 90, 0.16, 0.008]], { gain: 1.1, decay: 0.011, tone: 1350 }, 11 + v, 0.0012);
+
+/** Wheel dropping across the gap of a turnout: the knock of a joint with the long ring of manganese steel over it. */
+export const frog = (rate: number) => struck(rate, 0.55, [[71, 0.5, 0.06], [128, 0.6, 0.05], [342, 0.55, 0.06], [617, 0.5, 0.09], [1093, 0.34, 0.11], [1762, 0.2, 0.09], [2690, 0.09, 0.05]], { gain: 1, decay: 0.014, tone: 1700 }, 37, 0.001);
+/** Rain on a coach roof: thousands of soft taps on sheet steel, each a tiny damped drum, over a dull wash. Loops. */
+export function* roofRain(rate: number, seconds: number, seed: number): Generator<void, Float32Array[]> {
+  const r = mulberry(seed), n = Math.floor(rate * seconds), out = [new Float32Array(n), new Float32Array(n)], tap = Array.from({ length: 64 }, () => { const f = 230 * 7 ** r(), len = Math.floor(rate * 0.045), a = new Float32Array(len); for (let k = 0; k < len; k++) { const t = k / rate; a[k] = (Math.sin(TAU * f * t) * Math.exp(-t / 0.009) + 0.45 * Math.sin(TAU * f * 2.63 * t) * Math.exp(-t / 0.004)) * Math.min(1, t / 0.0007); } return a; });
+  const drops = Math.floor(seconds * 620); for (let d = 0; d < drops; d++) { const a = tap[Math.floor(r() * 64)], i0 = Math.floor(r() * n), g = 0.05 + 0.95 * r() ** 5, pan = r(), gl = g * Math.sqrt(1 - pan), gr = g * Math.sqrt(pan); for (let k = 0; k < a.length; k++) { const j = (i0 + k) % n; out[0][j] += a[k] * gl; out[1][j] += a[k] * gr; } if (d % 700 === 699) yield; }
+  return out.map((o) => toRms(o, 0.14));
+}
+/** Another engine's two-tone horn, heard once as it goes by; the player bends its pitch. */
+export function farHorn(rate: number): Float32Array { const len = 1.9, a = new Float32Array(Math.floor(rate * len)), ph = new Float64Array(2); for (let i = 0; i < a.length; i++) { const t = i / rate, e = Math.min(1, t / 0.09) * Math.min(1, (len - t) / 0.28), bend = 1 - 0.06 * Math.exp(-t / 0.05); [376, 652].forEach((f, k) => { ph[k] += (TAU * f * bend) / rate; for (let h = 1; h < 9; h++) a[i] += (Math.sin(ph[k] * h) * e * (k ? 0.8 : 1)) / (1 + Math.abs(h - 3) * 0.6 + h * 0.18); }); } return normalise(a, 0.8); }
 
 // ---------- animals ----------
 /** [start, length, Hz from, Hz to, gain, trill Hz, roughness 0..1] */

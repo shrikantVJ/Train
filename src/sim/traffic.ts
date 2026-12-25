@@ -1,9 +1,11 @@
 /**
  * Trains on the opposite line, for looks only. They are SIMULATED: a steady, repeatable stream with invented times, never shown as real trains.
+ * Where the timetable gives a crossing (meets.ts), that train is drawn at its own moment and the invented ones near it are left out.
  * All of them share one speed map along the route, so none can catch up with the one ahead, and the same moment always shows the same trains.
  */
 import type { Coach, CoachKind, RouteData, RouteTrack } from '../core/contracts';
 import { clamp, hash2, noise2, smooth } from '../core/rng';
+import { meetPlace, shownMeets } from './meets';
 import { COACH_LENGTH, LOCO_LENGTH } from './stops';
 
 export type TrafficKind = 'superfast' | 'express' | 'passenger' | 'light';
@@ -37,11 +39,14 @@ export function createTraffic(route: RouteData, track: RouteTrack): Traffic {
   const where = { s: 0, v: 0 }, at = (e: number) => { if (e <= 0) { where.s = R - e * V[0]; where.v = V[0]; return; } if (e >= W[n - 1]) { where.s = R - (n - 1) * CELL - (e - W[n - 1]) * V[n - 1]; where.v = V[n - 1]; return; } let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (W[m] <= e) lo = m; else hi = m; } where.s = R - (lo + (e - W[lo]) / (W[hi] - W[lo])) * CELL; where.v = CELL / (W[hi] - W[lo]); };
   const leaves = (k: number) => (k + (hash2(k, seed) - 0.5) * 2 * JITTER) * HEADWAY, kindOf = (k: number) => { let x = hash2(k, seed + 1), i = 0; while (i < KINDS.length - 1 && (x -= KINDS[i].share) > 0) i++; return i; };
   const pool: TrafficTrain[] = [], out: TrafficTrain[] = [], LONG = Math.max(...LENGTHS);
+  const real: { s: number; v: number }[] = [], places: { s: number; v: number }[] = [];
+  /** Trains the timetable puts here, first. Their number and make-up are estimates too. */
+  function booked(nowMs: number, s: number, range: number, m: number): number { let n = 0; real.length = 0; for (const q of shownMeets(route.trainNo)) { if (Math.abs(q.ms - nowMs) > 20 * 60000) continue; const w = meetPlace(q, nowMs, (places[n++] ??= { s: 0, v: 0 })); if (Math.abs(w.s - s) < range + 6000) real.push(w); if (w.s > s + range || w.s + q.length < s - range) continue; const o = (pool[m] ??= {} as TrafficTrain); o.id = q.id; o.kind = q.type === 'superfast' || q.type === 'rajdhani' ? 'superfast' : 'express'; o.s = w.s; o.length = q.length; o.tail = w.s + q.length; o.speed = w.v; o.dir = -1; o.d = 5.3; o.coaches = q.coaches; o.livery = q.livery; o.simulated = true; out[m++] = o; } return m; }
   return {
     simulated: true,
     near(nowMs, s, range = 2500) {
-      const now = nowMs / 1000, k0 = Math.ceil((now - timeTo(s - range - LONG)) / HEADWAY - JITTER) - 1, k1 = Math.floor((now - timeTo(s + range + LONG)) / HEADWAY + JITTER) + 1; let m = 0;
-      for (let k = k0; k <= k1; k++) { at(now - leaves(k)); const c = kindOf(k), len = LENGTHS[c]; if (where.s > s + range || where.s + len < s - range) continue; const o = (pool[m] ??= {} as TrafficTrain), K = KINDS[c]; o.id = k; o.kind = K.kind; o.s = where.s; o.length = len; o.tail = where.s + len; o.speed = where.v; o.dir = -1; o.d = 5.3; o.coaches = K.coaches; o.livery = K.livery; o.simulated = true; out[m++] = o; }
+      const now = nowMs / 1000, k0 = Math.ceil((now - timeTo(s - range - LONG)) / HEADWAY - JITTER) - 1, k1 = Math.floor((now - timeTo(s + range + LONG)) / HEADWAY + JITTER) + 1; let m = booked(nowMs, s, range, 0);
+      for (let k = k0; k <= k1; k++) { at(now - leaves(k)); const c = kindOf(k), len = LENGTHS[c]; if (where.s > s + range || where.s + len < s - range || real.some((q) => Math.abs(q.s - where.s) < 3500)) continue; const o = (pool[m] ??= {} as TrafficTrain), K = KINDS[c]; o.id = k; o.kind = K.kind; o.s = where.s; o.length = len; o.tail = where.s + len; o.speed = where.v; o.dir = -1; o.d = 5.3; o.coaches = K.coaches; o.livery = K.livery; o.simulated = true; out[m++] = o; }
       out.length = m; return out;
     },
     nextMeet(nowMs, s, speed) { const now = nowMs / 1000, k0 = Math.floor((now - timeTo(s)) / HEADWAY - JITTER) - 1; let best = Infinity; for (let k = k0 + 4; k >= k0 - 1; k--) { at(now - leaves(k)); if (where.s <= s) continue; best = Math.min(best, timeUntil(now - leaves(k), s, speed)); } return best; },

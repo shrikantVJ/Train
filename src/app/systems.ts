@@ -1,4 +1,7 @@
 import type { System } from '../core/contracts';
 import { createSkySystem } from '../world/sky'; import { createTerrainSystem } from '../world/terrain'; import { createTrackSystem } from '../world/track'; import { createWaterSystem } from '../world/water'; import { createStationSystem } from '../world/station'; import { createSettlementSystem } from '../world/settlement'; import { createScatterSystem } from '../world/scatter'; import { createTrainSystem } from '../world/train'; import { createInteriorSystem } from '../world/interior'; import { createCameraSystem } from './cameras'; import { createAudioSystem } from '../audio';
+import { detail } from './budget';
+/** The towns pick detail by constants of their own; this passes them the shared budget as a shorter distance. */
+function budgeted(town: System): System { const t = town as unknown as { lod(r: unknown, x: number, y: number, z: number, k: number): void }, lod = t.lod; if (typeof lod === 'function') t.lod = function (r, x, y, z, k) { lod.call(this, r, x, y, z, k * detail.value); }; return town; }
 /** Update order matters: light first, land, things on the land, the train, then the camera that films it. */
-export const createSystems = (): System[] => [createSkySystem(), createTerrainSystem(), createTrackSystem(), createWaterSystem(), createStationSystem(), createSettlementSystem(), createScatterSystem(), createTrainSystem(), createInteriorSystem(), createCameraSystem(), createAudioSystem()];
+export const createSystems = (): System[] => [createSkySystem(), createTerrainSystem(), createTrackSystem(), createWaterSystem(), createStationSystem(), budgeted(createSettlementSystem()), createScatterSystem(), createTrainSystem(), createInteriorSystem(), createCameraSystem(), createAudioSystem()];

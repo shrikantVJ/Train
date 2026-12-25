@@ -11,7 +11,7 @@
    "label": "EV1",
    "kind": "chair",
    "asset": "lhb_chair",
-   "interior": "int_ac3",
+   "interior": "int_chair",
    "real": "Vistadome with glass roof; AC chair car used as stand-in",
    "approx": true
   },
@@ -82,15 +82,15 @@
   {
    "label": "DC",
    "kind": "pantry",
-   "asset": "lhb_ac3",
-   "real": "dining car; AC-3 body used as stand-in",
+   "asset": "lhb_pantry",
+   "real": "dining car",
    "approx": true
   },
   {
    "label": "C4",
    "kind": "chair",
    "asset": "lhb_chair",
-   "interior": "int_ac3",
+   "interior": "int_chair",
    "real": "AC chair car; AC-3 interior used as stand-in",
    "approx": true
   },
@@ -98,7 +98,7 @@
    "label": "C3",
    "kind": "chair",
    "asset": "lhb_chair",
-   "interior": "int_ac3",
+   "interior": "int_chair",
    "real": "AC chair car; AC-3 interior used as stand-in",
    "approx": true
   },
@@ -106,7 +106,7 @@
    "label": "C2",
    "kind": "chair",
    "asset": "lhb_chair",
-   "interior": "int_ac3",
+   "interior": "int_chair",
    "real": "AC chair car; AC-3 interior used as stand-in",
    "approx": true
   },
@@ -114,7 +114,7 @@
    "label": "C1",
    "kind": "chair",
    "asset": "lhb_chair",
-   "interior": "int_ac3",
+   "interior": "int_chair",
    "real": "AC chair car; AC-3 interior used as stand-in",
    "approx": true
   },
@@ -133,8 +133,8 @@
    "real": "generator car"
   }
  ],
- "livery": "garibrath",
- "source": "Order from etrain.info (engine, EV1, DL1, D8 to D2, pantry, C4 to C1, D1, power car); ixigo lists the same seated coaches. Wikipedia: LHB coaches since June 2022, Vistadome, dining car, dark green with brown and yellow curves. The green livery here is the nearest one we have. Order on a given day can change.",
+ "livery": "deccanqueen",
+ "source": "Order from etrain.info (engine, EV1, DL1, D8 to D2, pantry, C4 to C1, D1, power car); ixigo lists the same seated coaches. Wikipedia: LHB coaches since June 2022, Vistadome, dining car, dark green with brown and yellow curves. Dark green with a cream and gold line, after the 2022 colours; the exact curves are approximate. Order on a given day can change.",
  "approx": true,
  "vmaxKmh": 110,
  "coachCount": 16,

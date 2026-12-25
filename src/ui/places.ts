@@ -1,5 +1,6 @@
 /** Search over trains, stations and cities. The timetable is from about 2016, so old city names are matched to today's. */
 import type { TrainSummary } from '../core/contracts';
+import { tr } from './i18n';
 
 /** The part of src/data/network.ts used here. */
 export interface TimetableLike {
@@ -27,7 +28,7 @@ export class Directory {
   constructor(private n: TimetableLike) {
     this.busy = new Uint32Array(n.code.length); for (let r = 0; r < n.sqSt.length; r++) this.busy[n.sqSt[r]]++;
     this.keys = n.code.map((c) => plain(`${this.name(c)} `)); const old = n.name.map(plain); this.keys = this.keys.map((k, i) => (k === old[i] ? k : `${k}|${old[i]}`));
-    for (const [city, [alt, codes]] of Object.entries(CITIES)) { const st = codes.split(' ').map((c) => n.stIndex.get(c)).filter((x): x is number => x !== undefined); if (st.length > 1) this.cities.push({ key: [plain(city), ...alt.split(' ').filter(Boolean)], place: { label: city, sub: `All ${st.length} main stations`, st } }); else if (st.length) this.keys[st[0]] += `|${plain(city)}|${alt.split(' ').join('|')}`; }
+    for (const [city, [alt, codes]] of Object.entries(CITIES)) { const st = codes.split(' ').map((c) => n.stIndex.get(c)).filter((x): x is number => x !== undefined); if (st.length > 1) this.cities.push({ key: [plain(city), ...alt.split(' ').filter(Boolean)], place: { label: city, sub: tr('All {n} main stations', { n: st.length }), st } }); else if (st.length) this.keys[st[0]] += `|${plain(city)}|${alt.split(' ').join('|')}`; }
     this.trainKeys = n.trains.map((t) => plain(`${t.name} ${this.short(t.from)} ${this.short(t.to)}`));
   }
   /** Station name for a code; the code itself when unknown. */

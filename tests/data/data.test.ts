@@ -38,7 +38,7 @@ describe('routes', () => {
   it('every researched route is sound and says where its facts come from', async () => {
     const { routes } = JSON.parse(readFileSync(resolve(PUB, 'data/detailed.json'), 'utf8')) as { routes: string[] };
     for (const no of routes) { const r = await store.route(no); try { check(r, 190, 1 / 36); } catch (e) { throw new Error(`${no}: ${(e as Error).message}`); } expect(r.approxGeometry, no).toBe(false);
-      for (const f of r.features) if (!f.approx) expect(f.source, `${no} ${f.name}`).toMatch(/https?:/); const hard = r.features.filter((f) => f.type === 'bridge' || f.type === 'tunnel'); for (let i = 1; i < hard.length; i++) expect(hard[i].s0, `${no} ${hard[i - 1].name} / ${hard[i].name}`).toBeGreaterThanOrEqual(hard[i - 1].s1);
+      for (const f of r.features) if (!f.approx) expect(f.source, `${no} ${f.name}`).toMatch(/https?:/); const hard = r.features.filter((f) => (f.type === 'bridge' && f.params?.great !== 'part' /* only deepens the valley under a great bridge */) || f.type === 'tunnel'); for (let i = 1; i < hard.length; i++) expect(hard[i].s0, `${no} ${hard[i - 1].name} / ${hard[i].name}`).toBeGreaterThanOrEqual(hard[i - 1].s1);
       const facts = JSON.parse(readFileSync(resolve(PUB, `data/facts_${no}.json`), 'utf8')) as { km: number; text: string; source: string }[]; expect(facts.length, no).toBeGreaterThan(12); for (const f of facts) { expect(f.source, f.text).toMatch(/https?:/); expect(f.text.length, f.text).toBeLessThanOrEqual(140); expect(f.km).toBeLessThanOrEqual(r.stops[r.stops.length - 1].km + 1); }
       if (!['22102', '12951'].includes(no)) for (const p of r.passing) expect(r.stations[p.code]?.names.hi, `${no} ${p.code} Hindi name`).toBeTruthy(); }
   }, 60000);

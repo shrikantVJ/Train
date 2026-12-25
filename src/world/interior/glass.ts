@@ -21,12 +21,14 @@ void main(){
   vec3 col = vec3(0.0); float alpha = 0.0, F = 0.04 + 0.96 * pow(1.0 - c, 5.0), R = 2.0 * F / (1.0 + F);
   // dust film: thicker at the bottom and corners, wiped in the middle, lit by lamps and glowing against the sun
   vec4 d = texture2D(uDirt, uv * vec2(0.85, 0.85) + vec2(h1(vec2(bay, 3.0)), h1(vec2(bay, 7.0)))); vec2 e = 1.0 - smoothstep(vec2(0.0), vec2(0.16, 0.2), uWinA.zw - abs(uv)); float edge = max(e.x, e.y * (uv.y < 0.0 ? 1.3 : 0.6)); float film = (0.035 + 0.11 * d.r + 0.3 * edge * d.g + 0.10 * d.b) * uDust; film *= mix(1.0, 0.35, uWetG);
-  float fwd = pow(max(dot(V, uSunL), 0.0), 7.0) * 2.4 + pow(max(dot(V, uSunL), 0.0), 60.0) * 6.0; col += film * (uFilm + uFilmSun * (0.12 + fwd) * step(0.0, uSunL.z * sign(vL.z))); alpha += film * 0.8;
-  // rain
-  float rain = clamp(uRain + uWetG * 0.5, 0.0, 1.0); vec3 rn = vec3(0.0);
-  if (rain > 0.01) { vec3 a = drops(uv + vec2(0.0, 0.0), 22.0, rain * 0.75, 1.0, 1.0), b = drops(uv + 0.37, 52.0, rain * 0.85, 5.0, 0.6), s = uRain > 0.02 ? streak(uv, bay) * vec3(1.0, 1.0, uRain) : vec3(0.0); rn = a.z > 0.01 ? a : b; if (s.z > rn.z) rn = s;
-    // a drop is a tiny lens: it shows the world upside down with a bright rim of sky
-    vec3 lens = mix(uSkyUp, uSkyLow, smoothstep(-0.7, 0.7, rn.y)) * (0.55 + 0.45 * rn.y * -1.0 + 0.3); lens = mix(uSkyLow * 0.35, lens, 0.8); float hl = smoothstep(0.35, 0.0, length(rn.xy - vec2(-0.35, 0.45))); col = mix(col, lens + hl * (uSkyUp + uFilm) * 0.9, rn.z * 0.72); alpha = mix(alpha, 0.72, rn.z); N = normalize(N + vec3(rn.x, rn.y, 0.0) * rn.z * 0.35); }
+  float fwd = pow(max(dot(V, uSunL), 0.0), 7.0) * 2.4 + pow(max(dot(V, uSunL), 0.0), 60.0) * 6.0; col += film * (uFilm + uFilmSun * (0.07 + fwd * 0.5) * step(0.0, uSunL.z * sign(vL.z))); alpha += film * 0.8;
+  // fingerprints: ridged ovals in clusters where people hold and wipe the pane, bright only against the light
+  float pr = d.a * uDust * (1.0 - uWetG); col += pr * (uFilm * 0.10 + uFilmSun * (0.02 + fwd * 0.55) * step(0.0, uSunL.z * sign(vL.z))); alpha += pr * 0.05;
+  // rain: beads of 1 to 4 mm, fewer once it has stopped
+  float rain = clamp(uRain + uWetG * 0.2 * step(0.15, uWetG), 0.0, 1.0); vec3 rn = vec3(0.0);
+  if (rain > 0.02) { vec3 a = drops(uv, 62.0, rain * 0.6, 1.0, 1.0), b = drops(uv + 0.37, 140.0, rain * 0.8, 5.0, 0.6), s = uRain > 0.02 ? streak(uv, bay) * vec3(1.0, 1.0, uRain) : vec3(0.0); rn = a.z > 0.01 ? a : b; if (s.z > rn.z) rn = s;
+    // a drop is a tiny lens: the world upside down, sky at its foot, a dark upper rim and one spark
+    float q = dot(rn.xy, rn.xy); vec3 lens = mix(uSkyLow * 0.5, uSkyLow * 1.05 + uSkyUp * 0.2, smoothstep(0.35, -0.75, rn.y)); lens *= 1.0 - 0.45 * smoothstep(0.45, 1.0, q); float hl = smoothstep(0.3, 0.0, length(rn.xy - vec2(-0.32, 0.42))); float k = rn.z * (0.1 + 0.4 * smoothstep(0.1, 0.95, q)); col = mix(col, lens + hl * (uSkyUp + uFilm) * 0.8, k); alpha = mix(alpha, 1.0, k * 0.8); N = normalize(N + vec3(rn.x, rn.y, 0.0) * rn.z * 0.35); }
   if (uCubeMix > 0.0) {
     N.xy += (d.rg - 0.5) * 0.006; vec3 r = reflect(V, N) + 1e-5; vec3 refl = mirror(vL, r, 1.2) * 0.62 + mirror(vL + vec3(0.0, 0.006, 0.0), r, 2.4) * 0.38;
     // your own outline: the reflected ray passes your head and shoulders
@@ -36,12 +38,14 @@ void main(){
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
-/** Tileable dirt: R fine dust, G clumps and run marks, B finger smears. */
+/** Tileable dirt: R fine dust, G clumps and run marks, B finger smears, A fingerprints. */
 function dirtTexture(): THREE.Texture {
   const n = 512, d = new Uint8Array(n * n * 4); const rnd = (x: number, y: number, p: number, s: number) => { x = ((x % p) + p) % p; y = ((y % p) + p) % p; let h = Math.imul(x + s * 131, 374761393) + Math.imul(y + s * 17, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const vn = (x: number, y: number, p: number, s: number) => { const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); return (rnd(i, j, p, s) * (1 - f) + rnd(i + 1, j, p, s) * f) * (1 - g) + (rnd(i, j + 1, p, s) * (1 - f) + rnd(i + 1, j + 1, p, s) * f) * g; };
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = x / n, v = y / n, k = (y * n + x) * 4; const big = vn(u * 5, v * 5, 5, 1) * 0.55 + vn(u * 13, v * 13, 13, 2) * 0.3 + vn(u * 41, v * 41, 41, 3) * 0.15, fine = rnd(x, y, n, 4); const run = Math.pow(vn(u * 60, v * 3, 60, 5) * 0.7 + vn(u * 23, v * 2, 23, 6) * 0.3, 2.2); const ang = u * 7 + v * 3 + vn(u * 3, v * 3, 3, 7) * 2; const wipe = Math.pow(0.5 + 0.5 * Math.sin(ang * 6.283 + vn(u * 90, v * 6, 90, 8) * 2.5), 3) * Math.max(0, vn(u * 4, v * 4, 4, 9) - 0.45) * 2;
-    d[k] = 255 * Math.min(1, big * big * 1.3 + (fine > 0.985 ? 0.5 : 0)); d[k + 1] = 255 * Math.min(1, big * 0.6 + run * 0.9); d[k + 2] = 255 * Math.min(1, wipe); d[k + 3] = 255; }
+    d[k] = 255 * Math.min(1, big * big * 1.3 + (fine > 0.985 ? 0.5 : 0)); d[k + 1] = 255 * Math.min(1, big * 0.6 + run * 0.9); d[k + 2] = 255 * Math.min(1, wipe); d[k + 3] = 0; }
+  // fingerprints: 16 x 21 mm ovals of ridges; the sheet covers 1.18 m
+  const px = n / 1.18; for (let c = 0; c < 9; c++) { const cx = rnd(c, 1, n, 21) * n, cy = rnd(c, 2, n, 21) * n, turn = rnd(c, 3, n, 21) * 1.4 - 0.7, fingers = 1 + Math.floor(rnd(c, 4, n, 21) * 4); for (let f = 0; f < fingers; f++) { const fx = cx + (f - 1.5) * 0.021 * px, fy = cy + Math.abs(f - 1.4) * 0.007 * px, w = 0.0075 * px, h = 0.0105 * px, g = 0.45 + 0.55 * rnd(c, f + 9, n, 21); for (let y = -h; y <= h; y++) for (let x = -w; x <= w; x++) { const u = (x * Math.cos(turn) + y * Math.sin(turn)) / w, v = (y * Math.cos(turn) - x * Math.sin(turn)) / h, q = u * u + v * v; if (q > 1) continue; const ridge = 0.55 + 0.45 * Math.sin(Math.hypot(u * w, (v - 0.25) * h) * 2.4), k = (((Math.round(fy + y) + n) % n) * n + ((Math.round(fx + x) + n) % n)) * 4 + 3; d[k] = Math.max(d[k], 255 * g * ridge * Math.sqrt(1 - q)); } } }
   const t = new THREE.DataTexture(d, n, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 }
 export function createGlassMaterial(c: CoachUniforms, g: GlassUniforms): THREE.ShaderMaterial {

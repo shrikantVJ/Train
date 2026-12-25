@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import type { CameraMode, Ctx, System } from '../../core/contracts';
 import { clamp, damp, lerp, smooth } from '../../core/rng';
-import { Director } from './director'; import { Fade } from './fade'; import { ChaseRig, DroneRig, OrbitRig } from './follow'; import { Input } from './input'; import { PlatformRig, TracksideRig } from './lineside'; import { smoother } from './motion'; import { CabRig, DoorRig, SeatRig } from './onboard'; import { Gyro, bindOptions, cameraOptions } from './options'; import { LHB, featureAt, ground, vehicleFrame, type Pt } from './railway'; import type { Pose, Rig, RigFrame } from './types';
+import { Director } from './director'; import { Fade } from './fade'; import { ChaseRig, DroneRig, OrbitRig } from './follow'; import { Input } from './input'; import { PlatformRig, TracksideRig } from './lineside'; import { smoother } from './motion'; import { CabRig, DoorRig, SeatRig } from './onboard'; import { Gyro, bindOptions, cameraOptions } from './options'; import { LHB, bodyHalf, builtAt, featureAt, ground, vehicleFrame, type Pt } from './railway'; import type { Pose, Rig, RigFrame } from './types';
 export { cameraOptions } from './options';
 
 const pose = (): Pose => ({ pos: new THREE.Vector3(), quat: new THREE.Quaternion(), fov: 60, near: 0.1, far: 30000, exit: new THREE.Vector3(0, 1, 0) });
@@ -21,7 +21,7 @@ const FAR = 150;
 export function createCameraSystem(): System {
   const seat = new SeatRig(), door = new DoorRig(seat), cab = new CabRig(), home = () => (active && active.inside ? active.vehicle!(null as never) : -1);
   let active: Rig | null = null; const chase = new ChaseRig(home), drone = new DroneRig(home), orbit = new OrbitRig(), rigs: Record<CameraMode, Rig> = { seat, door, cab, chase, drone, trackside: new TracksideRig(), platform: new PlatformRig(() => seat.index), orbit };
-  const now = pose(), target = pose(), start = pose(), gyro = new Gyro(), director = new Director(), offs: (() => void)[] = []; let input: Input, fade: Fade, self = false, lastS = NaN, seen: CameraMode | null = null;
+  const now = pose(), target = pose(), start = pose(), gyro = new Gyro(), director = new Director(), offs: (() => void)[] = []; let rest = 0; let input: Input, fade: Fade, self = false, lastS = NaN, seen: CameraMode | null = null;
   // Blend state. The starting pose is remembered relative to the train, so it keeps travelling with it while we leave.
   let t = 1, dur = 1.2, anchor = 0, fromInside = false, fromIndex = 0, walk = false, over = false; const M = new THREE.Matrix4(), I = new THREE.Matrix4(), Q = new THREE.Quaternion(), qa = new THREE.Quaternion(), P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), P2 = new THREE.Vector3(), E0 = new THREE.Vector3(), L = new THREE.Vector3(), pt: Pt = { x: 0, y: 0, z: 0 };
   const lineFrame = (ctx: Ctx, s: number, m: THREE.Matrix4) => { const f = ctx.track.frameAt(s); return m.makeBasis(P1.set(f.tx, 0, f.tz), P2.set(0, 1, 0), L.set(f.rx, 0, f.rz)).setPosition(f.x, f.y, f.z); };
@@ -46,10 +46,10 @@ export function createCameraSystem(): System {
     } else { P1.copy(P0).addScaledVector(E0, fromInside ? Math.min(6, d * 0.45) : d * 0.16); P2.copy(target.pos).addScaledVector(target.exit, rig.inside ? Math.min(6, d * 0.45) : d * 0.16); if (over) { const h = Math.min(8, 3 + d * 0.25); P1.y += h; P2.y += h * 0.6; } }
     now.exit.copy(target.exit); const a = 1 - g, b0 = a * a * a, b1 = 3 * a * a * g, b2 = 3 * a * g * g, b3 = g * g * g; now.pos.set(0, 0, 0).addScaledVector(P0, b0).addScaledVector(P1, b1).addScaledVector(P2, b2).addScaledVector(target.pos, b3);
     now.quat.copy(qa).slerp(target.quat, smoother(clamp(rig.inside ? t * 1.12 - 0.02 : t * 1.05, 0, 1))); now.fov = lerp(start.fov, target.fov, g) + (walk ? 0 : Math.sin(Math.PI * g) * 4); now.near = t < 1 ? Math.min(start.near, target.near) : target.near; now.far = Math.max(start.far, target.far);
-    if (!walk && !fromInside && !rig.inside) { const y = ground(ctx, now.pos.x, now.pos.z, ctx.visualS) + 1; if (now.pos.y < y) now.pos.y = y; }
+    if (!walk && !fromInside && !rig.inside) { const b = builtAt(now.pos.x, now.pos.z, 1.5), y = ground(ctx, now.pos.x, now.pos.z, ctx.visualS) + (b ? b + 1.2 : 1); if (now.pos.y < y) now.pos.y = y; }
   }
   /** Which side of the coach wall is the lens on? Decides interior or exterior drawing during a flight through the window. */
-  function insideNow(ctx: Ctx): boolean { const rig = active!; if (t >= 1 || walk) return rig.inside; if (!rig.inside && !fromInside) return false; const i = rig.inside ? rig.vehicle!(ctx) : fromIndex; vehicleFrame(ctx, i, M); L.copy(now.pos).applyMatrix4(I.copy(M).invert()); return Math.abs(L.z) < LHB.side + 0.1 && Math.abs(L.x) < 12 && L.y < 4.05; }
+  function insideNow(ctx: Ctx): boolean { const rig = active!; if (t >= 1 || walk) return rig.inside; if (!rig.inside && !fromInside) return false; const i = rig.inside ? rig.vehicle!(ctx) : fromIndex; vehicleFrame(ctx, i, M); L.copy(now.pos).applyMatrix4(I.copy(M).invert()); return Math.abs(L.z) < LHB.side + 0.1 && Math.abs(L.x) < bodyHalf(ctx, i) && L.y < 4.05; }
 
   return {
     name: 'cameras',
@@ -66,7 +66,7 @@ export function createCameraSystem(): System {
       // Scrubbing the ribbon or a big correction moves the whole world: restart smoothing instead of flying across a district.
       if (Number.isFinite(lastS) && Math.abs(ctx.visualS - lastS) > 60 + ctx.speed * dt * 3) { t = 1; for (const r of Object.values(rigs)) r.snap?.(); if (active?.fixed && !fade.busy) { const r = active; fade.run(() => { r.enter(f, null); r.update(f, target); copy(now, target); }, 0.01, 0.35); } }
       if (ctx.cameraMode !== seen) change(f, ctx.cameraMode); lastS = ctx.visualS; fade.update(dt); const rig = active!;
-      if (rig.wantsCut?.() && !fade.busy && ctx.cameraMode === rig.mode) fade.run(() => { rig.cut!(f); rig.update(f, target); copy(now, target); }, 0.09, 0.2);
+      rest = Math.max(0, rest - dt); if (rig.wantsCut?.() && !fade.busy && rest <= 0 && ctx.cameraMode === rig.mode) { rest = 2.5; /* never one cut on top of another, whatever the frame rate */ fade.run(() => { rig.cut!(f); rig.update(f, target); copy(now, target); }, 0.09, 0.2); }
       rig.update(f, target); if (t < 1) blend(f); else copy(now, target); ctx.cameraInside = insideNow(ctx);
       const c = ctx.camera; c.position.set(now.pos.x - ctx.origin.x, now.pos.y - ctx.origin.y, now.pos.z - ctx.origin.z); c.quaternion.copy(now.quat); if (Math.abs(c.fov - now.fov) > 1e-3 || c.near !== now.near || c.far !== now.far) { c.fov = now.fov; c.near = now.near; c.far = now.far; c.updateProjectionMatrix(); } c.updateMatrixWorld();
       const next = director.update(dt, cameraOptions.director, { ctx, seatSide: seat.out.z < 0 ? -1 : 1, sinceTouch: input.idle, inside: rig.inside }); if (next && next !== ctx.cameraMode) { self = true; ctx.cameraMode = next; ctx.bus.emit('camera', { mode: next }); self = false; }

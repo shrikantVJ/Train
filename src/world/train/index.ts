@@ -14,7 +14,7 @@ import type { Consist, Ctx, System } from '../../core/contracts';
 import { getSeatEye } from '../interior';
 import { clamp, damp, hash2, smooth } from '../../core/rng';
 import { BIOMES } from '../biomes';
-import { bogieOf, DEFAULT_LIVERY, hasPanto, isBogie, isUnit, liveryOf, ownPaint, simulatedConsist } from './consist';
+import { bogieOf, DEFAULT_LIVERY, hasCab, hasPanto, isBogie, isSet, isUnit, liveryOf, ownPaint, simulatedConsist } from './consist';
 import { Beam, Glows, GroundFx, HeadSpot } from './lights';
 import { BoardSheet, lastVehicleBoard, placeholder, wagonBogie, wagonBoxn } from './models';
 import { Specks } from './particles';
@@ -46,12 +46,12 @@ class TrainSystem implements System {
   private key(asset: string, livery: string) { return isBogie(asset) || asset === 'coupler' ? asset : `${asset}|${livery}`; }
   /** Make sure every model of a consist has a pool. First the light version, then the full one streams in behind. */
   private async prepare(ctx: Ctx, c: Consist, share: number) {
-    const count = new Map<string, number>(); for (const v of c.coaches) count.set(v.asset, (count.get(v.asset) ?? 0) + 1); for (const b of new Set(['coupler', ...c.coaches.map(bogieOf)])) count.set(b, b === 'bogie_wap7' ? 8 : b === 'coupler' ? 150 : 130);
-    await Promise.all([...count].map(async ([asset, n]) => { const key = this.key(asset, c.livery); if (this.pools.has(key)) return; const cap = isBogie(asset) || asset === 'coupler' ? n : Math.ceil(Math.max(n * 1.5, 4)) + 14 * share; const p = new VehiclePool(ctx, asset, Math.min(cap, 160), (c.livery === DEFAULT_LIVERY && !/^(icf|emu)_/.test(asset)) || ownPaint(asset) ? null : liveryOf(c.livery), this.boards.texture, this.means); this.pools.set(key, p); this.root.add(p.group); await this.fill(ctx, p, asset, c.livery); }));
+    const count = new Map<string, number>(); for (const v of c.coaches) count.set(v.asset, (count.get(v.asset) ?? 0) + 1); for (const b of new Set(['coupler', ...c.coaches.map(bogieOf)])) count.set(b, b === 'bogie_wap7' || b === 'wap5_bogie' ? 8 : b === 'coupler' ? 150 : 130);
+    await Promise.all([...count].map(async ([asset, n]) => { const key = this.key(asset, c.livery); if (this.pools.has(key)) return; const cap = isBogie(asset) || asset === 'coupler' ? n : Math.ceil(Math.max(n * 1.5, 4)) + 14 * share; const p = new VehiclePool(ctx, asset, Math.min(cap, 160), (c.livery === DEFAULT_LIVERY && !/^(icf|emu|vande)_/.test(asset)) || ownPaint(asset) ? null : liveryOf(c.livery), this.boards.texture, this.means); this.pools.set(key, p); this.root.add(p.group); await this.fill(ctx, p, asset, c.livery); }));
   }
   private async fill(ctx: Ctx, p: VehiclePool, asset: string, livery: string) {
     if (asset === 'wagon_boxn') { p.setModel([wagonBoxn(0), wagonBoxn(1), wagonBoxn(2)]); return; } if (asset === 'bogie_wagon') { p.setModel([wagonBogie(0), wagonBogie(1), wagonBogie(2)]); return; }
-    const use = (l: THREE.Object3D[]) => { if (this.dead) return; p.setModel(l); if (ownPaint(asset) || asset === 'emu_motor') this.findLamps(p, asset); if (asset === 'coupler') { const b = new THREE.Box3().setFromObject(l[0]); this.couplerY = (b.min.y + b.max.y) / 2 < 0.55 ? 1.105 : 0; } };
+    const use = (l: THREE.Object3D[]) => { if (this.dead) return; p.setModel(l); if (ownPaint(asset) || hasCab(asset)) this.findLamps(p, asset); if (asset === 'coupler') { const b = new THREE.Box3().setFromObject(l[0]); this.couplerY = (b.min.y + b.max.y) / 2 < 0.55 ? 1.105 : 0; } };
     try { const h = await ctx.assets.load(asset, 2); use(h.lods.length ? h.lods : [placeholder(asset)]); void ctx.assets.load(asset, ctx.quality.tier === 'low' ? 1 : 0).then((f) => use(f.lods)).catch((e) => console.warn(`[train] ${asset} detail`, e)); }
     catch { const o = placeholder(asset); if (livery === DEFAULT_LIVERY || asset === 'wap7') o.traverse((x) => { x.castShadow = true; }); use([o]); }
   }
@@ -125,7 +125,7 @@ class TrainSystem implements System {
     TIP.set(0, 0, 0); for (const s of lens) TIP.add(s); TIP.divideScalar(lens.length).applyMatrix4(v.body); if (main) beam.place(TIP, D, dark * (0.05 + 0.10 * ctx.env.haze + 0.1 * ctx.env.rain) * k); if (v === this.own.v[0]) this.spot.place(TIP, D, dark);
   }
   private tailLamps(ctx: Ctx, r: Rake, _k: number) {
-    const v = r.v[r.v.length - 1], h = v.dims.length / 2, dark = this.dark; D.setFromMatrixColumn(v.body, 0).negate(); const blink = ctx.time % 1.15 < 0.2 ? 1 : 0.02; const unit = isUnit(v.coach.asset); for (const z of unit ? [-1.265, 1.265] : [-1.28, 1.28]) { P.set(-h + (unit ? 0.1 : 0.12), unit ? 1.56 : 1.72, z).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.16, RED, 0.25 + 2 * dark, D.x, D.y, D.z, 1.5); } if (!unit) { P.set(-h - 0.02, 1.52, 0.62).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.2, RED, (0.4 + 3.4 * dark) * blink, D.x, D.y, D.z, 1); }
+    const v = r.v[r.v.length - 1], h = v.dims.length / 2, dark = this.dark; D.setFromMatrixColumn(v.body, 0).negate(); const blink = ctx.time % 1.15 < 0.2 ? 1 : 0.02; const unit = isUnit(v.coach.asset), set = isSet(v.coach.asset); /* lamps in the raked nose of a trainset sit a little inboard */ for (const z of set ? [-1.12, 1.12] : unit ? [-1.265, 1.265] : [-1.28, 1.28]) { P.set(-h + (set ? 0.5 : unit ? 0.1 : 0.12), set ? 1.74 : unit ? 1.56 : 1.72, z).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.16, RED, 0.25 + 2 * dark, D.x, D.y, D.z, 1.5); } if (!unit) { P.set(-h - 0.02, 1.52, 0.62).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.2, RED, (0.4 + 3.4 * dark) * blink, D.x, D.y, D.z, 1); }
     if (r === this.own) { this.tail.matrix.copy(v.body).multiply(M.makeTranslation(-h + 0.23, 0, 0)); this.tail.visible = !unit && v.visible && v.dist < 150 && !this.pool(v.coach.asset, r)?.hasTail; ((this.tail.getObjectByName('lens') as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = blink * (0.8 + 2.5 * dark); }
   }
 

@@ -1,79 +1,70 @@
 {
  "coaches": [
   {
-   "label": "WAP-7",
-   "kind": "loco",
-   "asset": "wap7",
-   "real": "no separate engine: motors under the coaches, a driving cab at each end",
-   "approx": true
-  },
-  {
    "label": "C1",
-   "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
+   "kind": "loco",
+   "asset": "vande_dtc",
+   "real": "driving car, chair car",
    "approx": true
   },
   {
    "label": "C2",
    "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
-   "approx": true
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
   },
   {
    "label": "C3",
    "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
-   "approx": true
+   "asset": "vande_tc",
+   "real": "pantograph car, chair car",
+   "approx": true,
+   "interior": "int_chair"
   },
   {
    "label": "C4",
    "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
-   "approx": true
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
   },
   {
    "label": "C5",
    "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
-   "approx": true
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
   },
   {
    "label": "E1",
    "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
-   "approx": true
+   "asset": "vande_tc",
+   "real": "pantograph car, executive class",
+   "approx": true,
+   "interior": "int_chair"
   },
   {
    "label": "C6",
    "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
-   "approx": true
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
   },
   {
    "label": "C7",
    "kind": "chair",
-   "asset": "lhb_chair",
-   "interior": "int_ac3",
-   "real": "AC chair car; AC-3 interior used as stand-in",
+   "asset": "vande_dtc",
+   "real": "driving car, chair car",
    "approx": true
   }
  ],
  "livery": "vandebharat",
- "source": "Order from ixigo.com (C1 to C5, E1, C6, C7); etrain.info shows C7 to C3, E1, C2, C1. Wikipedia: 8 coaches. The real train is one self-propelled unit; an engine and LHB chair cars are drawn as stand-in.",
+ "source": "Order from ixigo.com (C1 to C5, E1, C6, C7); etrain.info shows C7 to C3, E1, C2, C1. Wikipedia: 8 coaches. Drawn as the real kind of trainset: a cab at each end, no separate engine. Which colours this rake wears is our estimate.",
  "approx": true,
  "vmaxKmh": 130,
  "coachCount": 8,

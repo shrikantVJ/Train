@@ -17,8 +17,9 @@ export function whereNow(stops: readonly Stop[], days: number, nowMs: number): R
   for (let day = today + 1; day < today + 9; day++) if (runs(day)) return { state: 'waiting', prev: 0, next: 0, halted: true, frac: 0, km: 0, kmh: 0, inMin: day * DAY + D - M };
   return null;
 }
-/** Height of the sun in radians, good to about a degree: enough to shade the ribbon. */
-export function sunHeight(ms: number, lat: number, lon: number): number {
-  const d = ms / 864e5 - 10957.5, R = Math.PI / 180, g = (357.53 + 0.9856 * d) * R, l = (280.46 + 0.98565 * d + 1.915 * Math.sin(g)) * R, dec = Math.asin(0.3978 * Math.sin(l)), ra = Math.atan2(0.9175 * Math.sin(l), Math.cos(l)), h = (280.46 + 360.98565 * d + lon) * R - ra;
-  return Math.asin(Math.sin(lat * R) * Math.sin(dec) + Math.cos(lat * R) * Math.cos(dec) * Math.cos(h));
+/** Height and compass direction (clockwise from north) of the sun in radians, good to about a degree: enough to shade the ribbon and to name the sunny side. */
+export function sunPlace(ms: number, lat: number, lon: number): { alt: number; az: number } {
+  const d = ms / 864e5 - 10957.5, R = Math.PI / 180, g = (357.53 + 0.9856 * d) * R, l = (280.46 + 0.98565 * d + 1.915 * Math.sin(g)) * R, dec = Math.asin(0.3978 * Math.sin(l)), ra = Math.atan2(0.9175 * Math.sin(l), Math.cos(l)), h = (280.46 + 360.98565 * d + lon) * R - ra, p = lat * R;
+  return { alt: Math.asin(Math.sin(p) * Math.sin(dec) + Math.cos(p) * Math.cos(dec) * Math.cos(h)), az: Math.atan2(-Math.sin(h) * Math.cos(dec), Math.sin(dec) * Math.cos(p) - Math.cos(dec) * Math.sin(p) * Math.cos(h)) };
 }
+export const sunHeight = (ms: number, lat: number, lon: number): number => sunPlace(ms, lat, lon).alt;

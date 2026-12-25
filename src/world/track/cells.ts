@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { Ctx } from '../../core/contracts';
 import { bedForCell } from './bed';
+import { detail } from '../../app/budget';
 import { tracksIn } from './layout';
 import { railsForCell } from './rails';
 import { Builder, disposeTree } from './util';
@@ -24,7 +25,7 @@ export class TrackCells {
   private step(lod: number, i: number): Cell | null { const key = `${lod}:${i}`; if (!this.job) this.job = { key, run: this.make(lod, i) }; const t = performance.now(); do { const q = this.job.run.next(); if (q.done) { this.job = null; return q.value; } } while (performance.now() - t < 2); return null; }
   /** camS: chainage under the camera; h: how far the camera is from the line */
   update(camS: number, h: number, all: boolean) {
-    this.tick++; const [r0, r1, r2] = this.near(), len = this.ctx.track.length + 400; this.want.length = 0; const show: Cell[] = [];
+    this.tick++; const [n0, n1, r2] = this.near(), q = Math.sqrt(detail.value), r0 = n0 * q, r1 = n1 * q, len = this.ctx.track.length + 400; this.want.length = 0; const show: Cell[] = [];
     const dist = (lod: number, i: number) => Math.hypot(Math.max(0, i * SIZE[lod] - camS, camS - (i + 1) * SIZE[lod]), h), have = (lod: number, i: number) => this.cells.get(`${lod}:${i}`);
     const visit = (lod: number, i: number): boolean => { // true when this tile's area is fully covered by built cells
       if ((i + 1) * SIZE[lod] < -400 || i * SIZE[lod] > len) return true; const d = dist(lod, i), split = lod > 0 && d < (lod === 2 ? r1 : r0), c = have(lod, i);

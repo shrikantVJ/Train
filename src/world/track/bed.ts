@@ -14,8 +14,10 @@ export function bedHeight(d: number): number { const a = Math.abs(d); for (let i
 const f = {} as TrackFrame, cA = new THREE.Color(), cB = new THREE.Color();
 /** Generator: yields every few rows so tiles build across frames. */
 export function* bedForCell(ctx: Ctx, B: Builder, o: { x: number; y: number; z: number }, tr: Track[], a: number, b: number, sBase: number, lod: number): Generator<void> {
-  const prof = lod === 0 ? PROF : lod === 1 ? MID : FAR, step = lod === 0 ? (ctx.quality.tier === 'low' || ctx.quality.tier === 'medium' ? 1.2 : 0.6) : lod === 1 ? 3 : 12, route = ctx.route, all = tr, n = prof.length * 2 - 1, tun = tunnelsOf(route);
+  const phone = ctx.quality.tier === 'low' || ctx.quality.tier === 'medium', route = ctx.route, all = tr, tun = tunnelsOf(route);
   for (const t of tr) {
+    // On phones only our line and the one beside it get the finest stones; yard tracks further off are seen at a flat angle.
+    const yard = phone && lod === 0 && Math.abs(t.d((a + b) / 2)) > 7, prof = lod === 0 && !yard ? PROF : lod < 2 ? MID : FAR, n = prof.length * 2 - 1, step = lod === 0 ? (yard ? 2.4 : phone ? 1.2 : 0.6) : lod === 1 ? (phone ? 6 : 3) : 12;
     const s0 = Math.max(a, t.s0), s1 = Math.min(b, t.s1); if (s1 - s0 < 0.05) continue; const rows = Math.max(1, Math.ceil((s1 - s0) / step)); let prev = -1, prevKind = 0; const bias = t.lead ? -0.012 - 0.004 * (t.id % 3) : 0;
     for (let i = 0; i <= rows; i++) {
       const s = s0 + ((s1 - s0) * i) / rows; ctx.track.frameAt(s, f); const d0 = t.d(s), br = bridgeAt(route, s), open = !!br && !br.ballasted, kind = open ? (lod === 0 ? 0 : 2) : 1, sky = openSky(route, s), lamp = Math.sqrt(tunnelLamp(route, s) / 4), inT = tun.some((q) => s > q.s0 && s < q.s1);

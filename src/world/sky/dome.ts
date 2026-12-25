@@ -1,25 +1,13 @@
 import * as THREE from 'three';
 import { ATMO, FOG_GLSL } from './fog';
 import { AZ, EL } from './atmosphere';
-/** Two thin procedural cloud decks on a curved-looking plane. x: how opaque, y: light left after self-shadowing. Shared by dome, reflections and stars. */
-export const CLOUD_GLSL = /* glsl */`
+import { CLOUD_GLSL } from './clouds';
+const SKY_GLSL = /* glsl */`
+#define PI2_ 1.5707963
 #ifndef K_TEX
 #define K_TEX texture2D
 #endif
-uniform sampler2D uNoise; uniform vec4 uCloud; uniform vec4 uCloudOff; uniform vec3 uCloudLit;
-vec2 kClouds( vec3 d ) {
-  float h = max( d.y, 0.0 ); if ( uCloud.x + uCloud.z < 0.01 ) return vec2( 0.0, 1.0 );
-  vec2 p = d.xz / ( h + 0.11 ), a = p * 0.052 + uCloudOff.xy; float w = K_TEX( uNoise, a * 0.37 + 0.31 ).r;
-  float n = K_TEX( uNoise, a + w * 0.05 ).r * 0.62 + K_TEX( uNoise, a * 4.3 - uCloudOff.xy ).g * 0.26 + K_TEX( uNoise, a * 9.1 ).b * 0.12;
-  float n2 = K_TEX( uNoise, a + w * 0.05 + uCloudLit.xy * 0.02 ).r;
-  float e = 1.02 - uCloud.x * 0.86, k = smoothstep( e - 0.2, e + 0.26, n + ( w - 0.5 ) * 0.36 );
-  vec2 q = vec2( dot( p, vec2( 0.8, 0.6 ) ) * 0.021, dot( p, vec2( -0.6, 0.8 ) ) * 0.075 ) + uCloudOff.zw; float c = K_TEX( uNoise, q + w * 0.09 ).a * K_TEX( uNoise, q * 2.7 + 0.2 ).r;
-  c = smoothstep( 0.2, 0.72, c + ( w - 0.5 ) * 0.5 ) * uCloud.z;
-  float f = smoothstep( 0.0, 0.2, h ); return vec2( ( 1.0 - ( 1.0 - k * uCloud.y ) * ( 1.0 - c ) ) * f, exp( -1.5 * k * smoothstep( e - 0.2, e + 0.45, n2 ) ) );
-}`;
-const SKY_GLSL = /* glsl */`
-#define PI2_ 1.5707963
-uniform sampler2D uLut; uniform vec3 uSunDir, uMoonDir, uCloudSun, uCloudMoon, uCloudAmb, uGround, uAir; uniform vec4 uGlow[3]; uniform vec3 uGlowCol; uniform mat3 uEq; uniform float uMilky;
+uniform sampler2D uLut, uNoise; uniform vec3 uSunDir, uMoonDir, uCloudKey, uCloudHigh, uCloudMoon, uCloudAmb, uGround, uAir; uniform vec4 uGlow[3]; uniform vec3 uGlowCol; uniform mat3 uEq; uniform float uMilky, uMoonKey;
 ${FOG_GLSL}
 ${CLOUD_GLSL}
 vec3 kLut( vec3 d, vec2 az, float row ) { float c = dot( d.xz * inversesqrt( dot( d.xz, d.xz ) + 1e-6 ), az ), u = sqrt( acos( clamp( c, -1.0, 1.0 ) ) / 3.14159265 ), v = sqrt( max( asin( clamp( d.y, 0.0, 1.0 ) ), 0.0 ) / PI2_ );
@@ -29,19 +17,22 @@ vec3 kSky( vec3 d, bool detail, vec3 extra ) {
   vec3 col = kLut( d, uAtmo[4].xy, 0.0 ) + kLut( d, uAtmo[4].zw, ${EL}.0 ) + uAir * ( 0.75 + 0.5 * exp( -max( d.y, 0.0 ) * 5.0 ) );
   if ( detail && uMilky > 0.001 ) { vec3 g = d * uEq; float b = dot( g, vec3( -0.8676, -0.1981, 0.456 ) ), l = dot( g, vec3( -0.0549, -0.8734, -0.4838 ) ), n = K_TEX( uNoise, g.xy * 0.9 + g.z * 0.31 ).r, r = K_TEX( uNoise, g.zx * 1.7 + g.y * 0.6 ).g; float m = exp( -b * b * 34.0 ) * ( 0.35 + 0.9 * n ) - exp( -b * b * 300.0 ) * smoothstep( 0.45, 0.8, r ) * 0.5; col += vec3( 0.82, 0.88, 1.0 ) * uMilky * max( m, 0.0 ) * ( 0.75 + 0.35 * l ) * smoothstep( 0.0, 0.35, d.y ); }
   col += extra;
-  vec2 k = kClouds( d ); if ( k.x > 0.002 ) { float s = dot( d, uSunDir ), m = dot( d, uMoonDir ), thin = 1.0 - 0.6 * k.x;
-    vec3 c = uCloudAmb * ( 0.55 + 0.45 * k.y ) + uCloudSun * k.y * ( 0.3 + thin * min( kPhase( s, 0.72 ), 6.0 ) ) + uCloudMoon * k.y * ( 0.3 + thin * min( kPhase( m, 0.8 ), 9.0 ) );
-    col = mix( col, c, k.x ); }
+  vec4 k = kCloud( d ); float sc = dot( d, uSunDir ), mc = dot( d, uMoonDir );
+  if ( k.a > 0.002 ) col = mix( col, uCloudAmb * 0.95 + uCloudHigh * ( 0.34 + ( 1.0 - 0.5 * k.a ) * min( kPhase( sc, 0.72 ), 3.2 ) ) + uCloudMoon * ( 0.3 + min( kPhase( mc, 0.8 ), 6.0 ) ), k.a );
+  if ( k.b > 0.002 ) {
+    // baked density is soft; fine noise tears its edge so heaps stay crisp at any screen size
+    if ( detail ) { vec2 q = d.xz / ( d.y + 0.16 ); float n = K_TEX( uNoise, q * 0.62 + uCloudMove.xy * 0.4 ).a * 0.6 + K_TEX( uNoise, q * 1.9 ).g * 0.4, b = clamp( k.b + ( 0.44 - n ) * 2.4 * k.b * ( 1.0 - k.b ), 0.0, 1.0 ); k.rgb *= b / k.b; }
+    float edge = 1.0 - 0.8 * k.b; col = col * ( 1.0 - k.b ) + uCloudKey * k.r * ( 0.72 + edge * min( kPhase( mix( sc, mc, uMoonKey ), 0.7 ), 5.0 ) ) + uCloudAmb * k.g; }
   float up = max( d.y, 0.0 ), len = d.y < 0.0 ? min( 60000.0, max( cameraPosition.y - uAtmo[5].w, 1.0 ) / -d.y ) : 60000.0;
   if ( d.y < 0.0 ) col = mix( col, uGround, smoothstep( 0.0, -0.004, d.y ) );
   vec3 t = exp( -kHaze( cameraPosition.y, d.y * len, len ) * uAtmo[5].rgb ); col = col * t + kHorizon( d ) * ( 1.0 - t );
-  vec2 a = d.xz * inversesqrt( dot( d.xz, d.xz ) + 1e-6 ); float g = 0.0; for ( int i = 0; i < 3; i ++ ) { float q = max( dot( a, uGlow[i].xy ), 0.0 ); g += uGlow[i].z * pow( q, uGlow[i].w ) * exp( -up * ( 5.0 + uGlow[i].w * 0.1 ) ); }
+  vec2 a = d.xz * inversesqrt( dot( d.xz, d.xz ) + 1e-6 ); float g = 0.0; for ( int i = 0; i < 3; i ++ ) { float q = max( dot( a, uGlow[i].xy ), 0.0 ); g += uGlow[i].z * pow( q, uGlow[i].w ) * exp( -up * ( 7.5 + uGlow[i].w * 0.1 ) ); }
   return col + uGlowCol * g * smoothstep( -0.03, 0.01, d.y );
 }`;
-export interface SkyUniforms extends Record<string, THREE.IUniform> { uLut: THREE.IUniform<THREE.DataTexture>; uSunDir: THREE.IUniform<THREE.Vector3>; uMoonDir: THREE.IUniform<THREE.Vector3>; uCloudSun: THREE.IUniform<THREE.Color>; uCloudMoon: THREE.IUniform<THREE.Color>; uCloudAmb: THREE.IUniform<THREE.Color>; uGround: THREE.IUniform<THREE.Color>; uAir: THREE.IUniform<THREE.Color>; uGlowCol: THREE.IUniform<THREE.Color>; uGlow: THREE.IUniform<THREE.Vector4[]>; uEq: THREE.IUniform<THREE.Matrix3>; uMilky: THREE.IUniform<number>; uNoise: THREE.IUniform<THREE.Texture>; uCloud: THREE.IUniform<THREE.Vector4>; uCloudOff: THREE.IUniform<THREE.Vector4>; uCloudLit: THREE.IUniform<THREE.Vector3>; uTime: THREE.IUniform<number>; uAtmo: THREE.IUniform<Float32Array> }
-export function skyUniforms(lut: THREE.DataTexture, noise: THREE.Texture, uTime: THREE.IUniform<number>): SkyUniforms {
+export interface SkyUniforms extends Record<string, THREE.IUniform> { uLut: THREE.IUniform<THREE.DataTexture>; uSunDir: THREE.IUniform<THREE.Vector3>; uMoonDir: THREE.IUniform<THREE.Vector3>; uCloudKey: THREE.IUniform<THREE.Color>; uCloudHigh: THREE.IUniform<THREE.Color>; uMoonKey: THREE.IUniform<number>; uCloudMoon: THREE.IUniform<THREE.Color>; uCloudAmb: THREE.IUniform<THREE.Color>; uGround: THREE.IUniform<THREE.Color>; uAir: THREE.IUniform<THREE.Color>; uGlowCol: THREE.IUniform<THREE.Color>; uGlow: THREE.IUniform<THREE.Vector4[]>; uEq: THREE.IUniform<THREE.Matrix3>; uMilky: THREE.IUniform<number>; uNoise: THREE.IUniform<THREE.Texture>; uTime: THREE.IUniform<number>; uAtmo: THREE.IUniform<Float32Array> }
+export function skyUniforms(lut: THREE.DataTexture, noise: THREE.Texture, uTime: THREE.IUniform<number>, clouds: Record<string, THREE.IUniform>): SkyUniforms {
   const c = () => ({ value: new THREE.Color(0, 0, 0) }), v = () => ({ value: new THREE.Vector3(0, 1, 0) });
-  return { uLut: { value: lut }, uNoise: { value: noise }, uTime, uAtmo: { value: ATMO }, uSunDir: v(), uMoonDir: v(), uCloudLit: v(), uCloudSun: c(), uCloudMoon: c(), uCloudAmb: c(), uGround: c(), uAir: c(), uGlowCol: c(), uGlow: { value: [new THREE.Vector4(1, 0, 0, 1), new THREE.Vector4(1, 0, 0, 1), new THREE.Vector4(1, 0, 0, 1)] }, uEq: { value: new THREE.Matrix3() }, uMilky: { value: 0 }, uCloud: { value: new THREE.Vector4(0.3, 1, 0.3, 0) }, uCloudOff: { value: new THREE.Vector4() } };
+  return { ...clouds, uLut: { value: lut }, uNoise: { value: noise }, uTime, uAtmo: { value: ATMO }, uSunDir: v(), uMoonDir: v(), uCloudKey: c(), uCloudHigh: c(), uMoonKey: { value: 0 }, uCloudMoon: c(), uCloudAmb: c(), uGround: c(), uAir: c(), uGlowCol: c(), uGlow: { value: [new THREE.Vector4(1, 0, 0, 1), new THREE.Vector4(1, 0, 0, 1), new THREE.Vector4(1, 0, 0, 1)] }, uEq: { value: new THREE.Matrix3() }, uMilky: { value: 0 } };
 }
 /** One screen-filling triangle at the far plane, drawn after opaque geometry so hidden sky costs nothing. */
 export function createDome(u: SkyUniforms, moon: THREE.Texture) {

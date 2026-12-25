@@ -1,0 +1,21 @@
+import fs from 'node:fs'; import zlib from 'node:zlib'; import { afterEach, describe, expect, it } from 'vitest'; import type { RouteData } from '../../src/core/contracts'; import { Network } from '../../src/data/network';
+import { createRouteTrack, createSim, createTraffic, findMeets, meetPlace, showMeets, type Meet } from '../../src/sim';
+const b = zlib.gunzipSync(fs.readFileSync('public/data/india.bin.gz')), net = new Network(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer), load = (no: string) => { const route = JSON.parse(zlib.gunzipSync(fs.readFileSync(`public/data/route_${no}.json.gz`)).toString()) as RouteData, track = createRouteTrack(route); return { route, track }; }, ist = (x: string) => Date.parse(`${x}+05:30`);
+const mk = (no: string, now: string) => { const { route, track } = load(no), sim = createSim(route, track, undefined, { nowMs: ist(now), persist: false }); sim.state(ist(now)); return { route, track, sim, list: findMeets(net, { route, timeAt: sim.timeAt, arrivalMs: sim.arrivalMs, departureMs: sim.departureMs }) }; };
+afterEach(() => showMeets('12951', null));
+describe('trains crossing yours', () => {
+  const A = mk('12951', '2026-12-25T20:00');
+  it('finds a believable number of them, in order', () => { expect(A.list.length).toBeGreaterThan(20); expect(A.list.length).toBeLessThan(400); for (let i = 1; i < A.list.length; i++) expect(A.list[i].ms).toBeGreaterThanOrEqual(A.list[i - 1].ms); expect(new Set(A.list.map((m) => m.id)).size).toBe(A.list.length); });
+  it('agrees with where our own train is at that moment', () => { for (const m of A.list) { const s = A.sim.sample(m.ms).s; expect(Math.abs(s - m.s), `${m.no} ${m.station}`).toBeLessThan(m.station ? 1200 : 60); } });
+  it('meets the return train of the same pair', () => { const m = A.list.find((x) => x.no === '12952')!; expect(m).toBeTruthy(); expect(m.side).toBe(1); });
+  it('puts the other train where its own timetable says', () => {
+    const t = net.index.get('12952')!, m = A.list.find((x) => x.no === '12952')!, day = [0, -1].map((k) => Date.parse('2026-12-24T18:30:00Z') + k * 864e5), rows = Array.from({ length: net.first[t + 1] - net.first[t] }, (_, i) => net.first[t] + i), codes = new Map(A.route.passing.map((p) => [net.stIndex.get(p.code), p.s]));
+    const ok = day.some((z) => rows.some((r, i) => { if (!i) return false; const a = codes.get(net.sqSt[r - 1]), c = codes.get(net.sqSt[r]); if (a === undefined || c === undefined) return false; const lo = z + net.depT[r - 1] * 6e4, hi = z + net.arr[r] * 6e4; return m.ms >= lo - 12e4 && m.ms <= hi + 12e4 && m.s <= Math.max(a, c) + 2000 && m.s >= Math.min(a, c) - 2000; })); expect(ok).toBe(true);
+  });
+  it('keeps to the days a train runs', () => { const B = mk('22102', '2026-12-25T17:00'), m = B.list.find((x) => x.no === '22101'); if (m) expect(net.days[net.index.get('22101')!]).not.toBe(0); for (const x of B.list) expect(x.ms).toBeGreaterThanOrEqual(B.sim.runStartMs - 60000); expect(B.list.length).toBeGreaterThan(20); });
+  it('is quick', () => { const t = performance.now(); findMeets(net, { route: A.route, timeAt: A.sim.timeAt, arrivalMs: A.sim.arrivalMs, departureMs: A.sim.departureMs }); expect(performance.now() - t).toBeLessThan(1500); });
+  it('shows that train in the world at that moment, nose to nose', () => {
+    showMeets('12951', A.list); const tr = createTraffic(A.route, A.track), open = A.list.filter((m) => !m.station).slice(3, 20); for (const m of open) { const s = A.sim.sample(m.ms).s, v = tr.near(m.ms, s, 2500), q = v.find((x) => x.id === m.id)!; expect(q, m.no).toBeTruthy(); expect(Math.abs(q.s - s)).toBeLessThan(60); expect(q.coaches).toBe(m.coaches); expect(v.filter((x) => x !== q && x.id < 1e6 && Math.abs(x.s - q.s) < 3000)).toHaveLength(0); }
+  });
+  it('stands still in a station, without a jump', () => { const m = A.list.find((x) => x.stand && x.stand.dep - x.stand.arr > 60000) as Meet; if (!m) return; let p = meetPlace(m, m.stand!.arr - 120000, { s: 0, v: 0 }).s; for (let t = m.stand!.arr - 119000; t < m.stand!.dep + 120000; t += 1000) { const q = meetPlace(m, t, { s: 0, v: 0 }).s; expect(p - q).toBeGreaterThanOrEqual(-0.001); expect(p - q).toBeLessThan(21); p = q; } expect(meetPlace(m, m.stand!.arr + 1000, { s: 0, v: 0 }).v).toBe(0); });
+});

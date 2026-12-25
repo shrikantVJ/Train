@@ -631,44 +631,46 @@ def with_at(p, f):
     with at(*p): f()
 
 def chunk_of(x): return 'A' if x < -1.81 else 'B' if x > 1.81 else 'M'
-for b in range(1, 11): CUR = CH[chunk_of(bx(b))]; bay(b); shell_slice(bx(b) - P / 2, bx(b) + P / 2, b in HERO)
-for k in range(11):
-    x = -9 + k * P; CUR = CH[chunk_of(x * .99)]; hero = k in (4, 5, 6); LOW[0] = not hero; FAR[0] = False; partition(x, hero); side_partition(x, hero); ceiling_joint(x, hero)
-# conduit and grab rail along the aisle
-for c, (x0, x1) in dict(A=(-9., -1.8), M=(-1.8, 1.8), B=(1.8, 9.)).items():
-    CUR = CH[c]; LOW[0] = c != 'M'; n = int((x1 - x0) / .45)
-    for y in (-.375, -1.02): rbox((x1 - x0, .052, .030), ((x0 + x1) / 2, y, CEIL - .016), CEILM, .006, 1, (n, 1, 1))
-    for y in (-.47, -.93): tubep([(x, y, 2.20) for x in np.linspace(x0, x1, n + 1)], .0125, RAIL, 10 if c == 'M' else 6, cap=False)
-    for x in np.arange(x0 + .45, x1, .9): [tubep([(x, y, 2.20), (x, y, CEIL)], .008, RAIL, 6) for y in (-.47, -.93)]; [cyl_((x, y, 2.20), .017, .03, RAIL, 10, 'X') for y in (-.47, -.93)]
-for c, s in (('B', 1), ('A', -1)):
-    CUR = CH[c]
-    LOW[0] = True
-    with at(sx=s): shell_slice(9.0, XA, False); end_module(); ceiling_joint(10.45, False)
-    E = 'F' if s > 0 else 'R'
-    for sg in (-1, 1):
-        S = 'L' if sg > 0 else 'R'; opened = (E, S) == ('F', 'R') or (E, S) == ('R', 'L'); hx = s * (LHB['door_x'] + LHB['door_w'] / 2 - .02)
-        rot = (0, 0, (math.pi if s > 0 else 0) + (0 if not opened else (sg * s * math.radians(88))))
-        def local(): door_leaf(LHB['door_w'] - .04, 1.93)
-        node(f'door_{E}_{S}', (hx, sg * (W + .02), .012), local, dict(swing_axis='y', state='open' if opened else 'closed'), rot)
+MAIN = __name__ == '__main__'   # imported by int_chair and int_emu for its parts; only a direct run builds the sleeper
+if MAIN:
+  for b in range(1, 11): CUR = CH[chunk_of(bx(b))]; bay(b); shell_slice(bx(b) - P / 2, bx(b) + P / 2, b in HERO)
+  for k in range(11):
+      x = -9 + k * P; CUR = CH[chunk_of(x * .99)]; hero = k in (4, 5, 6); LOW[0] = not hero; FAR[0] = False; partition(x, hero); side_partition(x, hero); ceiling_joint(x, hero)
+  # conduit and grab rail along the aisle
+  for c, (x0, x1) in dict(A=(-9., -1.8), M=(-1.8, 1.8), B=(1.8, 9.)).items():
+      CUR = CH[c]; LOW[0] = c != 'M'; n = int((x1 - x0) / .45)
+      for y in (-.375, -1.02): rbox((x1 - x0, .052, .030), ((x0 + x1) / 2, y, CEIL - .016), CEILM, .006, 1, (n, 1, 1))
+      for y in (-.47, -.93): tubep([(x, y, 2.20) for x in np.linspace(x0, x1, n + 1)], .0125, RAIL, 10 if c == 'M' else 6, cap=False)
+      for x in np.arange(x0 + .45, x1, .9): [tubep([(x, y, 2.20), (x, y, CEIL)], .008, RAIL, 6) for y in (-.47, -.93)]; [cyl_((x, y, 2.20), .017, .03, RAIL, 10, 'X') for y in (-.47, -.93)]
+  for c, s in (('B', 1), ('A', -1)):
+      CUR = CH[c]
+      LOW[0] = True
+      with at(sx=s): shell_slice(9.0, XA, False); end_module(); ceiling_joint(10.45, False)
+      E = 'F' if s > 0 else 'R'
+      for sg in (-1, 1):
+          S = 'L' if sg > 0 else 'R'; opened = (E, S) == ('F', 'R') or (E, S) == ('R', 'L'); hx = s * (LHB['door_x'] + LHB['door_w'] / 2 - .02)
+          rot = (0, 0, (math.pi if s > 0 else 0) + (0 if not opened else (sg * s * math.radians(88))))
+          def local(): door_leaf(LHB['door_w'] - .04, 1.93)
+          node(f'door_{E}_{S}', (hx, sg * (W + .02), .012), local, dict(swing_axis='y', state='open' if opened else 'closed'), rot)
 
-# ---- life in the bays
-CUR = CH['M']; LOW[0] = False
-with at(bx(5)):
-    bottle((.252, W - .095, .610)); tiffin((-.62, 1.28, .478)); newspaper((-.52, .62, .492), (0, 0, .25)); backpack((-.80, .95, .115), (0, math.pi / 2, .15)); suitcase((.86, .55, .105), (0, -math.pi / 2, 0)); duffel((-.60, .15, .005), (0, 0, .06)); chappal((-.12, .92, .002), .3)
-    folded_blanket((.62, 1.18, .478), rot=(0, 0, .08)); pillow((.60, 1.20, .575), (0, 0, .1)); hanging_bag((.70 - .027, W - .072, 1.505)); phone((.70, -W + .036, .800), (0, 0, math.pi / 2)); biscuit((-.10, W - .13, .706), (0, 0, .5)); bottle((.232, -W + .095, .610), rot=(0, 0, 2))
-    cloth_drape([(.36, .92, 1.46), (.335, .92, 1.695), (.42, .92, 1.700), (.66, .92, 1.698)], .46, 'gamcha', 5, .010, 30); duffel((.62, .10, 1.695), (0, 0, .05), BAG3, .50); backpack((-.82, -1.27, .115), (0, math.pi / 2, .08), BAG2)
-with at(bx(6)):
-    backpack((.80, 1.0, .115), (0, -math.pi / 2, .1), BAG3); duffel((-.60, .85, .005), (0, 0, 0), BAG, .55); suitcase((-.86, .18, .105), (0, math.pi / 2, 0)); chappal((.14, .60, .002), -.4, DRK); bottle((.252, W - .095, .610)); newspaper((.10, W - .16, .705), (0, 0, 1.4)); pillow((-.60, 1.18, 1.69)); folded_blanket((-.60, .55, 1.690)); hanging_bag((-.70 + .027, W - .072, 1.505), BAG2); tiffin((.60, 1.30, .478)); cloth_drape([(-.36, -.0, 1.40), (-.335, 0, 1.695), (-.42, 0, 1.70), (-.6, 0, 1.698)], .40, 'blanket', 4, .012, 24, (0, 1, 0), 2.)
-    duffel((.58, -1.27, .005), (0, 0, 1.57), BAG2, .42)
-for b in (1, 2, 3, 4, 7, 8, 9, 10):
-    CUR = CH[chunk_of(bx(b))]; LOW[0] = True
-    with at(bx(b)):
-        r = lambda a=.1: float(rng.uniform(-a, a)); k = b % 4
-        duffel((-.60, .95 + r(), .008), (0, 0, r()), (BAG, BAG2, BAG3)[b % 3]); (suitcase((.86, .40 + r(), .105), (0, -math.pi / 2, r())) if k in (1, 2) else backpack((.80, .40 + r(), .115), (0, -math.pi / 2, r())))
-        if k != 2: folded_blanket((.60, .9 + r(.3), 1.690)); pillow((.60, 1.22, 1.69))
-        if k in (1, 3): cloth_drape([(.36, .5, 1.42), (.335, .5, 1.695), (.42, .5, 1.700), (.62, .5, 1.698)], .42, 'gamcha' if k == 1 else 'blanket', 4, .011, 14, seed=b)
-        if k in (0, 2): hanging_bag((.70 - .027, W - .072, 1.505), (BAG3, BAG)[b % 2])
-        bottle((.252, W - .095, .610), hero=False); chappal((r(.1), .5 + r(.3), .002), r(.8), (LEA, DRK, BAG)[b % 3])
+  # ---- life in the bays
+  CUR = CH['M']; LOW[0] = False
+  with at(bx(5)):
+      bottle((.252, W - .095, .610)); tiffin((-.62, 1.28, .478)); newspaper((-.52, .62, .492), (0, 0, .25)); backpack((-.80, .95, .115), (0, math.pi / 2, .15)); suitcase((.86, .55, .105), (0, -math.pi / 2, 0)); duffel((-.60, .15, .005), (0, 0, .06)); chappal((-.12, .92, .002), .3)
+      folded_blanket((.62, 1.18, .478), rot=(0, 0, .08)); pillow((.60, 1.20, .575), (0, 0, .1)); hanging_bag((.70 - .027, W - .072, 1.505)); phone((.70, -W + .036, .800), (0, 0, math.pi / 2)); biscuit((-.10, W - .13, .706), (0, 0, .5)); bottle((.232, -W + .095, .610), rot=(0, 0, 2))
+      cloth_drape([(.36, .92, 1.46), (.335, .92, 1.695), (.42, .92, 1.700), (.66, .92, 1.698)], .46, 'gamcha', 5, .010, 30); duffel((.62, .10, 1.695), (0, 0, .05), BAG3, .50); backpack((-.82, -1.27, .115), (0, math.pi / 2, .08), BAG2)
+  with at(bx(6)):
+      backpack((.80, 1.0, .115), (0, -math.pi / 2, .1), BAG3); duffel((-.60, .85, .005), (0, 0, 0), BAG, .55); suitcase((-.86, .18, .105), (0, math.pi / 2, 0)); chappal((.14, .60, .002), -.4, DRK); bottle((.252, W - .095, .610)); newspaper((.10, W - .16, .705), (0, 0, 1.4)); pillow((-.60, 1.18, 1.69)); folded_blanket((-.60, .55, 1.690)); hanging_bag((-.70 + .027, W - .072, 1.505), BAG2); tiffin((.60, 1.30, .478)); cloth_drape([(-.36, -.0, 1.40), (-.335, 0, 1.695), (-.42, 0, 1.70), (-.6, 0, 1.698)], .40, 'blanket', 4, .012, 24, (0, 1, 0), 2.)
+      duffel((.58, -1.27, .005), (0, 0, 1.57), BAG2, .42)
+  for b in (1, 2, 3, 4, 7, 8, 9, 10):
+      CUR = CH[chunk_of(bx(b))]; LOW[0] = True
+      with at(bx(b)):
+          r = lambda a=.1: float(rng.uniform(-a, a)); k = b % 4
+          duffel((-.60, .95 + r(), .008), (0, 0, r()), (BAG, BAG2, BAG3)[b % 3]); (suitcase((.86, .40 + r(), .105), (0, -math.pi / 2, r())) if k in (1, 2) else backpack((.80, .40 + r(), .115), (0, -math.pi / 2, r())))
+          if k != 2: folded_blanket((.60, .9 + r(.3), 1.690)); pillow((.60, 1.22, 1.69))
+          if k in (1, 3): cloth_drape([(.36, .5, 1.42), (.335, .5, 1.695), (.42, .5, 1.700), (.62, .5, 1.698)], .42, 'gamcha' if k == 1 else 'blanket', 4, .011, 14, seed=b)
+          if k in (0, 2): hanging_bag((.70 - .027, W - .072, 1.505), (BAG3, BAG)[b % 2])
+          bottle((.252, W - .095, .610), hero=False); chappal((r(.1), .5 + r(.3), .002), r(.8), (LEA, DRK, BAG)[b % 3])
 
 # ------------------------------------------------------------------ to meshes
 def to_obj(B, name, origin=(0, 0, 0)):
@@ -683,23 +685,28 @@ def empty(name, loc, parent=None, extras=None, rot=(0, 0, 0)):
     e = link(bpy.data.objects.new(name, None)); e.empty_display_size = .1; e.location = loc; e.rotation_euler = rot; e.parent = parent
     for k, val in (extras or {}).items(): e[k] = val
     return e
-UP = Vector((0, 0, FL)); static = empty('static', UP); MESH = []
-for k, B in CH.items(): o = to_obj(B, f'static_{k}'); o.parent = static; MESH.append(o)
-for name, org, B, ex, rot, par, loc in NODES:
-    if par == 'axis': p = empty(name.replace('blades', 'axis'), org + UP, rot=rot); e = empty(name, (0, 0, 0), p, ex)
-    else: e = empty(name, org + UP, None, ex, rot or (0, 0, 0))
-    o = to_obj(B, 'mesh_' + name, (0, 0, 0) if loc else org); o.parent = e; MESH.append(o)
-for b in HERO:
-    X = bx(b); empty(f'cup_spot_{b}', Vector((X + .06, W - .20, .706)) + UP); empty(f'cup_spot_{b}_R', Vector((X + .03, -W + .19, .706)) + UP)
-    for S, sg in (('L', 1), ('R', -1)):   # eye of a passenger with their back to the rear partition, turned to the glass; three.js cameras look along local -Z
-        eye = Vector((X - .47, sg * (W - .40), 1.17)); tgt = Vector((X + .35, sg * (W + .9), 1.10)); empty(f'seat_window_{b}_{S}', eye + UP, None, dict(eye_above_floor=1.17), ((tgt - eye).to_track_quat('-Z', 'Y') @ Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0))).to_quaternion()).to_euler())
-bpy.context.view_layer.update()
-for k in CH: print('TRIS', k, tris([bpy.data.objects[f'static_{k}']]))
-print('TRIS total', tris(MESH))
-if '--stat' in sys.argv:
-    for (k, l), (n, t) in sorted(USE.items(), key=lambda x: -x[1][1]): print(f'USE {k:16s} {"low" if l else "HERO"} n={n:4d} each={t // n:6d} total={t}')
-    for k, B in CH.items():
-        cnt = np.bincount(np.concatenate(B.qm), minlength=len(ML)) * 2 + np.bincount(np.concatenate(B.tm), minlength=len(ML)); print(k, {ML[i].name: int(c) for i, c in enumerate(cnt) if c})
+UP = Vector((0, 0, FL)); MESH = []
+def build_nodes():
+    """Static chunks, moving parts at their hinges."""
+    static = empty('static', UP)
+    for k, B in CH.items(): o = to_obj(B, f'static_{k}'); o.parent = static; MESH.append(o)
+    for name, org, B, ex, rot, par, loc in NODES:
+        if par == 'axis': p = empty(name.replace('blades', 'axis'), org + UP, rot=rot); e = empty(name, (0, 0, 0), p, ex)
+        else: e = empty(name, org + UP, None, ex, rot or (0, 0, 0))
+        o = to_obj(B, 'mesh_' + name, (0, 0, 0) if loc else org); o.parent = e; MESH.append(o)
+if MAIN:
+  build_nodes()
+  for b in HERO:
+      X = bx(b); empty(f'cup_spot_{b}', Vector((X + .06, W - .20, .706)) + UP); empty(f'cup_spot_{b}_R', Vector((X + .03, -W + .19, .706)) + UP)
+      for S, sg in (('L', 1), ('R', -1)):   # eye of a passenger with their back to the rear partition, turned to the glass; three.js cameras look along local -Z
+          eye = Vector((X - .47, sg * (W - .40), 1.17)); tgt = Vector((X + .35, sg * (W + .9), 1.10)); empty(f'seat_window_{b}_{S}', eye + UP, None, dict(eye_above_floor=1.17), ((tgt - eye).to_track_quat('-Z', 'Y') @ Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0))).to_quaternion()).to_euler())
+  bpy.context.view_layer.update()
+  for k in CH: print('TRIS', k, tris([bpy.data.objects[f'static_{k}']]))
+  print('TRIS total', tris(MESH))
+  if '--stat' in sys.argv:
+      for (k, l), (n, t) in sorted(USE.items(), key=lambda x: -x[1][1]): print(f'USE {k:16s} {"low" if l else "HERO"} n={n:4d} each={t // n:6d} total={t}')
+      for k, B in CH.items():
+          cnt = np.bincount(np.concatenate(B.qm), minlength=len(ML)) * 2 + np.bincount(np.concatenate(B.tm), minlength=len(ML)); print(k, {ML[i].name: int(c) for i, c in enumerate(cnt) if c})
 
 # ------------------------------------------------------------------ light
 LK = 1.0; SEAT_LAMP = .78   # lamp irradiance on a lower berth after normalising
@@ -721,10 +728,10 @@ def repair(objs):
             if f[0][2] < .30: v = C[[k[1] for k in f]].mean(0) * (.85 if f[0][2] < .1 else .6); c[i] = np.maximum(c[i], v); fixed += 1
         o.data.color_attributes[BAKE_ATTR].data.foreach_set('color', c.ravel())
     print('REPAIR', fixed, 'of', len(A))
-def finish_bake(objs):
+def finish_bake(objs, gain=None):
     """Lift daylight for a readable room, add grime at the floor and under the berths (stored in the light, so it needs no texture)."""
     ref = bpy.data.objects['static_M']; rc = np.empty(len(ref.data.vertices) * 4, np.float32); ref.data.color_attributes[BAKE_ATTR].data.foreach_get('color', rc); rc = rc.reshape(-1, 4); rv = np.empty(len(rc) * 3, np.float32); ref.data.vertices.foreach_get('co', rv); rv = rv.reshape(-1, 3)
-    seat = (rv[:, 2] > .46) & (rv[:, 2] < .50) & (abs(rv[:, 1]) < 1.5); kl = SEAT_LAMP / max(float(np.median(rc[seat, 1] ** 2 * 4)), 1e-4); ks = max(float(np.percentile(rc[:, 3], 96)), 1e-3); print('LIGHT gain lamp', round(kl, 3), 'sky p96', round(ks, 3), 'sky median', round(float(np.median(rc[:, 3])), 3))
+    seat = (rv[:, 2] > .46) & (rv[:, 2] < .50) & (abs(rv[:, 1]) < 1.5); kl = gain or SEAT_LAMP / max(float(np.median(rc[seat, 1] ** 2 * 4)), 1e-4); ks = max(float(np.percentile(rc[:, 3], 96)), 1e-3); print('LIGHT gain lamp', round(kl, 3), 'sky p96', round(ks, 3), 'sky median', round(float(np.median(rc[:, 3])), 3))
     for o in objs:
         me = o.data; n = len(me.vertices); c = np.empty(n * 4, np.float32); at_ = me.color_attributes[BAKE_ATTR].data; at_.foreach_get('color', c); c = c.reshape(-1, 4); w = np.empty(n * 3, np.float32); me.vertices.foreach_get('co', w); M4 = np.array(o.matrix_world); w = w.reshape(-1, 3) @ M4[:3, :3].T + M4[:3, 3]; x, y, z = w[:, 0], w[:, 1], w[:, 2] - FL
         g = .5 + .5 * noise(x * 3, y * 3, z * 3, 1.7); g2 = .5 + .5 * noise(x * 11, y * 11, z * 9, 1.3); low = np.clip(1 - z / .45, 0, 1) ** 1.5; f = 1 - low * (.18 + .22 * g + .10 * g2)
@@ -734,10 +741,11 @@ def finish_bake(objs):
         c[:, :3] = np.clip(c[:, :3] * np.sqrt(f * kl)[:, None], 0, 1); c[:, 3] = np.clip(np.power(np.clip(c[:, 3] / ks, 0, 1), .47) * .98, 0, 1) * f; at_.foreach_set('color', c.ravel()); me.update()
         a = me.attributes.get('dirt'); a and me.attributes.remove(a)
         print('BAKE', o.name, 'lamp', np.round(np.percentile(c[:, 1] ** 2 * 4, (10, 50, 90)), 2), 'sky', np.round(np.percentile(c[:, 3], (10, 50, 90)), 2)) if o.name.startswith('static') else None
-if '--nobake' not in sys.argv:
-    add_lights(LK); bake_light(MESH, samples=28 if FAST else 48, lamp_gain=.3, smooth_iters=2); bpy.ops.wm.save_as_mainfile(filepath=f'{PREV}/int_sleeper_baked.blend'); repair(MESH); finish_bake(MESH)
-    for l in [o for o in bpy.context.scene.objects if o.type == 'LIGHT']: bpy.data.objects.remove(l)
-export('int_sleeper')
-if '--prev' in sys.argv:
-    add_lights(); vs = dict(seat=((-1.37, 1.10, 2.47), (.6, -.3, 2.25), 22), up=((-1.2, -.5, 2.4), (-.7, .9, 3.2), 20), aisle=((-3.6, -.7, 2.85), (4, -.62, 2.35), 24))
-    for k, (e, t, l) in vs.items(): preview(f'int_sleeper_{k}', e, t, 'day', l, (960, 600), 24)
+if MAIN:
+  if '--nobake' not in sys.argv:
+      add_lights(LK); bake_light(MESH, samples=28 if FAST else 48, lamp_gain=.3, smooth_iters=2); bpy.ops.wm.save_as_mainfile(filepath=f'{PREV}/int_sleeper_baked.blend'); repair(MESH); finish_bake(MESH)
+      for l in [o for o in bpy.context.scene.objects if o.type == 'LIGHT']: bpy.data.objects.remove(l)
+  export('int_sleeper')
+  if '--prev' in sys.argv:
+      add_lights(); vs = dict(seat=((-1.37, 1.10, 2.47), (.6, -.3, 2.25), 22), up=((-1.2, -.5, 2.4), (-.7, .9, 3.2), 20), aisle=((-3.6, -.7, 2.85), (4, -.62, 2.35), 24))
+      for k, (e, t, l) in vs.items(): preview(f'int_sleeper_{k}', e, t, 'day', l, (960, 600), 24)

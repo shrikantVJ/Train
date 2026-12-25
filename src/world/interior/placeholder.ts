@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { bayX, type Layout } from './layout';
+import { EMU, EMU_BENCHES, isSeatInterior, seatCount, seatView } from './seats';
 
 const M = (name: string, color: string, roughness: number, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ name, color, roughness, metalness, ...extra });
 /** Rough analytic light so the stand-in is not flat: ceiling tubes fall off with distance, sky comes from the nearest window. */
@@ -25,8 +26,11 @@ export function buildPlaceholder(l: Layout, focus: number[]): THREE.Group {
   const bottom = l.winY - l.winH / 2, top = l.winY + l.winH / 2, len = l.pitch * l.bays + 0.2, mid = l.firstX + (l.pitch * (l.bays - 1)) / 2;
   put('floor', plane(23, 2 * W, 90, 16).rotateX(-Math.PI / 2), 0, f, 0); put('ceil', plane(23, 2 * W, 90, 16).rotateX(Math.PI / 2), 0, l.ceil, 0);
   for (const s of [-1, 1]) { const strip = (y0: number, y1: number) => put('wall', plane(len, y1 - y0, 90, 8).rotateY(s > 0 ? Math.PI : 0), mid, (y0 + y1) / 2, s * W); strip(f, bottom); strip(top, l.ceil); }
-  for (let b = 1; b <= l.bays; b++) { const x = bayX(l, b);
-    for (const s of [-1, 1]) { const gap = l.pitch - l.winW; put('wall', plane(gap, l.winH, 6, 8).rotateY(s > 0 ? Math.PI : 0), x + l.pitch / 2, l.winY, s * W); for (const y of [bottom, top]) put('steel', rb(l.winW + 0.06, 0.035, 0.07, 0.008), x, y, s * (W + 0.02)); for (const e of [-1, 1]) put('steel', rb(0.035, l.winH, 0.07, 0.008), x + (e * l.winW) / 2, l.winY, s * (W + 0.02)); for (let i = 1; i <= l.bars; i++) put('steel', bar('x', l.winW, 0.0075), x, bottom + (l.winH * i) / (l.bars + 1), s * (W + 0.015)); }
+  const seats = isSeatInterior(l.asset) ? l.asset : null; if (seats === 'int_chair') for (let n = 1; n <= seatCount(seats); n++) { const v = seatView(seats, n), { x, y, z } = v.seat; put('rexine', rb(0.46, 0.1, 0.44, 0.03), x, y - 0.05, z); put('rexine', rb(0.1, 0.74, 0.44, 0.04).rotateZ(v.facing * 0.2), x - v.facing * 0.27, y + 0.34, z); }
+  if (seats === 'int_emu') for (const q of EMU_BENCHES) { const z = q.side * (EMU.half - 0.6); put('steel', rb(0.44, 0.03, 1.17), q.x + q.facing * 0.24, f + 0.45, z); put('steel', rb(0.03, 0.46, 1.17), q.x + q.facing * 0.03, f + 0.72, z); }
+  for (let b = 1; b <= l.bays; b++) { const x = bayX(l, b), way = l.openDoors && (b - 1 - l.openDoors.first) % 4 === 0;
+    for (const s of [-1, 1]) { const gap = l.pitch - l.winW; put('wall', plane(gap, l.winH, 6, 8).rotateY(s > 0 ? Math.PI : 0), x + l.pitch / 2, l.winY, s * W); if (way) continue; for (const y of [bottom, top]) put('steel', rb(l.winW + 0.06, 0.035, 0.07, 0.008), x, y, s * (W + 0.02)); for (const e of [-1, 1]) put('steel', rb(0.035, l.winH, 0.07, 0.008), x + (e * l.winW) / 2, l.winY, s * (W + 0.02)); for (let i = 1; i <= l.bars; i++) put('steel', bar('x', l.winW, 0.0075), x, bottom + (l.winH * i) / (l.bars + 1), s * (W + 0.015)); }
+    if (seats) { for (const z of [-0.36, 0.36]) put('tube', rb(0.9, 0.02, 0.07), x, l.ceil - 0.03, z); if (focus.includes(b)) put('glass', plane(l.winW, l.winH, 1, 1), x, l.winY, W - 0.012); continue; }
     for (const e of [-1, 1]) { for (const [i, y] of [l.berths.main[0], l.berths.main[2]].entries()) { put('rexine', rb(0.6, 0.075, 1.86, 0.03), x + e * 0.585, f + y - 0.035, -0.6); put('dark', rb(0.6, 0.02, 1.86), x + e * 0.585, f + y - 0.085, -0.6); if (i) for (const zz of [-0.05, -1.1]) put('steel', bar('y', 0.6, 0.006), x + e * 0.32, l.ceil - 0.3, zz); } }
     put('wall', rb(0.03, 2.05, 1.93, 0.006), x - 0.9, f + 1.03, -0.58); put('steel', bar('y', 2.33, 0.019), x - 0.9, f + 1.17, 0.42); for (let i = 0; i < 5; i++) put('steel', bar('x', 0.24, 0.01), x - 0.76, f + 0.55 + i * 0.27, 0.42);
     for (const e of [-1, 1]) put('rexine', rb(0.8, 0.075, 0.55, 0.03), x + e * 0.44, f + l.berths.side[0] - 0.035, 1.25); put('rexine', rb(1.74, 0.075, 0.55, 0.03), x, f + l.berths.side[1] - 0.035, 1.25); put('steel', bar('x', 1.7, 0.012), x, f + l.berths.side[1] + 0.12, 0.99);

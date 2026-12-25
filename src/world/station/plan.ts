@@ -21,3 +21,10 @@ export function planStation(q: StationSpan): StationPlan {
   const nf = Math.min(3, Math.max(0, l.fob)), fobs = nf === 1 ? [snap(mid + len * 0.1) + 6] : Array.from({ length: nf }, (_, i) => snap(s0 + len * ((i + 0.75) / (nf + 0.5))) + 6);
   return { s, s0, s1, mid, len, small, passing, platforms: P, buildingSide: side, buildingD: d, dMin: lo.dMin, dMax: hi.dMax, roofs, fobs };
 }
+
+/** Room for a camera on our own platform: in the open air beyond the roof where there is any, clear of stairs, lamp posts and stalls. The station keeps this place free (see build.ts). */
+export function photoSpot(p: StationPlan): { s: number; q: number } {
+  const roofEnd = p.roofs.reduce((m, r) => (r.kind === 'shelters' ? m : Math.max(m, r.b)), -Infinity), nose = p.passing ? p.s1 - 60 : p.s; let s = Number.isFinite(roofEnd) && roofEnd < p.s1 - 45 ? Math.min(p.s1 - 26, Math.max(roofEnd + 14, nose - 34)) : p.passing ? p.mid + p.len * 0.22 : nose - 46;
+  for (let k = 0; k < 40; k++) { const post = Math.abs(((s - p.s0 - 9 + 12) % 24) - 12), bad = p.fobs.some((q) => s > q - 30 && s < q + 9) || (post < 4 && !p.roofs.some((r) => s > r.a - 5 && s < r.b + 5)) || p.roofs.some((r) => r.kind === 'shelters' && s > r.a - 3 && s < r.b + 8 && Math.abs(((s - r.a - 3 + 3) % 6) - 3) < 1.2); if (!bad) break; s -= 1.5; }
+  return { s: Math.max(p.s0 + 40, Math.min(p.s1 - 14, s)), q: 3.7 };
+}

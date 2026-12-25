@@ -4,8 +4,8 @@ import { DEPTH, HEAD } from './common';
  * Colour maths is identical in every tier; only the inputs differ.
  */
 export const FINAL = HEAD + DEPTH + /* glsl */ `
-uniform sampler2D tScene, tLens, tAo, tBloom, tShafts, tDepth; uniform vec2 uFull, uOut; uniform float uExposure, uBloom, uShaft, uAoAmount, uVignette, uGrain, uDither, uSharpen, uRain, uTime, uAspect, uEdge; uniform int uFrame;
-uniform vec3 uShaftColor, uWhite, uShadow, uHigh, uFloor; uniform vec2 uLook; // contrast, saturation
+uniform sampler2D tScene, tLens, tAo, tBloom, tShafts, tDepth, tLocal; uniform float uLocal; uniform vec2 uFull, uOut; uniform float uTrim, uExposure, uBloom, uShaft, uAoAmount, uVignette, uGrain, uDither, uSharpen, uRain, uTime, uAspect, uEdge; uniform int uFrame;
+uniform vec3 uShaftColor, uWhite, uShadow, uHigh, uFloor; uniform float uDim; uniform vec2 uLook; // contrast, saturation
 out vec4 outColor;
 
 vec3 scene(vec2 uv) { return safe(textureLod(tScene, uv, 0.0).rgb); }
@@ -46,7 +46,8 @@ vec3 agx(vec3 c) {
   c = INSET * (TO2020 * c); c = clamp((log2(max(c, 1e-10)) + 12.47393) / 16.5, 0.0, 1.0); vec3 x2 = c * c, x4 = x2 * x2;
   c = 15.5 * x4 * x2 - 40.14 * x4 * c + 31.96 * x4 - 6.868 * x2 * c + 0.4298 * x2 + 0.1191 * c - 0.00232;
   // Look, applied where film would hold it: contrast round mid grey, then saturation, then split tone.
-  c = max(c, 0.0); float l = luma(c); c = pow(c, vec3(uLook.x)) * pow(0.46, 1.0 - uLook.x); c = min(c, 1.0); l = luma(c); c = max(mix(vec3(l), c, uLook.y), 0.0);
+  c = max(c, 0.0); float l = luma(c); c = pow(c, vec3(uLook.x)) * pow(0.46, 1.0 - uLook.x); c = min(c, 1.0); l = luma(c); c = max(mix(vec3(l), c, uLook.y * mix(uDim, 1.0, smoothstep(0.12, 0.5, l))), 0.0); // moonlit tones lose colour as they do to the eye, lamps keep theirs
+ 
   float sh = 1.0 - smoothstep(0.0, 0.5, l), hh = smoothstep(0.4, 0.95, l) * (1.0 - smoothstep(0.93, 1.0, l)); c += uShadow * sh + uHigh * hh;
   return clamp(FROM2020 * pow(max(OUTSET * c, 0.0), vec3(2.2)), 0.0, 1.0);
 }
@@ -82,8 +83,12 @@ void main() {
 #ifdef USE_SHAFTS
   col += uShaftColor * textureLod(tShafts, uv, 0.0).r * uShaft;
 #endif
+#ifdef USE_BLOOM
+  // Phone cameras expose each part of the picture a little on its own: a dim coach opens up while the bright window holds.
+  if (uLocal > 0.0) col *= exp2(-uLocal * clamp(log2(luma(textureLod(tLocal, uv, 0.0).rgb) * uExposure + 1e-3) + 2.1, -3.5, 3.0));
+#endif
   vec2 v = (vUv - 0.5) * vec2(mix(1.0, uAspect, 0.35), 1.0); float vig = 1.0 / pow(1.0 + dot(v, v) * uVignette, 2.0);
-  col = oetf(agx(col * uWhite * (uExposure * vig)));
+  col = oetf(agx(col * uWhite * (uExposure * uTrim * vig)));
   col = uFloor + col * (1.0 - uFloor); // film base: the darkest tone is never empty black
   ivec2 px = ivec2(gl_FragCoord.xy);
   if (uGrain > 0.0) { float g = dot(rand3(px, uFrame) + rand3(px / 2 + 911, uFrame) * 0.5, vec3(1.0)) / 4.5 - 0.5, l = luma(col); col += g * uGrain * (0.25 + 0.75 * smoothstep(0.02, 0.35, l)) * (1.0 - 0.75 * l); }

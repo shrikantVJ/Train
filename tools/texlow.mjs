@@ -1,0 +1,4 @@
+// Small copies of the tiling textures for phones: colour 512, relief and roughness 256. Low tier loads all of them, medium only the roughness maps. Run again after changing public/textures. node tools/texlow.mjs
+import fs from 'node:fs'; import sharp from 'sharp'; const from = 'public/textures', to = 'public/texlow'; fs.mkdirSync(to, { recursive: true }); let a = 0, b = 0;
+for (const f of fs.readdirSync(from)) { const k = /^(?!ground_)(.+)_(a|n|orm)\.webp$/.exec(f); if (!k) continue; const s = `${from}/${f}`, d = `${to}/${f}`, md = await sharp(s).metadata(), w = k[2] === 'a' ? 512 : 256; await sharp(s).resize(Math.min(w, md.width), null, { kernel: 'lanczos3' }).webp({ quality: k[2] === 'a' ? 70 : k[2] === 'n' ? 78 : 62, effort: 6 }).toFile(d); if (fs.statSync(d).size > fs.statSync(s).size) fs.copyFileSync(s, d); a += fs.statSync(s).size; b += fs.statSync(d).size; }
+console.log(`${(a / 1e6).toFixed(1)} MB -> ${(b / 1e6).toFixed(1)} MB`);

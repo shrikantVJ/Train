@@ -108,3 +108,4 @@ export { createTraffic, type Traffic, type TrafficTrain } from './traffic';
 export { createLiveSync, type LiveSync } from './providers';
 export { coachOffset, projectLatLon, trainLength } from './stops';
 export { activeRuns, istDate, istMidnight, pickRun } from './runs';
+export { findMeets, meetPlace, showMeets, shownMeets, type Meet } from './meets';

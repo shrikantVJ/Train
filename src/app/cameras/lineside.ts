@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Ctx } from '../../core/contracts';
 import { clamp, damp, hash2, lerp, smooth } from '../../core/rng';
-import { backTo, clampS, featureAt, ground, stationAt, stationSpots, trainLength, type Pt, type StationSpot } from './railway';
+import { builtAt, clampS, featureAt, ground, stationAt, stationSpots, trainLength, type Pt, type StationSpot } from './railway';
 import { Look, RAD, Spring, lookAlong, smoother, wander } from './motion';
 import type { Pose, Rig, RigFrame } from './types';
 
@@ -17,11 +17,11 @@ export class TracksideRig implements Rig {
   private place(ctx: Ctx, s: number, d: number, up: number, o: Pt) { ctx.track.at(s, d, 0, o); const rail = o.y, g = ground(ctx, o.x, o.z, s); o.y = Math.max(g + up, rail + 0.1); return g - rail; }
   private score(ctx: Ctx, s: number, side: -1 | 1, d: number, up: number): number {
     if (s < 20 || s > ctx.track.length - 20 || featureAt(ctx, 'tunnel', s, 70) > 0) return -99; const st = stationAt(ctx, s).w; if (st > 0.02) return -20; const f = ctx.track.frameAt(s), curv = f.curvature, rx = f.rx, rz = f.rz; let v = hash2(Math.round(s / 20), side + 7) * 0.5;
-    const rel = this.place(ctx, s, d, up, A), bridge = featureAt(ctx, 'bridge', s, 60); if (bridge > 0) v += 1.6 + (bridge < 1 ? 0.6 : 0); else { if (rel < -4) v += (rel + 4) * 0.25; if (rel > 1.5) v -= (rel - 1.5) * 0.35; }
+    const rel = this.place(ctx, s, d, up, A); if (builtAt(A.x, A.z, 2.5) > 0) return -40; const bridge = featureAt(ctx, 'bridge', s, 60); if (bridge > 0) v += 1.6 + (bridge < 1 ? 0.6 : 0); else { if (rel < -4) v += (rel + 4) * 0.25; if (rel > 1.5) v -= (rel - 1.5) * 0.35; }
     v += clamp(curv * side * 700, -0.5, 1.4); // inside of a curve shows every coach
     for (const q of ctx.route.features) if ((q.type === 'lake' || q.type === 'river' || q.type === 'hill') && s > q.s0 - 100 && s < q.s1 + 100) v += q.side === 0 ? 0.4 : q.side === -side ? 1.3 : 0.1; // water or hills behind the train
     const e = ctx.env, l = e.night < 0.7 ? e.sunDir : e.moonDir, lit = (l.x * rx + l.z * rz) * side; v += e.night < 0.7 && e.sunDir.y < 0.2 ? Math.abs(lit) * 0.9 + (lit < 0 ? 0.35 : 0) : lit * 0.5; if (side > 0) v -= 0.55; if (side === this.lastSide) v -= 0.35;
-    for (const b of [70, 150]) { if (s - b < 0) continue; ctx.track.at(s - b, 0, 3, B); for (const k of [0.25, 0.5, 0.75]) { const x = lerp(A.x, B.x, k), z = lerp(A.z, B.z, k); if (ground(ctx, x, z, s - b * k) > lerp(A.y, B.y, k) - 0.2) v -= 0.7; } } return v;
+    for (const b of [70, 150]) { if (s - b < 0) continue; ctx.track.at(s - b, 0, 3, B); for (const k of [0.25, 0.5, 0.75]) { const x = lerp(A.x, B.x, k), z = lerp(A.z, B.z, k); const h = builtAt(x, z, 0.5); if (ground(ctx, x, z, s - b * k) + h > lerp(A.y, B.y, k) - 0.2) v -= h ? 3 : 0.7; } } return v;
   }
   private pick(f: RigFrame) {
     const { ctx } = f, v = ctx.speed, head = ctx.visualS, L = trainLength(ctx); this.n++; this.want = false; this.t = this.passed = this.slow = 0; this.fresh = true; this.zoom = this.tz = 1; this.look.set(0, 0, 50); let best: Spot | null = null; const r = (k: number) => hash2(this.n * 31 + k, Math.round(head / 50));
@@ -55,30 +55,30 @@ const pick = (n: RigFrame['input']) => ({ dx: n.dx, dy: n.dy, dragging: n.draggi
 
 /** Waiting on the platform with everyone else. With no station near it hands over to the photographer until one is. */
 export class PlatformRig implements Rig {
-  readonly mode = 'platform'; readonly inside = false; readonly fixed = true; private st: StationSpot | null = null; private alt = new TracksideRig(); private s = 0; private look = new Look(26, 75); private auto = 1; private yaw = new Spring(0, 3.2); private fresh = true; private want = false; private walk = 0; private vw = 0; private told = ''; private seen = 0; private settle = new Spring(0, 1.1); private fov = new Spring(50, 1.6);
+  readonly mode = 'platform'; readonly inside = false; readonly fixed = true; private st: StationSpot | null = null; private alt = new TracksideRig(); private s = 0; private look = new Look(20, 72); private yaw = new Spring(0, 0.9); private fresh = true; private want = false; private walk = 0; private vw = 0; private told = ''; private turn = new Spring(0, 0.85); private fov = new Spring(50, 0.9); private t = 0;
   constructor(private coachAt: () => number) {}
   /** The station whose platform makes sense now, or null. */
   static near(ctx: Ctx): StationSpot | null { let best: StationSpot | null = null, bw = Infinity; const L = trainLength(ctx), h = ctx.visualS; for (const q of stationSpots(ctx)) { const d = q.s - h; if (d < -(L + 260) || d > (q.stop >= 0 ? 1450 : 900)) continue; const w = d >= -30 ? d - (q.stop >= 0 ? 900 : 0) : -d * 2 + 400; if (w < bw) { bw = w; best = q; } } return best; }
   enter(f: RigFrame, from: Pose | null) {
-    this.want = false; this.st = PlatformRig.near(f.ctx); this.fresh = true; this.auto = 1; this.walk = this.vw = 0; this.seen = 0; this.settle.set(0); this.look.set(0, 0, 50); this.look.fovMin = 24;
+    this.want = false; this.st = PlatformRig.near(f.ctx); this.fresh = true; this.walk = this.vw = this.t = 0; this.look.set(0, 0, 50); void this.coachAt;
     if (!this.st) { this.alt.enter(f); if (from) { const n = stationSpots(f.ctx).find((q) => q.s > f.ctx.visualS); if (n && this.told !== n.code) { this.told = n.code; f.ctx.bus.emit('toast', { text: `Next platform: ${n.name}, in ${Math.max(1, Math.round((n.s - f.ctx.visualS) / 1000))} km. Watching from the lineside until then.` }); } } return; }
-    this.s = clampS(f.ctx, this.stand(f.ctx, this.st));
+    this.s = clampS(f.ctx, this.st.photo.s);
   }
-  /** Where to stand: by your own coach where it will stop, so the loco sweeps past first. */
-  private stand(ctx: Ctx, q: StationSpot) { const at = q.stop >= 0 && ctx.train.status === 'halted' && Math.abs(ctx.visualS - q.s) < 400 ? ctx.visualS : q.s, b = q.stop >= 0 ? Math.min(backTo(ctx, this.coachAt()) - 9, q.len * 0.55) : q.len * 0.3; return clamp(at - Math.max(26, b), q.s0 + 24, q.s1 - 12); }
   snap() { this.want = true; } wantsCut() { return this.want || (!this.st && this.alt.wantsCut()); }
   cut(f: RigFrame) { if (this.want || PlatformRig.near(f.ctx)) this.enter(f, null); else this.alt.cut(f); }
   update(f: RigFrame, o: Pose) {
-    const { ctx, dt, input: n } = f, q = this.st; if (!q) { const nx = PlatformRig.near(ctx); if (nx && nx.s - ctx.visualS > 0) this.want = true; this.alt.update(f, o); return; } const L = trainLength(ctx), still = f.opt.reducedMotion ? 0 : 1, t = ctx.time;
-    // Strolling along the platform with two fingers or W and S.
-    this.vw += (clamp(n.walk + (n.strafe ? 0 : 0) - n.panY / Math.max(dt, 1e-3) / 380, -1.6, 1.6) * 1.5 * (Math.cos(this.look.y + this.yaw.x) < 0 ? -1 : 1) - this.vw) * damp(5, dt); this.walk = clamp(this.walk + this.vw * dt, -q.len * 0.45, 90); const s = clampS(ctx, this.s + this.walk), h = ctx.track.frameAt(s), tan = Math.atan2(h.tz, h.tx), side = q.side, eye = 1.6, d = side * (1.68 + lerp(2.7, 2.5, f.tall)), ds = ctx.visualS - s;
+    const { ctx, dt, input: n } = f, q = this.st; if (!q) { const nx = PlatformRig.near(ctx); if (nx && nx.s - ctx.visualS > 0) this.want = true; this.alt.update(f, o); return; } const L = trainLength(ctx), still = f.opt.reducedMotion ? 0 : 1, t = ctx.time; this.t += dt;
+    // Strolling along the platform with two fingers or W and S; otherwise a very slow drift, as if shifting weight.
+    this.vw += (clamp(n.walk - n.panY / Math.max(dt, 1e-3) / 380, -1.6, 1.6) * 1.5 * (Math.cos(this.look.y + this.yaw.x) < 0 ? -1 : 1) - this.vw) * damp(5, dt); this.walk = clamp(this.walk + this.vw * dt, q.s0 + 4 - this.s, q.s1 - 4 - this.s); const drift = still * Math.sin(this.t * 0.045) * 0.9, s = clampS(ctx, this.s + this.walk + drift), h = ctx.track.frameAt(s), tan = Math.atan2(h.tz, h.tx), side = q.side, eye = lerp(1.5, 1.42, f.tall), d = side * (1.68 + q.photo.q + still * 0.12 * Math.sin(this.t * 0.031)), ds = ctx.visualS - s, v = ctx.speed;
     ctx.track.at(s, d, 0.76 + eye + Math.sin(t * 1.5) * 0.003 * still + Math.abs(Math.sin(this.walk * 4.2)) * 0.02 * still, A);
+    // Look along the platform, vanishing point a little to the platform side of the middle, so the train runs in through one half of the picture and the crowd stands in the other.
     // Local yaw: 0 = the way the train runs, pi = up the line where it comes from. Seen from the platform the train is on the -side.
-    const dist = Math.abs(d) - 0.4, nose = Math.atan2(ds - 3, dist), square = -side * (Math.PI / 2), up = -side * (Math.PI - lerp(13, 9, f.tall) * RAD), v = ctx.speed; let a: number;
-    if (ds < 0) a = Math.abs(ds) > 70 ? up : square - side * Math.max(-nose, 0) ; else { this.seen += dt; const toTail = ds - L; const rake = square - side * lerp(52, 69, f.tall) * RAD, down = square + side * clamp(Math.atan2(toTail - 6, dist), lerp(56, 66, f.tall) * RAD, 85 * RAD), leaving = smooth(L * 0.45, L + 10, ds) * (q.stop < 0 || ctx.train.status !== 'halted' ? 1 : 0), w = this.settle.to(leaving, dt); const follow = square + side * Math.min(nose, 0.5); a = this.seen < 2.2 && v > 1.5 ? lerp(follow, rake, smoother(this.seen / 2.2)) : lerp(rake, down, w); if (toTail > 260) this.want = true; }
-    if (ds < -2700) this.want = true; if (this.fresh) { this.yaw.set(a); this.fov.set(ds < 0 ? lerp(lerp(22, 27, f.tall), lerp(50, 64, f.tall), 1 - smooth(30, 260, -ds)) : lerp(50, 64, f.tall)); this.fresh = false; } else this.yaw.to(a, dt); const lim = 3.4; this.look.update(dt, n, { yaw0: -lim, yaw1: lim, pitch0: -0.9, pitch1: 0.9 });
-    if (n.idle > 9 && v > 1) { const b = damp(0.7, dt); this.look.yaw -= this.look.yaw * b; this.look.pitch -= this.look.pitch * b; }
-    const quake = still * clamp(v / 26, 0, 1.2) ** 1.6 * (ds > -10 && ds < L ? 1 : 0), Y = tan + this.yaw.x + this.look.y + wander(t * 0.45, 1) * 0.006 * still + wander(t * 21, 2) * 0.0016 * quake, P = this.look.p - lerp(0.0, 0.015, f.tall) + wander(t * 0.5, 3) * 0.004 * still + wander(t * 25, 4) * 0.002 * quake;
-    o.pos.set(A.x, A.y, A.z); D.set(Math.cos(Y) * Math.cos(P), Math.sin(P), Math.sin(Y) * Math.cos(P)); lookAlong(D, o.quat, wander(t * 0.3, 5) * 0.003 * still); this.fov.to(lerp(lerp(50, 64, f.tall), lerp(22, 27, f.tall), Math.max(smooth(30, 260, -ds), 0.6 * smooth(L + 10, L + 160, ds))), dt); o.fov = clamp(this.fov.x * (50 / this.look.f), 16, 78); o.near = 0.08; o.far = 30000; o.exit.set(0, 1, 0);
+    const wide = lerp(46, 55, f.tall), gone = smooth(L + 6, L + 200, ds), far = Math.max(smooth(70, 460, -ds), 0.62 * gone), fovT = lerp(wide, lerp(24, 29, f.tall), far), hf = Math.atan(Math.tan((this.fov.x * RAD) / 2) * ctx.camera.aspect), off = hf * lerp(0.42, 0.3, f.tall), moved = ds > L * 0.55 && v > 1 && !(q.stop >= 0 && ctx.train.status === 'halted');
+    // Hold the frame while it arrives and while it stands; once most of it has left, turn round with the last coaches and watch the tail lamp.
+    const w = this.turn.to(moved && ds > L - Math.max(30, v * 2.4) ? 1 : 0, dt), e = smoother(clamp(w, 0, 1)), a = -side * lerp(Math.PI - off, off * 0.9, e); if (ds > L + 420 || ds < -2700) this.want = true;
+    if (this.fresh) { const away = ds > L - 30 && v > 1; this.turn.set(away ? 1 : 0); this.yaw.set(-side * (away ? off * 0.9 : Math.PI - off)); this.fov.set(fovT); this.fresh = false; } else { this.yaw.w = 2.4; this.yaw.to(a, dt); this.fov.to(fovT, dt); }
+    const lim = 3.4; this.look.update(dt, n, { yaw0: -lim, yaw1: lim, pitch0: -0.9, pitch1: 0.9 }); if (n.idle > 14 && v > 1) { const b = damp(0.5, dt); this.look.yaw -= this.look.yaw * b; this.look.pitch -= this.look.pitch * b; }
+    const quake = still * clamp(v / 26, 0, 1.2) ** 1.6 * (ds > -10 && ds < L ? 1 : 0), tele = this.fov.x / 50, Y = tan + this.yaw.x + this.look.y + (wander(t * 0.4, 1) * 0.0045 * still + wander(t * 21, 2) * 0.0012 * quake) * tele, P = this.look.p - lerp(0.0, 0.055, f.tall) * tele + (wander(t * 0.45, 3) * 0.003 * still + wander(t * 25, 4) * 0.0014 * quake) * tele;
+    o.pos.set(A.x, A.y, A.z); D.set(Math.cos(Y) * Math.cos(P), Math.sin(P), Math.sin(Y) * Math.cos(P)); lookAlong(D, o.quat, wander(t * 0.3, 5) * 0.0025 * still); o.fov = clamp(this.fov.x * (50 / this.look.f), 14, 76); o.near = 0.08; o.far = 30000; o.exit.set(0, 1, 0);
   }
 }

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mulberry } from '../../core/rng';
-import { CLOUD_GLSL } from './dome';
+import { CLOUD_GLSL } from './clouds';
 /**
  * The ~110 brightest real stars (right ascension h, declination deg, magnitude, B-V colour; J2000, rounded), so Orion, the Bull,
  * the Twins and the Southern Cross stand where they should. The other ~2900 are generated, denser along the Milky Way.
@@ -21,7 +21,7 @@ export function createStars(shared: Record<string, THREE.IUniform>, count: numbe
         float x = max( d.y, 0.0 ), ext = exp( -0.16 / ( x + 0.05 ) ) * smoothstep( 0.0, 0.06, d.y ), f = pow( 10.0, -0.4 * ( aMag.x - 1.0 ) );
         float tw = 1.0 + ( 0.16 + 0.5 * ( 1.0 - smoothstep( 0.0, 0.6, x ) ) ) * sin( uTime * ( 5.0 + 6.0 * fract( aMag.y * 7.3 ) ) + aMag.y ) * sin( uTime * 2.3 + aMag.y * 5.0 );
         float s = clamp( 1.35 + 1.5 * pow( f, 0.33 ), 1.5, 5.0 ); f = pow( f, 0.62 ) * 2.6;
-        float cl = kClouds( d ).x; f *= tw * ext * uStar * ( 1.0 - cl ) * smoothstep( 0.9998, 0.9985, dot( d, uMoonDir ) );
+        vec4 ck = kCloud( d ); float cl = 1.0 - ( 1.0 - ck.b ) * ( 1.0 - ck.a * 0.8 ); f *= tw * ext * uStar * ( 1.0 - cl ) * smoothstep( 0.9998, 0.9985, dot( d, uMoonDir ) );
         vC = aCol * f; gl_PointSize = f < 0.004 ? 0.0 : s * uPx; if ( f < 0.004 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); }`,
     fragmentShader: /* glsl */`varying vec3 vC; void main(){ vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot( q, q ); gl_FragColor = vec4( vC * exp( -r * 3.2 ) * smoothstep( 1.0, 0.6, r ), 1.0 );
       #include <tonemapping_fragment>
