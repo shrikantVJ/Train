@@ -14,7 +14,7 @@ import type { Consist, Ctx, System } from '../../core/contracts';
 import { getSeatEye } from '../interior';
 import { clamp, damp, hash2, smooth } from '../../core/rng';
 import { BIOMES } from '../biomes';
-import { DEFAULT_LIVERY, liveryOf, simulatedConsist } from './consist';
+import { bogieOf, DEFAULT_LIVERY, hasPanto, isBogie, isUnit, liveryOf, ownPaint, simulatedConsist } from './consist';
 import { Beam, Glows, GroundFx, HeadSpot } from './lights';
 import { BoardSheet, lastVehicleBoard, placeholder, wagonBogie, wagonBoxn } from './models';
 import { Specks } from './particles';
@@ -28,10 +28,10 @@ export interface TrainOptions { traffic?: TrafficSource | null; /** keep the coa
 
 const RED = new THREE.Color(1, 0.06, 0.03), HEAD = new THREE.Color(1, 0.9, 0.72), WHITE = new THREE.Color(1, 0.96, 0.88), SPARK = new THREE.Color(0.55, 0.75, 1), NONE = [0, 0, 0, 0], P = new THREE.Vector3(), Q = new THREE.Vector3(), D = new THREE.Vector3(), M = new THREE.Matrix4(), N = new THREE.Matrix4(), FR = new THREE.Frustum(), S = new THREE.Sphere(), TIP = new THREE.Vector3(), DUST = new THREE.Color();
 const TURN = new THREE.Matrix4().makeRotationY(Math.PI);
-interface LampSpots { head: THREE.Vector3[]; tail: THREE.Vector3[] }
+const NOSE = [new THREE.Vector3(9.75, 2.2, 0)];
 
 class TrainSystem implements System {
-  readonly name = 'train'; private root = new THREE.Group(); private own!: Rake; private met = new Map<number, Rake>(); private pools = new Map<string, VehiclePool>(); private boards = new BoardSheet(); private glows = new Glows(72); private beam = new Beam(); private beam2 = new Beam(90); private ground!: GroundFx; private spot!: HeadSpot; private specks!: Specks; private riders!: Riders; private traffic: TrafficSource | null = null; private tail = new THREE.Group(); private lastOrigin = { x: 0, y: 0, z: 0 }; private info!: TrainInfo; private spots: LampSpots = { head: [new THREE.Vector3(9.75, 2.2, 0)], tail: [] }; private dark = 0; private flash = 0; private nextFlash = 3; private puff = 0; private announced = new Set<number>(); private off: (() => void)[] = []; private accel = 0; private lastSpeed = 0; private near: { v: Vehicle; r: Rake }[] = []; private couplerY = 0; private lodBias = 1; private means: Record<string, { mean?: number[] }> = {}; private dead = false;
+  readonly name = 'train'; private root = new THREE.Group(); private own!: Rake; private met = new Map<number, Rake>(); private pools = new Map<string, VehiclePool>(); private boards = new BoardSheet(); private glows = new Glows(72); private beam = new Beam(); private beam2 = new Beam(90); private ground!: GroundFx; private spot!: HeadSpot; private specks!: Specks; private riders!: Riders; private traffic: TrafficSource | null = null; private tail = new THREE.Group(); private lastOrigin = { x: 0, y: 0, z: 0 }; private info!: TrainInfo; private spots = new Map<string, THREE.Vector3[]>(); private dark = 0; private flash = 0; private nextFlash = 3; private puff = 0; private announced = new Set<number>(); private off: (() => void)[] = []; private accel = 0; private lastSpeed = 0; private near: { v: Vehicle; r: Rake }[] = []; private couplerY = 0; private lodBias = 1; private means: Record<string, { mean?: number[] }> = {}; private dead = false; private seated = false;
   constructor(private opt: TrainOptions) {}
 
   async init(ctx: Ctx) {
@@ -43,21 +43,21 @@ class TrainSystem implements System {
     this.means = await ctx.assets.json<typeof this.means>('textures/sets.json').catch(() => ({})); this.own.place(ctx, ctx.visualS, ctx.speed, 0); await this.prepare(ctx, c, 1);
   }
   // ---------- models ----------
-  private key(asset: string, livery: string) { return asset.startsWith('bogie_') || asset === 'coupler' ? asset : `${asset}|${livery}`; }
+  private key(asset: string, livery: string) { return isBogie(asset) || asset === 'coupler' ? asset : `${asset}|${livery}`; }
   /** Make sure every model of a consist has a pool. First the light version, then the full one streams in behind. */
   private async prepare(ctx: Ctx, c: Consist, share: number) {
-    const count = new Map<string, number>(); for (const v of c.coaches) count.set(v.asset, (count.get(v.asset) ?? 0) + 1); const wagons = c.coaches.some((v) => v.asset.startsWith('wagon')); for (const b of wagons ? ['bogie_wagon', 'bogie_wap7', 'coupler'] : ['bogie_fiat', 'bogie_wap7', 'coupler']) count.set(b, b === 'bogie_wap7' ? 8 : b === 'coupler' ? 150 : 130);
-    await Promise.all([...count].map(async ([asset, n]) => { const key = this.key(asset, c.livery); if (this.pools.has(key)) return; const cap = asset.startsWith('bogie') || asset === 'coupler' ? n : Math.ceil(Math.max(n * 1.5, 4)) + 14 * share; const p = new VehiclePool(ctx, asset, Math.min(cap, 160), c.livery === DEFAULT_LIVERY || asset === 'wap7' ? null : liveryOf(c.livery), this.boards.texture, this.means); this.pools.set(key, p); this.root.add(p.group); await this.fill(ctx, p, asset, c.livery); }));
+    const count = new Map<string, number>(); for (const v of c.coaches) count.set(v.asset, (count.get(v.asset) ?? 0) + 1); for (const b of new Set(['coupler', ...c.coaches.map(bogieOf)])) count.set(b, b === 'bogie_wap7' ? 8 : b === 'coupler' ? 150 : 130);
+    await Promise.all([...count].map(async ([asset, n]) => { const key = this.key(asset, c.livery); if (this.pools.has(key)) return; const cap = isBogie(asset) || asset === 'coupler' ? n : Math.ceil(Math.max(n * 1.5, 4)) + 14 * share; const p = new VehiclePool(ctx, asset, Math.min(cap, 160), (c.livery === DEFAULT_LIVERY && !/^(icf|emu)_/.test(asset)) || ownPaint(asset) ? null : liveryOf(c.livery), this.boards.texture, this.means); this.pools.set(key, p); this.root.add(p.group); await this.fill(ctx, p, asset, c.livery); }));
   }
   private async fill(ctx: Ctx, p: VehiclePool, asset: string, livery: string) {
     if (asset === 'wagon_boxn') { p.setModel([wagonBoxn(0), wagonBoxn(1), wagonBoxn(2)]); return; } if (asset === 'bogie_wagon') { p.setModel([wagonBogie(0), wagonBogie(1), wagonBogie(2)]); return; }
-    const use = (l: THREE.Object3D[]) => { if (this.dead) return; p.setModel(l); if (asset === 'wap7') this.findLamps(p); if (asset === 'coupler') { const b = new THREE.Box3().setFromObject(l[0]); this.couplerY = (b.min.y + b.max.y) / 2 < 0.55 ? 1.105 : 0; } };
+    const use = (l: THREE.Object3D[]) => { if (this.dead) return; p.setModel(l); if (ownPaint(asset) || asset === 'emu_motor') this.findLamps(p, asset); if (asset === 'coupler') { const b = new THREE.Box3().setFromObject(l[0]); this.couplerY = (b.min.y + b.max.y) / 2 < 0.55 ? 1.105 : 0; } };
     try { const h = await ctx.assets.load(asset, 2); use(h.lods.length ? h.lods : [placeholder(asset)]); void ctx.assets.load(asset, ctx.quality.tier === 'low' ? 1 : 0).then((f) => use(f.lods)).catch((e) => console.warn(`[train] ${asset} detail`, e)); }
     catch { const o = placeholder(asset); if (livery === DEFAULT_LIVERY || asset === 'wap7') o.traverse((x) => { x.castShadow = true; }); use([o]); }
   }
   /** Lamp positions come from the model, so glows sit exactly on the lenses. */
-  private findLamps(p: VehiclePool) {
-    for (const [name, b] of p.emit) { const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); if (/head/i.test(name)) this.spots.head = s.z > 0.9 ? [new THREE.Vector3(b.max.x + 0.05, c.y, c.z - s.z / 2 + 0.12), new THREE.Vector3(b.max.x + 0.05, c.y, c.z + s.z / 2 - 0.12)] : [new THREE.Vector3(b.max.x + 0.05, c.y, c.z)]; }
+  private findLamps(p: VehiclePool, asset: string) {
+    for (const [name, b] of p.emit) { const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()); if (/head/i.test(name)) this.spots.set(asset, s.z > 0.9 ? [new THREE.Vector3(b.max.x + 0.05, c.y, c.z - s.z / 2 + 0.12), new THREE.Vector3(b.max.x + 0.05, c.y, c.z + s.z / 2 - 0.12)] : [new THREE.Vector3(b.max.x + 0.05, c.y, c.z)]); }
   }
   private buildTail() {
     const board = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42).rotateY(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: lastVehicleBoard(), roughness: 0.6 })); board.position.set(-0.13, 1.52, -0.62); board.castShadow = true; const back = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.44, 0.44), new THREE.MeshStandardMaterial({ color: '#4d4a44', roughness: 0.6, metalness: 0.5 })); back.position.set(-0.12, 1.52, -0.62);
@@ -68,15 +68,19 @@ class TrainSystem implements System {
   update(ctx: Ctx) {
     const { env, dt, camera } = ctx, own = this.own, o = ctx.origin, l = this.lastOrigin; if (o.x !== l.x || o.z !== l.z || o.y !== l.y) { this.specks.shift(l.x - o.x, l.y - o.y, l.z - o.z); Object.assign(l, o); }
     const a = dt > 0 ? (ctx.speed - this.lastSpeed) / dt : 0; this.lastSpeed = ctx.speed; if (Math.abs(a) < 3) this.accel += (a - this.accel) * damp(5, dt); this.dark = Math.max(env.lamps, smooth(0.1, 0.7, env.night), env.inTunnel); const fogs = env.fogDensity; this.glows.fog.value = this.ground.fog.value = this.beam.u.uFog.value = this.beam2.u.uFog.value = fogs; this.beam.u.uTime.value = this.beam2.u.uTime.value = ctx.time;
-    own.place(ctx, ctx.visualS, ctx.speed, this.accel); own.service(ctx, this.dark, ctx.train.doorsOpen && ctx.speed < 0.3, this.platformSide(ctx)); this.meet(ctx);
+    if (!this.seated) this.agreeOnSeat(ctx); own.place(ctx, ctx.visualS, ctx.speed, this.accel); own.service(ctx, this.dark, ctx.train.doorsOpen && ctx.speed < 0.3, this.platformSide(ctx)); this.meet(ctx);
     camera.updateMatrixWorld(); FR.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, N.copy(camera.matrixWorld).invert())); this.info.inside = this.findInside(ctx);
     for (const p of this.pools.values()) p.begin(); this.ground.begin(); this.glows.begin(); this.riders.begin(); this.pick(ctx); for (const { v, r } of this.near) this.draw(ctx, r, v, r === own && r.v.indexOf(v) === this.info.inside);
     this.couplers(own); for (const r of this.met.values()) this.couplers(r); this.lights(ctx); for (const p of this.pools.values()) p.end(); this.ground.end(this.dark > 0.02); this.glows.end(); this.riders.end(); this.particles(ctx); for (let i = 0; i < own.v.length; i++) this.info.lamps[i] = own.v[i].lampLevel;
   }
+  /** Without a coach S5 the camera starts in the middle coach but the interior in the first one, and we would sit in an unfurnished shell. Name one coach for both, once. */
+  private agreeOnSeat(ctx: Ctx) {
+    this.seated = true; const c = ctx.route.consist.coaches; if (c.some((q) => q.label === 'S5')) return; const s = c.map((_, i) => i).filter((i) => c[i].interior || c[i].kind === 'sleeper'), i = s[Math.floor(s.length / 2)], e = getSeatEye(); if (i !== undefined && e && e.coachIndex !== i) ctx.bus.emit('interact', { id: 'coach', value: c[i].label });
+  }
   private platformSide(ctx: Ctx): number { const t = ctx.route.stops[ctx.train.next], u = ctx.route.stops[ctx.train.prev]; const f = ctx.track.frameAt(ctx.visualS); let best = 0, bd = Infinity; for (const q of [t, u]) if (q) { const n = ctx.track.nearest(f.x, f.z, ctx.visualS, 50); const d = Math.abs(stopS(ctx.route, q) - n.s); if (d < bd) { bd = d; best = ctx.route.stations[q.code]?.ourSide ?? -1; } } return best || -1; }
   /** At very low frame rates the train can move past last frame's camera; stay in the coach we were in. */
   private lastIn = -1;
-  private findInside(ctx: Ctx): number { if (ctx.cameraInside && ctx.cameraMode === 'seat' && !this.opt.keepShell) { const e = getSeatEye(); if (e) return e.coachIndex; } const i = this.seekInside(ctx); if (i >= 0) this.lastIn = i; else if (!ctx.cameraInside) this.lastIn = -1; return i >= 0 ? i : this.lastIn; }
+  private findInside(ctx: Ctx): number { if (ctx.cameraMode === 'cab') return (this.lastIn = -1); /* in the leading vehicle, never in a coach we may have flown through on the way */ if (ctx.cameraInside && ctx.cameraMode === 'seat' && !this.opt.keepShell) { const e = getSeatEye(); if (e) return e.coachIndex; } const i = this.seekInside(ctx); if (i >= 0) this.lastIn = i; else if (!ctx.cameraInside) this.lastIn = -1; return i >= 0 ? i : this.lastIn; }
   private seekInside(ctx: Ctx): number { if (!ctx.cameraInside || this.opt.keepShell) return -1; for (let i = 1; i < this.own.v.length; i++) { const v = this.own.v[i]; P.copy(ctx.camera.position).applyMatrix4(M.copy(v.body).invert()); if (Math.abs(P.x) < v.dims.length / 2 && Math.abs(P.z) < (ctx.cameraMode === 'door' ? 1.52 : 2.1) && P.y > 0.6 && P.y < 4.3) return i; } return -1; }
   /** Visible vehicles, nearest first, with detail level by distance and a hard cap on full-detail ones. */
   private pick(ctx: Ctx) {
@@ -87,10 +91,19 @@ class TrainSystem implements System {
   private pool(asset: string, r: Rake) { return this.pools.get(this.key(asset, r.consist.livery)); }
   private draw(ctx: Ctx, r: Rake, v: Vehicle, inside: boolean) {
     const lead = v === r.v[0], last = v === r.v[r.v.length - 1], low = ctx.quality.tier === 'low', phone = low || ctx.quality.tier === 'medium', lod = v.lod, dark = this.dark, p = this.pool(v.coach.asset, r); const e = v.ends; e[0] = lead ? 0.4 + 0.6 * dark : 0; e[1] = 0; e[2] = 0; e[3] = last ? 0.3 + 0.7 * dark : 0;
-    if (v.coach.kind === 'loco') { v.rig.pantoY = 5.6 - 0.035 * (0.5 - 0.5 * Math.cos((v.s / 54) * Math.PI * 2)); v.lamp.setScalar(0.05 * dark); }
-    const casts = ctx.quality.shadows && v.dist < 70; if (p) { if (casts) p.addShadow(v.body, v.rig); if (!inside) p.add(v.body, lod, v.lamp, v.rig, e, v.cell); } const b = this.pool(v.bogie, r), bl = inside ? 2 : v.dist < 9 && !phone ? v.lod : v.lod <= 1 ? (v.dist < (phone ? 14 : 45) ? 1 : 2) : v.lod; if (b && v.dist < (phone ? 320 : 700)) { if (casts && !inside) { b.addShadow(v.b0, v.rig); b.addShadow(N.copy(v.b1).multiply(TURN), v.rig); } b.add(v.b0, bl, v.lamp, v.rig, NONE, 0); b.add(N.copy(v.b1).multiply(TURN), bl, v.lamp, v.rig.spin === 0 ? v.rig : flip(v), NONE, 0); }
+    if (hasPanto(v.coach.asset)) v.rig.pantoY = 5.6 - 0.035 * (0.5 - 0.5 * Math.cos((v.s / 54) * Math.PI * 2)); if (ownPaint(v.coach.asset)) v.lamp.setScalar(0.05 * dark); if (v.turned) { e[2] = e[3]; e[3] = 0; }
+    const at = this.bodyFor(r, v, inside);
+    const casts = ctx.quality.shadows && v.dist < 70; if (p) { if (casts) p.addShadow(at, v.rig); if (!inside) p.add(at, lod, v.lamp, v.rig, e, v.cell); } const b = this.pool(v.bogie, r), bl = inside ? 2 : v.dist < 9 && !phone ? v.lod : v.lod <= 1 ? (v.dist < (phone ? 14 : 45) ? 1 : 2) : v.lod; if (b && v.dist < (phone ? 320 : 700)) { if (casts && !inside) { b.addShadow(v.b0, v.rig); b.addShadow(N.copy(v.b1).multiply(TURN), v.rig); } b.add(v.b0, bl, v.lamp, v.rig, NONE, 0); b.add(N.copy(v.b1).multiply(TURN), bl, v.lamp, v.rig.spin === 0 ? v.rig : flip(v), NONE, 0); }
     if (!inside && v.dist > 2.2 && v.dist < (low ? 16 : phone ? 26 : 48)) this.riders.add(ctx, v, Math.floor(v.seed * 9999));
     if (v.dist < 260) this.ground.add(v.track, v.dims.length, v.spill, inside ? 0.8 : 1, v.s, v.seed > 0.15 && v.coach.kind !== 'general' ? 0 : 1 + v.seed * 9);
+  }
+  /**
+   * Where the shell is drawn. The rear cab is the front one turned round. The sleeper and AC interiors are as long as an LHB coach, longer than
+   * these older coaches, so while we sit in one the rest of the train moves away by the difference and no end wall pokes into our vestibule.
+   */
+  private bodyFor(r: Rake, v: Vehicle, inside: boolean): THREE.Matrix4 {
+    const seat = r === this.own && !inside ? this.own.v[this.info.inside] : undefined, gap = seat ? Math.max(0, (24 - seat.dims.length) / 2) : 0; if (!v.turned && gap < 0.01) return v.body;
+    AT.copy(v.body); if (gap && seat) AT.multiply(N.makeTranslation(v.offset < seat.offset ? gap : -gap, 0, 0)); return v.turned ? AT.multiply(TURN) : AT;
   }
   private couplers(r: Rake) {
     const p = this.pool('coupler', r); if (!p) return; const own = (v: Vehicle) => this.pool(v.coach.asset, r)?.hasCoupler ?? false; for (let i = 0; i < r.v.length; i++) { const v = r.v[i], w = r.v[i + 1]; if (!v.visible || v.dist > 60) continue; const h = v.dims.length / 2, y = this.couplerY, yc = 1.105 - y; const lod = v.lod < 2 ? 1 : 2; if (i === 0 && !own(v)) p.add(M.copy(v.body).multiply(N.makeTranslation(h, y, 0)), 1, v.lamp, REST, NONE, 0); if (!w) { if (!own(v)) p.add(M.copy(v.body).multiply(TURN).multiply(N.makeTranslation(h, y, 0)), 1, v.lamp, REST, NONE, 0); continue; }
@@ -103,17 +116,17 @@ class TrainSystem implements System {
     const own = this.own, eng = own.v[0], dark = this.dark, cab = ctx.cameraMode === 'cab', g = this.glows; this.headlamp(ctx, eng, cab ? 0.35 : 1, this.beam, true); let first = true;
     for (const r of this.met.values()) { if (r.v[0].dist > 1800) continue; this.headlamp(ctx, r.v[0], 1, this.beam2, first); first = false; this.tailLamps(ctx, r, 0); } if (first) this.beam2.mesh.visible = false; this.tailLamps(ctx, own, dark);
     // Pantograph arcs: rare small blue-white snaps, easy to see only after dark.
-    const v = this.own.v[0], head = Math.max(0, ctx.speed - 4) / 30; this.nextFlash -= ctx.dt * (0.4 + head); if (head > 0 && this.nextFlash <= 0) { this.flash = 1; this.nextFlash = 2 + 9 * Math.random(); const n = ctx.quality.tier === 'low' ? 2 : 6; for (let i = 0; i < n; i++) { this.pantoPoint(v, P); D.setFromMatrixColumn(v.track, 0); this.specks.spawn({ x: P.x, y: P.y, z: P.z, vx: D.x * ctx.speed * 0.55 + (Math.random() - 0.5) * 3, vy: Math.random() * 2, vz: D.z * ctx.speed * 0.55 + (Math.random() - 0.5) * 3, size: 0.02, grow: 0, life: 0.35 + Math.random() * 0.4, kind: 5, r: 1.6, g: 1.2, b: 0.8, a: 0.4 + dark * 1.6 }); } }
-    if (this.flash > 0.01) { this.pantoPoint(v, P); const k = this.flash * (Math.random() > 0.4 ? 1 : 0.2); g.add(P.x, P.y, P.z, 0.5, SPARK, k * (0.5 + 5 * dark)); this.flash *= Math.exp(-ctx.dt * 16); }
+    const v = this.own.v.find((q) => hasPanto(q.coach.asset)), head = v ? Math.max(0, ctx.speed - 4) / 30 : 0; this.nextFlash -= ctx.dt * (0.4 + head); if (v && head > 0 && this.nextFlash <= 0) { this.flash = 1; this.nextFlash = 2 + 9 * Math.random(); const n = ctx.quality.tier === 'low' ? 2 : 6; for (let i = 0; i < n; i++) { this.pantoPoint(v, P); D.setFromMatrixColumn(v.track, 0); this.specks.spawn({ x: P.x, y: P.y, z: P.z, vx: D.x * ctx.speed * 0.55 + (Math.random() - 0.5) * 3, vy: Math.random() * 2, vz: D.z * ctx.speed * 0.55 + (Math.random() - 0.5) * 3, size: 0.02, grow: 0, life: 0.35 + Math.random() * 0.4, kind: 5, r: 1.6, g: 1.2, b: 0.8, a: 0.4 + dark * 1.6 }); } }
+    if (v && this.flash > 0.01) { this.pantoPoint(v, P); const k = this.flash * (Math.random() > 0.4 ? 1 : 0.2); g.add(P.x, P.y, P.z, 0.5, SPARK, k * (0.5 + 5 * dark)); this.flash *= Math.exp(-ctx.dt * 16); }
   }
-  private pantoPoint(v: Vehicle, out: THREE.Vector3) { const k = this.pools.get(this.key('wap7', this.own.consist.livery))?.link; return out.set(k ? k.head.x : -5.9, v.rig.pantoY + 0.02, (hash2(Math.floor(v.s / 7), 3) - 0.5) * 0.4).applyMatrix4(v.body); }
+  private pantoPoint(v: Vehicle, out: THREE.Vector3) { const k = this.pools.get(this.key(v.coach.asset, this.own.consist.livery))?.link; return out.set(k ? k.head.x : -5.9, v.rig.pantoY + 0.02, (hash2(Math.floor(v.s / 7), 3) - 0.5) * 0.4).applyMatrix4(v.body); }
   private headlamp(ctx: Ctx, v: Vehicle, k: number, beam: Beam, main: boolean) {
-    if (v.coach.kind !== 'loco') { if (main) beam.mesh.visible = false; return; } const dark = this.dark; D.setFromMatrixColumn(v.body, 0).normalize(); D.y -= 0.018; D.normalize(); for (const s of this.spots.head) { P.copy(s).applyMatrix4(v.body); if (k > 0.5) this.glows.add(P.x, P.y, P.z, 0.5, HEAD, (0.6 + 7 * dark) * k / Math.sqrt(this.spots.head.length), D.x, D.y, D.z, 5); }
-    TIP.set(0, 0, 0); for (const s of this.spots.head) TIP.add(s); TIP.divideScalar(this.spots.head.length).applyMatrix4(v.body); if (main) beam.place(TIP, D, dark * (0.05 + 0.10 * ctx.env.haze + 0.1 * ctx.env.rain) * k); if (v === this.own.v[0]) this.spot.place(TIP, D, dark);
+    if (v.coach.kind !== 'loco') { if (main) beam.mesh.visible = false; return; } const dark = this.dark; D.setFromMatrixColumn(v.body, 0).normalize(); D.y -= 0.018; D.normalize(); const lens = this.spots.get(v.coach.asset) ?? NOSE; for (const s of lens) { P.copy(s).applyMatrix4(v.body); if (k > 0.5) this.glows.add(P.x, P.y, P.z, 0.5, HEAD, (0.6 + 7 * dark) * k / Math.sqrt(lens.length), D.x, D.y, D.z, 5); }
+    TIP.set(0, 0, 0); for (const s of lens) TIP.add(s); TIP.divideScalar(lens.length).applyMatrix4(v.body); if (main) beam.place(TIP, D, dark * (0.05 + 0.10 * ctx.env.haze + 0.1 * ctx.env.rain) * k); if (v === this.own.v[0]) this.spot.place(TIP, D, dark);
   }
   private tailLamps(ctx: Ctx, r: Rake, _k: number) {
-    const v = r.v[r.v.length - 1], h = v.dims.length / 2, dark = this.dark; D.setFromMatrixColumn(v.body, 0).negate(); const blink = ctx.time % 1.15 < 0.2 ? 1 : 0.02; for (const z of [-1.28, 1.28]) { P.set(-h + 0.12, 1.72, z).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.16, RED, 0.25 + 2 * dark, D.x, D.y, D.z, 1.5); } P.set(-h - 0.02, 1.52, 0.62).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.2, RED, (0.4 + 3.4 * dark) * blink, D.x, D.y, D.z, 1);
-    if (r === this.own) { this.tail.matrix.copy(v.body).multiply(M.makeTranslation(-h + 0.23, 0, 0)); this.tail.visible = v.visible && v.dist < 150 && !this.pool(v.coach.asset, r)?.hasTail; ((this.tail.getObjectByName('lens') as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = blink * (0.8 + 2.5 * dark); }
+    const v = r.v[r.v.length - 1], h = v.dims.length / 2, dark = this.dark; D.setFromMatrixColumn(v.body, 0).negate(); const blink = ctx.time % 1.15 < 0.2 ? 1 : 0.02; const unit = isUnit(v.coach.asset); for (const z of unit ? [-1.265, 1.265] : [-1.28, 1.28]) { P.set(-h + (unit ? 0.1 : 0.12), unit ? 1.56 : 1.72, z).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.16, RED, 0.25 + 2 * dark, D.x, D.y, D.z, 1.5); } if (!unit) { P.set(-h - 0.02, 1.52, 0.62).applyMatrix4(v.body); this.glows.add(P.x, P.y, P.z, 0.2, RED, (0.4 + 3.4 * dark) * blink, D.x, D.y, D.z, 1); }
+    if (r === this.own) { this.tail.matrix.copy(v.body).multiply(M.makeTranslation(-h + 0.23, 0, 0)); this.tail.visible = !unit && v.visible && v.dist < 150 && !this.pool(v.coach.asset, r)?.hasTail; ((this.tail.getObjectByName('lens') as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity = blink * (0.8 + 2.5 * dark); }
   }
 
   // ---------- trains we meet ----------
@@ -143,7 +156,7 @@ class TrainSystem implements System {
   setQuality(ctx: Ctx) { this.lodBias = 1; void ctx; }
   dispose() { this.dead = true; this.off.forEach((f) => f()); this.pools.forEach((p) => p.dispose()); this.pools.clear(); this.glows.dispose(); this.beam.dispose(); this.beam2.dispose(); this.ground.dispose(); this.specks.dispose(); this.riders.dispose(); this.boards.texture.dispose(); this.root.removeFromParent(); }
 }
-const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), FLIP = { ...REST };
+const AT = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), FLIP = { ...REST };
 /** The rear bogie is the same model turned round, so its wheels turn the other way in its own frame. */
 const flip = (v: Vehicle) => { FLIP.spin = -v.rig.spin; return FLIP; };
 

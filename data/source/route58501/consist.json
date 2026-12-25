@@ -1,0 +1,116 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAG-7, per the page of the line's express",
+   "approx": true
+  },
+  {
+   "label": "GRD",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "D1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "EV3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "SLR",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "EV1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "EV2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "icf_blue",
+ "source": "Order from etrain.info (engine, guard, general, D1 to D3, DE1, general, S1, two general, guard and luggage, two glass-roofed coaches). DE1 is drawn as a chair car. A WAP-7 is drawn as stand-in. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 100,
+ "coachCount": 13,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/Vskp-Krdl-Passenger-58501/schedule",
+  "https://www.ixigo.com/trains/58501",
+  "https://en.wikipedia.org/wiki/Visakhapatnam%E2%80%93Kirandul_Express"
+ ]
+}

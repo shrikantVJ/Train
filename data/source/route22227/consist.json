@@ -1,0 +1,88 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "no separate engine: motors under the coaches, a driving cab at each end",
+   "approx": true
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C5",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "E1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C6",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C7",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "vandebharat",
+ "source": "Order from ixigo.com (C1 to C5, E1, C6, C7); etrain.info shows C7 to C3, E1, C2, C1. Wikipedia: 8 coaches. The real train is one self-propelled unit; an engine and LHB chair cars are drawn as stand-in.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 8,
+ "reversals": [],
+ "runningDays": "every day but Tuesday",
+ "days": 123,
+ "sources": [
+  "https://www.ixigo.com/trains/22227",
+  "https://etrain.info/train/Vande-Bharat-Exp-22227/schedule",
+  "https://en.wikipedia.org/wiki/New_Jalpaiguri%E2%80%93Guwahati_Vande_Bharat_Express"
+ ]
+}

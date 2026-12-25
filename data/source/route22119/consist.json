@@ -1,0 +1,140 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WDP-4D diesel of Kalyan shed all the way, per Wikipedia",
+   "approx": true
+  },
+  {
+   "label": "EOG1",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "C11",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C10",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C9",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C8",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C7",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C6",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C5",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "E1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "EOG2",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "EV1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "tejas",
+ "source": "Order from etrain.info (engine, power car, C11 to C1, E1, power car, glass-roofed EV1); ixigo has the same seated coaches. An electric engine is drawn as stand-in. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 15,
+ "reversals": [],
+ "runningDays": "every day but Monday and Thursday, outside the monsoon",
+ "days": 109,
+ "sources": [
+  "https://etrain.info/train/Tejas-Express-22119/schedule",
+  "https://www.ixigo.com/trains/22119",
+  "https://en.wikipedia.org/wiki/Mumbai_CSMT%E2%80%93Madgaon_Tejas_Express"
+ ]
+}

@@ -57,7 +57,7 @@ export class SeatRig extends Onboard {
   }
   resolve(ctx: Ctx) {
     const c = ctx.route.consist.coaches; let i = c.findIndex((q) => q.label.toUpperCase() === this.label); if (i < 0 || (!this.chosen && c[i].kind === 'loco')) { const s = c.map((q, k) => [q, k] as const).filter(([q]) => q.interior || q.kind === 'sleeper'); i = (s[Math.floor(s.length / 2)] ?? [null, Math.min(1, c.length - 1)])[1]; if (c[i]) this.label = c[i].label.toUpperCase(); }
-    this.index = Math.max(0, i); const ac = c[this.index]?.kind === 'ac3'; this.b = ac ? berth(Math.min(this.number, 72), 9, -7.2) : berth(this.number, 10, LHB.bay0); this.out.set(0, 0.06, this.b.side);
+    this.index = Math.max(0, i); const ac = c[this.index]?.interior === 'int_ac3'; this.b = ac ? berth(Math.min(this.number, 72), 9, -7.2) : berth(this.number, 10, LHB.bay0); this.out.set(0, 0.06, this.b.side);
   }
   /** First look: past the window frame, the land running toward you. */
   frameUp(f: RigFrame) { const v = this.view(f.tall); this.look.set(v.yaw, v.pitch, lerp(60, 72, f.tall)); }
@@ -102,5 +102,5 @@ export class CabRig extends Onboard {
   readonly mode = 'cab'; out = new THREE.Vector3(0.6, 0.5, -0.8); protected neck = 0.45; protected loose = 0.7; private side = -1; private cross = new Spring(-LOCO.seatZ, 4);
   enter(f: RigFrame) { this.index = Math.max(0, f.ctx.route.consist.coaches.findIndex((c) => c.kind === 'loco')); this.snap(); this.cross.set(this.side * LOCO.seatZ); this.look.set(0.015 * -this.side, -0.07, lerp(56, 68, f.tall)); }
   aim(f: RigFrame) { if (f.input.doubleTap) this.side = -this.side; this.look.update(f.dt, f.input, { yaw0: -2.0, yaw1: 2.0, pitch0: -0.8, pitch1: 0.6 }, this.gyro.yaw, this.gyro.pitch); }
-  protected eye(f: RigFrame, o: THREE.Vector3) { this.near = 0.05; return o.set(LOCO.cabX, LOCO.eyeY, this.cross.to(this.side * LOCO.seatZ, f.dt)); }
+  protected eye(f: RigFrame, o: THREE.Vector3) { this.near = 0.05; return o.set(LOCO.cabX, f.ctx.route.consist.coaches[this.index]?.asset === 'wdp4d' ? 3.1 : LOCO.eyeY, this.cross.to(this.side * LOCO.seatZ, f.dt)); }
 }

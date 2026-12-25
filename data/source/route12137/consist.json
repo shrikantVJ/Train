@@ -1,0 +1,160 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 of Ajni shed",
+   "approx": true
+  },
+  {
+   "label": "RMS",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "mail van; generator car body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GS1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GS2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S6",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S5",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S4",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S3",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "PC",
+   "kind": "pantry",
+   "asset": "lhb_ac3",
+   "real": "pantry car; AC-3 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "B6",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B5",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "HA1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class and AC 2-tier in one coach; AC-2 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GS3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GS4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "EOG",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, mail van, two general, S6 to S1, pantry, B6 to B1, A2, A1, HA1, two general, power car). ixigo shows the same coaches the other way round. Wikipedia: LHB coaches, WAP-7 of Ajni, a mail van. Which end leads on a given day can differ.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 22,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/Punjab-Mail-12137/schedule",
+  "https://ixigo.com/trains/12137",
+  "https://en.wikipedia.org/wiki/Punjab_Mail"
+ ]
+}

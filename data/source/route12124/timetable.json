@@ -1,0 +1,57 @@
+[
+ {
+  "code": "PUNE",
+  "name": "Pune Junction",
+  "km": 0,
+  "kmTrack": 0.0,
+  "arr": null,
+  "dep": 435,
+  "platform": "4",
+  "lat": 18.52958,
+  "lon": 73.87419,
+  "elev": 560,
+  "note": "etrain lists platform 1."
+ },
+ {
+  "code": "LNL",
+  "name": "Lonavala",
+  "km": 64,
+  "kmTrack": 63.62,
+  "arr": 486,
+  "dep": 487,
+  "platform": "2",
+  "lat": 18.7494,
+  "lon": 73.40815,
+  "elev": 622
+ },
+ {
+  "code": "DR",
+  "name": "Dadar",
+  "km": 183,
+  "kmTrack": 179.57,
+  "arr": 603,
+  "dep": 605,
+  "platform": "12",
+  "lat": 19.01733,
+  "lon": 72.84272,
+  "elev": 6.6,
+  "note": "etrain lists platform 6."
+ },
+ {
+  "code": "CSTM",
+  "name": "Mumbai CSMT",
+  "km": 192,
+  "kmTrack": 188.17,
+  "arr": 625,
+  "dep": null,
+  "platform": "9",
+  "lat": 18.94459,
+  "lon": 72.83671,
+  "state": "Maharashtra",
+  "zone": "CR",
+  "note": "Station code today is CSMT; the open data uses the older CSTM, kept here so both match. etrain lists platform 8.",
+  "codeNow": "CSMT",
+  "elev": 8.0,
+  "elevApprox": true
+ }
+]

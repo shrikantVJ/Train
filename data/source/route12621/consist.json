@@ -1,0 +1,160 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7",
+   "approx": true
+  },
+  {
+   "label": "SLR1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "GS1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S5",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S4",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S3",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "PC",
+   "kind": "pantry",
+   "asset": "lhb_ac3",
+   "real": "pantry car; AC-3 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "M3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "HA1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class and AC 2-tier in one coach; AC-2 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GS2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GS3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "EOG",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, guard and luggage, general, S5 to S3, pantry, S2, S1, M3 to M1, B4 to B1, A2, A1, HA1, two general, power car). ixigo has B7 to B1 where etrain has M and B. Wikipedia: LHB coaches, WAP-7. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 21,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/Tamil-Nadu-Exp-12621/schedule",
+  "https://ixigo.com/trains/12621",
+  "https://en.wikipedia.org/wiki/Tamil_Nadu_Express"
+ ]
+}

@@ -6,7 +6,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const count = (d) => { let n = 0; for (const node of d.getRoot().listNodes()) { const m = node.getMesh(); if (m) for (const p of m.listPrimitives()) n += p.getIndices().getCount() / 3; } return Math.round(n); };
 const SIZE = { leaf_a: [1024, 512], leaf_n: [512, 256], bark_a: [1024, 512], bark_n: [1024, 256], card_a: [0, 0], card_n: [0, 0] };
 const out = { id, lods: [] }; fs.mkdirSync('public/assets', { recursive: true });
-for (const i of [0, 1, 2]) {
+for (const i of [0, 1]) { // level 2 (crossed cards) is retired: far palms come from the atlas in veg_trees level 2
   const d = await io.read(`blender/out/${id}_lod${i}.glb`); await d.transform(dedup(), prune({ keepAttributes: true, keepLeaves: true }), weld());
   for (const m of d.getRoot().listMaterials()) { m.setMetallicFactor(0); if (m.getName() === 'LEAF_palmcard') m.setAlphaMode('MASK').setAlphaCutoff(0.32).setDoubleSided(false); else m.setAlphaMode('OPAQUE').setDoubleSided(m.getName().startsWith('LEAF')); }
   for (const t of d.getRoot().listTextures()) { const k = Object.keys(SIZE).find((x) => (t.getName() + t.getURI()).includes(x)); if (!k) { console.warn('unknown texture', t.getName(), t.getURI()); continue; } let s = sharp(`${texDir}/${k}.png`); const w = SIZE[k][i ? 1 : 0]; if (w) s = s.resize(w, w); const nrm = k.endsWith('_n'); t.setName(k).setMimeType('image/webp').setImage(new Uint8Array(await s.webp({ quality: nrm ? 80 : 84, alphaQuality: 90, exact: true, smartSubsample: true }).toBuffer())); }

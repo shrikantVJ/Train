@@ -1,0 +1,157 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 of Kalyan shed",
+   "approx": true
+  },
+  {
+   "label": "SLR1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "GS1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "H1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class; AC-2 body and AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "A3",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "M2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "S8",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S7",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S6",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S5",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S4",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S3",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GS2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "EOG",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, guard and luggage, general, B3 to B1, H1, A3 to A1, M2, M1, S8 to S1, general, power car). ixigo shows nearly the same order with B4 to B1, two A and one M coach. Wikipedia: LHB coaches since November 2019, WAP-7 of Kalyan end to end. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 21,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/Udyan-Express-11301/schedule",
+  "https://www.ixigo.com/trains/11301",
+  "https://en.wikipedia.org/wiki/Udyan_Express"
+ ]
+}

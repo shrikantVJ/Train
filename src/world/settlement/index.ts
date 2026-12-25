@@ -7,10 +7,13 @@ import { MeshoptSimplifier } from 'meshoptimizer';
 import type { Ctx, System } from '../../core/contracts';
 import { hash2 } from '../../core/rng';
 import { pondsNear } from '../terrain';
-import { Batch, block, boxes, flatten, Layers, reduce, townMaterial } from './kit';
+import { Batch, boxes, flatten, Layers, reduce, townMaterial } from './kit';
 import { Glow } from './glow';
 import { clearOccupied } from './occupied';
 import { FOOT, KITS } from './parts';
+import { Shade } from './shade';
+import { loadSkins } from './skins';
+import { FAR, farBuilding, levels, make, THIN, TOWN, type Skins } from './town';
 import { CHUNK, Planner, type Chunk, type Item, type Lamp } from './plan';
 
 interface Rec { it: Item; y: number; pitch: number; inst: number; lod: number; batch: Batch | null }
@@ -24,20 +27,21 @@ const nextTick = () => new Promise<void>((r) => setTimeout(r, 0));
 
 class Settlement implements System {
   readonly name = 'settlement'; private ctx!: Ctx; private root = new THREE.Group(); private anchor = { x: 0, y: 0, z: 0 }; private planner!: Planner; private live = new Map<number, Live>(); private layers!: Layers; private mat!: THREE.MeshStandardMaterial; private tu = { uLit: { value: 0.5 }, uHour: { value: 12 } };
-  private main: Batch | null = null; private marks = new Map<string, Batch>(); private wheels: Batch | null = null; private rides: { inst: number; part: string; h: number }[] = []; private near!: Glow; private far!: Glow; private beams!: Glow; private wires!: THREE.LineSegments; private hub = new THREE.Vector3(); private pools!: THREE.InstancedMesh; private poolAt = NaN; private dirty = false; private sweep = 0; private farAt = NaN; private farJob: Generator<void> | null = null; private gone = false; private loading = new Set<string>(); private order: Rec[] = [];
+  private main: Batch | null = null; private marks = new Map<string, Batch>(); private wheels: Batch | null = null; private rides: { inst: number; part: string; h: number }[] = []; private near!: Glow; private far!: Glow; private beams!: Glow; private wires!: THREE.LineSegments; private hub = new THREE.Vector3(); private pools!: THREE.InstancedMesh; private poolAt = NaN; private shade: Shade | null = null; private dirty = false; private sweep = 0; private farAt = NaN; private farJob: Generator<void> | null = null; private gone = false; private loading = new Set<string>(); private order: Rec[] = [];
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Euler(0, 0, 0, 'YXZ'); private p = new THREE.Vector3(); private sv = new THREE.Vector3(); private v4 = new THREE.Vector4(); private w = { x: 0, y: 0, z: 0 };
 
   init(ctx: Ctx) {
     this.ctx = ctx; const t = ctx.quality.tier; clearOccupied(); this.planner = new Planner(ctx, ROWS[t]); this.layers = new Layers(SIZE[t], Math.min(4, ctx.quality.anisotropy)); this.mat = townMaterial(ctx, this.layers, this.tu);
     this.root.name = 'settlement'; this.root.userData.world = this.anchor; ctx.scene.add(this.root); const f = ctx.track.frameAt(ctx.visualS); Object.assign(this.anchor, { x: f.x, y: f.y, z: f.z });
-    this.near = new Glow(ctx, this.tu.uLit, 1.6); this.far = new Glow(ctx, this.tu.uLit, 1.5); this.beams = new Glow(ctx, this.tu.uLit, 1.6); this.wires = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ name: 'settlement_wire', color: '#1d1e20', transparent: true, opacity: 0.5, depthWrite: false })); this.wires.frustumCulled = false; this.wires.visible = false; this.pools = makePools(ctx); this.root.add(this.pools, this.near.points, this.far.points, this.beams.points, this.wires);
+    this.near = new Glow(ctx, this.tu.uLit, 1.6); this.far = new Glow(ctx, this.tu.uLit, 1.5); this.beams = new Glow(ctx, this.tu.uLit, 1.6); this.wires = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ name: 'settlement_wire', color: '#1d1e20', transparent: true, opacity: 0.5, depthWrite: false })); this.wires.frustumCulled = false; this.wires.visible = false; this.pools = makePools(ctx); if (t === 'low' || t === 'medium') { this.shade = new Shade(t === 'low' ? 200 : 480); this.root.add(this.shade.mesh); } this.root.add(this.pools, this.near.points, this.far.points, this.beams.points, this.wires);
     // Plan first, so that planting knows about houses before it starts; models follow in the background.
     this.stream(true); const t0 = performance.now(); for (const l of this.live.values()) { while (l.job && performance.now() - t0 < 350) if (l.job.next().done) l.job = null; } void this.kits().catch((e) => console.error('[settlement] kits', e));
   }
   // ---------- models ----------
   private async kits() {
-    await MeshoptSimplifier.ready; const main = new Batch('settlement', 7000, 420000, 1300000, this.mat, this.ctx.quality.tier === 'high' || this.ctx.quality.tier === 'ultra'), asphalt = await this.layer('asphalt'), soil = await this.layer('soil_red'), gravel = await this.layer('gravel'); if (this.gone) return; this.main = main; this.root.add(main.mesh);
-    const road = boxes([[0, -0.32, 0, 12.4, 0.72, 5.8, '#b9b4ac', asphalt, 2], [0, -0.36, 0, 12.4, 0.7, 7.6, '#c9b9a0', gravel, 2], [-3, 0.045, 0, 3, 0.012, 0.12, '#d9d4c4', 0, 1], [3, 0.045, 0, 3, 0.012, 0.12, '#d9d4c4', 0, 1], [0, 0.044, 2.72, 12.4, 0.01, 0.1, '#c4bfae', 0, 1], [0, 0.044, -2.72, 12.4, 0.01, 0.1, '#c4bfae', 0, 1]]), plain = boxes([[0, -0.32, 0, 12.4, 0.72, 5.8, '#b9b4ac', asphalt, 2], [0, -0.36, 0, 12.4, 0.7, 7.6, '#c9b9a0', gravel, 2]]); main.add('road12', [road, plain, plain]); main.add('lane12', Array(3).fill(boxes([[0, -0.3, 0, 12.4, 0.68, 3.4, '#d8c3a6', soil, 4]])));
+    await MeshoptSimplifier.ready; const main = new Batch('settlement', 7000, 420000, 1300000, this.mat, this.ctx.quality.tier === 'high' || this.ctx.quality.tier === 'ultra'), asphalt = await this.layer('asphalt'), gravel = await this.layer('gravel'); if (this.gone) return; this.main = main; this.root.add(main.mesh);
+    const road = boxes([[0, -0.32, 0, 12.4, 0.72, 5.8, '#b9b4ac', asphalt, 2], [0, -0.36, 0, 12.4, 0.7, 7.6, '#c9b9a0', gravel, 2], [-3, 0.045, 0, 3, 0.012, 0.12, '#d9d4c4', 0, 1], [3, 0.045, 0, 3, 0.012, 0.12, '#d9d4c4', 0, 1], [0, 0.044, 2.72, 12.4, 0.01, 0.1, '#c4bfae', 0, 1], [0, 0.044, -2.72, 12.4, 0.01, 0.1, '#c4bfae', 0, 1]]), plain = boxes([[0, -0.32, 0, 12.4, 0.72, 5.8, '#b9b4ac', asphalt, 2], [0, -0.36, 0, 12.4, 0.7, 7.6, '#c9b9a0', gravel, 2]]); main.add('road12', [road, plain, plain]); main.add('lane12', Array(3).fill(boxes([[0, -0.31, 0, 12.6, 0.68, 3, '#d9d0c2', gravel, 3], [0, -0.33, 0, 12.6, 0.68, 4.2, '#c4b9a8', gravel, 3]])));
+    this.skins = await loadSkins(this.ctx, this.layers); let t0 = performance.now(); for (const name in TOWN) { if (this.gone) return; main.add(name, levels(this.skins, name)); if (performance.now() - t0 > 5) { await nextTick(); t0 = performance.now(); } }
     await this.kit('props_rural', main); await this.kit('props_urban', main); await this.kit('props_life', main);
   }
   private async layer(set: string) { try { const t = await this.ctx.assets.texture(`${set}_a`, { srgb: true }); return this.layers.of(set, t.image as ImageBitmap); } catch { return 0; } }
@@ -47,7 +51,7 @@ class Settlement implements System {
       if (this.gone) return; if (SKIP.test(node)) continue; if (performance.now() - t0 > 5) { await nextTick(); t0 = performance.now(); }
       const rotor = node === 'wind_turbine' ? h.lods[h.lods.length - 1].getObjectByName('rotor') : null, skip = rotor ? (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q.name === 'rotor') return true; return false; } : undefined; const src = h.lods.map((l) => flatten(l, node, this.layers, skip, id === 'props_life')).filter((g): g is THREE.BufferGeometry => !!g); if (!src.length) { console.warn('[settlement] no part', id, node); continue; }
       if (performance.now() - t0 > 5) { await nextTick(); t0 = performance.now(); }
-      const low = src[src.length - 1], n = low.index!.count / 3, cut = (a: number, lo: number, hi: number) => reduce(low, Math.max(lo, Math.min(hi, Math.round(n * a)))); batch.add(node, landmark ? [src[0], low, cut(0.22, 500, 4000)] : /^(town_house|house_|apt_|shop_|chawl|office|tower_|factory)/.test(node) ? [src[0], n < 1000 ? low : reduce(low, 900, true), block(low)] : [src[0], cut(0.26, 90, 1100), cut(0.045, 24, 170)]);
+      const low = src[src.length - 1], n = low.index!.count / 3, cut = (a: number, lo: number, hi: number) => reduce(low, Math.max(lo, Math.min(hi, Math.round(n * a)))); const k = this.skins, thin = k && THIN[node]; batch.add(node, landmark ? [src[0], low, cut(0.22, 500, 4000)] : thin ? [src[0], make(k, thin[0], 1), make(k, thin[1], 2)] : k && FAR[node] ? [src[0], n < 1000 ? low : reduce(low, 900, true), farBuilding(k, FAR[node]), farBuilding(k, FAR[node], true)] : [src[0], cut(0.26, 90, 1100), cut(0.06, 60, 170)]);
       if (rotor) { const top = h.lods[h.lods.length - 1].getObjectByName('wind_turbine')!, inv = new THREE.Matrix4(); top.updateMatrixWorld(true); this.hub.setFromMatrixPosition(rotor.matrixWorld).sub(top.position); void inv; const g = flatten(h.lods[h.lods.length - 1], 'rotor', this.layers); if (g) { const b = rotor.getWorldPosition(new THREE.Vector3()); if ((rotor as THREE.Mesh).isMesh) g.translate(-b.x, -b.y, -b.z); else g.translate(-(b.x - rotor.position.x), -(b.y - rotor.position.y), -(b.z - rotor.position.z)); g.computeBoundingBox(); g.computeBoundingSphere(); batch.add('rotor', [g, g, reduce(g, 200)]); } }
       if (id === 'props_life' && RIDES.includes(node)) { const w = (this.wheels ??= this.makeWheels()); w.add(node, [cut(0.7, 500, 3500), cut(0.2, 90, 700), cut(0.045, 24, 170)]); }
     }
@@ -64,7 +68,7 @@ class Settlement implements System {
     // Far landmarks: look further ahead for chunks that hold one.
     for (let k = b + pre + 1; k <= c + far; k++) for (const i of [k, 2 * c - k]) { if (this.live.has(i) || !this.hasMark(i)) continue; if (!all && made >= 1) return; made++; const ch = this.planner.plan(i), l: Live = { c: ch, recs: [], lamps: [], wires: [], job: null, done: false }; l.job = this.settle(l); this.live.set(i, l); }
   }
-  private markSet: Set<number> | null = null;
+  private skins: Skins | null = null; private markSet: Set<number> | null = null;
   private hasMark(i: number) { this.markSet ??= new Set(this.ctx.route.features.filter((f) => f.type === 'landmark' && f.params?.node).map((f) => Math.floor((f.s0 + f.s1) / 2 / CHUNK))); return this.markSet.has(i); }
   private drop(i: number, l: Live) { for (const r of l.recs) this.free(r); l.c.undo.forEach((f) => f()); this.live.delete(i); this.order.length = 0; this.dirty = true; }
   private free(r: Rec) { if (r.inst >= 0 && r.batch) r.batch.mesh.deleteInstance(r.inst); r.inst = -1; r.batch = null; }
@@ -85,7 +89,7 @@ class Settlement implements System {
   private place(r: Rec) { const i = r.it, a = this.anchor; this.q.setFromEuler(this.e.set(0, i.yaw, r.pitch, 'YXZ')); return this.m.compose(this.p.set(i.x - a.x, r.y - a.y, i.z - a.z), this.q, this.sv.setScalar(i.scale)); }
   private lod(r: Rec, cx: number, cy: number, cz: number, k: number) {
     const i = r.it, D = Math.hypot(i.x - cx, r.y - cy, i.z - cz), reach = Math.min(i.far * (i.far > 4000 ? 1 : Math.min(1.5, 0.45 + 0.6 * k)), i.far > 4000 ? 9e9 : RANGE[this.ctx.quality.tier] * 1.7); if (D > reach * (r.inst >= 0 ? 1.06 : 1)) { if (r.inst >= 0) this.free(r); return; }
-    const b = r.batch ?? this.batchFor(i.part), P = b?.parts.get(i.part); if (!b || !P) return; const q = D / Math.max(0.8, P.radius * i.scale), big = i.far > 4000, n = q < (big ? 7 : 8.5) * k && (big || D < 85 * k) ? 0 : q < (big ? 22 : 27) * k && (big || D < 280 * k) ? 1 : 2;
+    const b = r.batch ?? this.batchFor(i.part), P = b?.parts.get(i.part); if (!b || !P) return; const q = D / Math.max(0.8, P.radius * i.scale), big = i.far > 4000, small = P.radius < 1.6, n = q < (big ? 7 : P.tris[0] > 2500 ? 5.5 : 8.5) * k && (big || D < 85 * k) ? 0 : q < (big ? 22 : small ? 46 : 18) * k && (big || D < 280 * k) ? 1 : P.ids.length > 3 && D > 330 * k ? 3 : 2;
     if (r.inst < 0) { try { r.inst = b.mesh.addInstance(P.ids[n]); } catch { return; } r.batch = b; b.mesh.setMatrixAt(r.inst, this.place(r)); const t = i.tint; b.mesh.setColorAt(r.inst, this.v4.set(((t >> 16) & 255) / 255, ((t >> 8) & 255) / 255, (t & 255) / 255, i.lit)); r.lod = n; }
     else if (n !== r.lod) { b.mesh.setGeometryIdAt(r.inst, P.ids[n]); r.lod = n; }
   }
@@ -119,11 +123,12 @@ class Settlement implements System {
     if (this.dirty && (jump || ![...this.live.values()].some((l) => l.job))) { this.dirty = false; this.rebuild(); this.poolAt = NaN; }
     if (!isFinite(this.farAt) || Math.abs(s - this.farAt) > 1800) { this.farAt = s; this.farJob = this.horizon(s); } if (this.farJob && performance.now() - t0 < 2.5) for (let i = 0; i < 6 && this.farJob; i++) if (this.farJob.next().done) { this.farJob = null; this.far.points.position.set(0, 0, 0); }
     if (!(Math.abs(s - this.poolAt) < 45) || this.poolAt !== this.poolAt) this.puddles(cx, cz, s); this.pools.visible = this.pools.count > 0 && ctx.uniforms.uLamp.value > 0.02;
-    this.traffic(s); this.turn(ctx); this.near.update(ctx); this.far.update(ctx); this.beams.update(ctx);
+    this.shade?.update(ctx); this.traffic(s); this.turn(ctx); this.near.update(ctx); this.far.update(ctx); this.beams.update(ctx);
   }
   /** Soft circles of lamp light on the ground under the nearest street lamps. */
   private puddles(cx: number, cz: number, s: number) {
     this.poolAt = s; const a = this.anchor, M = this.pools.instanceMatrix.array as Float32Array, C = this.pools.instanceColor!.array as Float32Array; let n = 0; const cap = this.pools.instanceMatrix.count; for (const l of this.live.values()) if (l.done) for (const { l: q, y } of l.lamps) { if (n >= cap) break; if (q.kind === 2 || q.h > 12 || Math.hypot(q.x - cx, q.z - cz) > 330 || (q.kind === 1 && q.seed > 0.6)) continue; const street = q.h > 5, r = street ? 11 : 5, k = (street ? 0.2 : 0.13) / 255; this.m.makeScale(r, 1, r).setPosition(q.x - a.x, y - q.h - a.y + 0.22, q.z - a.z).toArray(M, n * 16); C[n * 3] = (q.color >> 16) * k; C[n * 3 + 1] = ((q.color >> 8) & 255) * k * 0.8; C[n * 3 + 2] = (q.color & 255) * k * 0.6; n++; }
+    if (this.shade) { const g = this.shade; g.begin(); for (const l of this.live.values()) if (l.done) for (const r of l.recs) { const i = r.it, f = FOOT[i.part]; if (f[4] < 1.7 || f[3] - f[1] < 1.4 || i.y !== undefined || i.far > 4000 || i.part === 'power_pole' || i.part === 'washing' || i.part === 'wire_6' || i.part.startsWith('street') || Math.hypot(i.x - cx, i.z - cz) > 340) continue; g.add(i.x - a.x, r.y - a.y - i.dy, i.z - a.z, i.yaw, f, i.scale); } g.end(); }
     this.pools.count = n; this.pools.instanceMatrix.needsUpdate = this.pools.instanceColor!.needsUpdate = true;
   }
   private spin: { r: Rec; inst: number }[] = [];
@@ -133,7 +138,7 @@ class Settlement implements System {
     for (const { r, inst } of this.spin) { const i = r.it, a = this.anchor, c = Math.cos(i.yaw), s = Math.sin(i.yaw), h = this.hub; this.q.setFromEuler(this.e.set(ctx.time * 1.3 + i.rotor!, i.yaw, 0, 'YXZ')); this.m.compose(this.p.set(i.x - a.x + h.x * c + h.z * s, r.y - a.y + h.y, i.z - a.z - h.x * s + h.z * c), this.q, this.sv.setScalar(i.scale)); b.mesh.setMatrixAt(inst, this.m); }
   }
   setQuality(ctx: Ctx) { this.dispose(); this.gone = false; this.root = new THREE.Group(); this.main = this.wheels = null; this.marks.clear(); this.rides = []; this.spin = []; this.loading.clear(); this.order = []; this.farAt = NaN; this.markSet = null; this.init(ctx); }
-  dispose() { this.gone = true; for (const [i, l] of [...this.live]) this.drop(i, l); clearOccupied(); this.main?.dispose(); this.wheels?.dispose(); for (const b of this.marks.values()) b.dispose(); this.near?.dispose(); this.far?.dispose(); this.beams?.dispose(); this.wires?.geometry.dispose(); this.pools?.dispose(); this.layers?.tex.dispose(); this.mat?.dispose(); this.root.removeFromParent(); }
+  dispose() { this.gone = true; for (const [i, l] of [...this.live]) this.drop(i, l); clearOccupied(); this.main?.dispose(); this.wheels?.dispose(); for (const b of this.marks.values()) b.dispose(); this.near?.dispose(); this.far?.dispose(); this.beams?.dispose(); this.wires?.geometry.dispose(); this.pools?.dispose(); this.shade?.dispose(); this.shade = null; this.layers?.tex.dispose(); this.mat?.dispose(); this.root.removeFromParent(); }
 }
 function makePools(ctx: Ctx): THREE.InstancedMesh {
   const mat = new THREE.MeshBasicMaterial({ name: 'settlement_pool', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 }); mat.onBeforeCompile = (s) => { s.uniforms.uTownLamp = ctx.uniforms.uLamp; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position.xz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vP; uniform float uTownLamp;').replace('#include <color_fragment>', '#include <color_fragment>\n{ float r = clamp( 1.0 - length( vP ), 0.0, 1.0 ); diffuseColor.rgb *= r * r * uTownLamp; }').replace('#include <fog_fragment>', ''); }; mat.fog = false;

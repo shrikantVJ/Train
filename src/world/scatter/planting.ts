@@ -11,7 +11,7 @@ import { bodies, type WaterBody } from '../terrain/waterShape';
 import { groundAt, pondsNear } from '../terrain';
 import { newSample, type Sample } from '../terrain/heightField';
 import { bridgesOf, stationSpans, tracksIn, tunnelsOf, type StationSpan } from '../track/layout';
-import { choose, pick, type Layer } from './kinds';
+import { choose, pick, treesOf, type Layer } from './kinds';
 
 /** Floats per plant: x, y, z (relative to the cell), scale, yaw, hue, distance where it is gone, packed slope. */
 export const STRIDE = 8;
@@ -118,30 +118,45 @@ export class Planter {
   }
 
   // ---------- trees ----------
+  /** One 12.5 m square of land offers one place for a tree; what stands there depends on bunds, houses, hills, groves and the railway fence. */
   private *trees(c: Cell, i: number, j: number, hint: number): Generator<void> {
-    const { ctx } = this, C = CELL.tree, line = new LocalLine(ctx, c.x, c.z, hint), sink = new Sink(c), near = this.nearWater(c.x, c.z, 120, line.f.s), q = { s: 0, d: 0 }, pc = {} as Parcel, pd = {} as Parcel, busy = occupied(), T = ctx.terrain, range = treeRange(ctx.quality), keep = ctx.quality.treeDensity, rail = line.f.y, x0 = c.x - C / 2, z0 = c.z - C / 2, G = 12.5, grid = new GroundGrid(x0, z0, C, 8), thin = Math.abs(line.d0) > 900 ? 0.6 : 1; let n = 0; yield* grid.build(line.f.s, ctx);
-    const put = (sp: string, x: number, z: number, h: number, scale: number, r1: number, r2: number) => { const y = T.heightAt(x, z, q.s); sink.add(pick(sp, r1), x, y - 0.06, z, scale, r2 * 6.283, clamp((hash2((x * 3) | 0, (z * 3) | 0) - 0.5) * 1.7, -1, 1), range * (0.42 + 0.58 * h)); };
+    const { ctx } = this, C = CELL.tree, line = new LocalLine(ctx, c.x, c.z, hint), sink = new Sink(c), near = this.nearWater(c.x, c.z, 120, line.f.s), q = { s: 0, d: 0 }, pc = {} as Parcel, pd = {} as Parcel, busy = occupied(), T = ctx.terrain, range = treeRange(ctx.quality), keep = 0.55 + 0.45 * ctx.quality.treeDensity, rail = line.f.y, x0 = c.x - C / 2, z0 = c.z - C / 2, G = 12.5, grid = new GroundGrid(x0, z0, C, 8), away = Math.abs(line.d0); let n = 0; yield* grid.build(line.f.s, ctx);
+    const put = (v: number, x: number, z: number, h: number, scale: number, r2: number, hue = 0) => { const y = away > 500 ? grid.at(x, z) : T.heightAt(x, z, q.s); sink.add(v, x, y - 0.08, z, scale, r2 * 6.283, clamp((hash2((x * 3) | 0, (z * 3) | 0) - 0.5) * 1.5 + hue, -1, 1), range * h); };
+    const village = (x: number, z: number) => !!busy && (busy(x + 15, z + 9, 2) || busy(x - 15, z - 9, 2) || busy(x + 9, z - 15, 2) || busy(x - 9, z + 15, 2));
     for (let gx = Math.ceil(x0 / G); gx * G < x0 + C; gx++) for (let gz = Math.ceil(z0 / G); gz * G < z0 + C; gz++) {
-      if ((++n & 7) === 0) yield; const h1 = hash2(gx + 31, gz - 77), h2 = hash2(gx * 3 + 5, gz * 7 - 1), h3 = hash2(gx - 911, gz + 407), h4 = hash2(gx * 5 - 17, gz * 11 + 3); let x = (gx + h2) * G, z = (gz + h3) * G; line.sd(x, z, q); const { id, b } = this.biome(q.s, h4), D = b.treeDensity, urban = id === 'urban' || id === 'mumbai_urban';
-      if (h4 > keep * thin) continue; parcelAt(x, z, id, pc); const above = grid.at(x, z) - rail, steep = Math.hypot(grid.hx, grid.hz), field = !pc.fallow && grid.field > 0.5; let p = 0, sp = '', grove = noise2(x / 210 + 3.1, z / 210) + 0.45 * noise2(x / 71, z / 71);
-      if (grid.rock > 0.6 && h2 < grid.rock * 0.8) continue; const hill = (above > 14 || steep > 0.24) && Math.abs(q.d) > 30; if (steep > 1.1) continue;
-      if (hill) { const wood = 0.5 + 0.5 * noise2(x / 130, z / 130); p = (D > 0.6 ? 0.25 + 0.7 * wood * D : 0.05 + 0.5 * D * wood) * (1 - smooth(0.55, 1.05, steep)); sp = choose(b.trees, h1); if (/coconut|palmyra|banana|eucalyptus/.test(sp)) sp = D > 0.6 ? 'teak' : 'prosopis'; }
-      else if (urban) { p = 0.16; sp = h1 < 0.12 ? 'gulmohar' : choose(b.trees, h1); }
+      if ((++n & 7) === 0) yield; const h1 = hash2(gx + 31, gz - 77), h2 = hash2(gx * 3 + 5, gz * 7 - 1), h3 = hash2(gx - 911, gz + 407), h4 = hash2(gx * 5 - 17, gz * 11 + 3), h5 = hash2(gx * 13 + 7, gz * 17 - 5); if (h4 > keep) continue;
+      let x = (gx + h2) * G, z = (gz + h3) * G; line.sd(x, z, q); const { id, b } = this.biome(q.s, h4 / keep), D = b.treeDensity, mix = treesOf(id), urban = id === 'urban' || id === 'mumbai_urban'; parcelAt(x, z, id, pc);
+      const above = grid.at(x, z) - rail, steep = Math.hypot(grid.hx, grid.hz), field = !pc.fallow && grid.field > 0.5, grove = noise2(x / 210 + 3.1, z / 210) + 0.45 * noise2(x / 71, z / 71), hill = (above > 14 || steep > 0.24) && Math.abs(q.d) > 30; let p = 0, sp = choose(mix, h1), size = 0.78 + 0.42 * h2;
+      if ((grid.rock > 0.6 && h2 < grid.rock * 0.8) || steep > 1.1) continue;
+      if (hill) { const wood = 0.5 + 0.5 * noise2(x / 130, z / 130); p = (D > 0.6 ? 0.3 + 0.7 * wood * D : 0.1 + 0.55 * D + 0.25 * wood) * (1 - smooth(0.6, 1.1, steep)); if (/coconut|palmyra|banana|eucalyptus|peepal|gulmohar/.test(sp)) sp = D > 0.6 ? 'teak' : 'prosopis'; else if (D < 0.5 && h3 < 0.4) sp = 'prosopis'; size *= 0.85; }
+      else if (h5 < 0.62 && away < 900 && village(x, z)) { p = 0.62; if (/prosopis|babul|bare|teak/.test(sp)) sp = h1 < 0.5 ? 'neem' : h1 < 0.7 ? 'mango' : 'tamarind'; if (h3 < 0.1) sp = 'peepal'; }
+      else if (urban) p = 0.2;
       else {
-        const lined = hash2(pc.id | 0, 12), t = 0.5 - 0.42 * D; sp = choose(b.trees, h1);
-        if (grove > t + 0.12) { p = 0.5; if (pc.edge > 6 && field && grove < t + 0.32) p = 0.06; }
-        else if (field && pc.edge < 6.5) { // pull the tree onto the bund
-          const e = 1.2, ex = parcelAt(x + e, z, id, pd).edge - pc.edge, ez = parcelAt(x, z + e, id, pd).edge - pc.edge, l = Math.hypot(ex, ez); if (l > 0.3) { x -= (ex / l) * (pc.edge - 0.1); z -= (ez / l) * (pc.edge - 0.1); } p = lined < 0.3 + 0.35 * D ? 0.24 + 0.34 * D : 0.05 * D + 0.015; if (sp === 'banana') sp = 'coconut'; }
-        else if (pc.fallow) p = 0.08 + 0.26 * D; else p = 0.003 + 0.01 * D; if (h3 < 0.012 && p > 0.2) sp = 'banyan';
+        const lined = hash2(pc.id | 0, 12), t = 0.55 - 0.42 * D;
+        if (grove > t + 0.1) { p = 0.62; if (pc.edge > 6 && field && grove < t + 0.42) p = 0.05; }
+        else if (field && pc.edge < 6.5) { // pull the tree onto the bund: whole field edges are lined, others have a tree here and there
+          const e = 1.2, ex = parcelAt(x + e, z, id, pd).edge - pc.edge, ez = parcelAt(x, z + e, id, pd).edge - pc.edge, l = Math.hypot(ex, ez); if (l > 0.3) { x -= (ex / l) * (pc.edge - 0.1); z -= (ez / l) * (pc.edge - 0.1); } p = lined < 0.34 + 0.4 * D ? 0.4 + 0.35 * D : 0.09 + 0.12 * D; if (sp === 'banana') sp = 'coconut'; if (lined < 0.1 && 'eucalyptus' in mix) sp = 'eucalyptus'; }
+        else if (pc.fallow) { p = 0.16 + 0.3 * D; if (h3 < 0.45 && D < 0.6) sp = h3 < 0.25 ? 'prosopis' : 'babul'; } else p = 0.008 + 0.014 * D;
+        if (h3 < 0.01 && p > 0.2) sp = 'banyan';
       }
-      line.sd(x, z, q); const out = Math.max(-q.d, q.d - 5.3); if (out < 11.5) continue;
-      if (out < 22) { p = 0.18 * smooth(-0.05, 0.45, noise2(q.s / 85, q.d > 0 ? 7.7 : 1.3)) * (0.6 + D); if (/coconut|teak|banyan|eucalyptus/.test(sp)) sp = 'prosopis' in b.trees || D < 0.5 ? 'prosopis' : 'neem'; }
-      else if (out < 85) p *= 0.25 + 0.75 * smooth(-0.1, 0.35, noise2(q.s / 120, q.d > 0 ? 3.3 : 9.1)); // open views, then a screen of trees
-      if (hash2(gx * 13 + 7, gz * 17 - 5) > p || this.blocked(q.s, q.d, 3) || busy?.(x, z, 2.5)) continue; if (near.length && this.wet(near, x, z).sd > -4) continue; if (pc.path < 2.4 && field) continue;
-      put(sp, x, z, h4 / keep, (out < 22 ? 0.72 : 0.82) + 0.36 * h2, h3, h1); if (grove > 0.62 - 0.4 * D && !hill && !urban && h1 < 0.45 && out > 25) put(sp === 'banana' ? 'banana' : sp, x + 3 + 3 * h2, z - 3 + 5 * h3, h4 / keep, 0.75 + 0.3 * h3, h2, h4);
+      line.sd(x, z, q); const out = Math.max(-q.d, q.d - 5.3), side = q.d > 0 ? 1 : 0; if (out < 23) continue; // the fence line has its own pass below
+      if (out < 95) p *= 0.3 + 0.7 * smooth(-0.15, 0.3, noise2(q.s / 130, side ? 3.3 : 9.1)); // open views, then a screen of trees
+      if (h5 > p || this.blocked(q.s, q.d, 3.5) || busy?.(x, z, 2.5)) continue; if (near.length && this.wet(near, x, z).sd > -4) continue; if (pc.path < 2.4 && field) continue;
+      put(pick(sp, h3), x, z, 0.62 + 0.38 * (h4 / keep), size, h1); if (grove > 0.66 - 0.4 * D && !hill && !urban && h1 < 0.5) put(pick(sp, h2), x + 3 + 3 * h2, z - 3 + 5 * h3, 0.55 + 0.45 * h1, 0.7 + 0.3 * h3, h4);
     }
+    // The railway fence: thorn thickets that run for a hundred metres or two, then open, with self-sown trees standing in them.
+    if (away < C) {
+      const S = 2.6, at = { x: 0, y: 0, z: 0 }; for (let k = Math.ceil((line.f.s - C) / S); k * S < line.f.s + C; k++) for (const side of [-1, 1]) {
+        if ((++n & 15) === 0) yield; const h1 = hash2(k, side * 7 + 3), h2 = hash2(k * 3 + 1, side * 5), h3 = hash2(k - 71, side * 11), h4 = hash2(k * 7, side * 13 + 2), s1 = k * S + (h1 - 0.5) * 2.4, { id, b } = this.biome(s1, h4), D = b.treeDensity, urban = id === 'urban' || id === 'mumbai_urban';
+        const thick = noise2(s1 / 118, side * 3.7 + 9) + 0.5 * noise2(s1 / 37, side * 5.1), dense = smooth(urban ? 0.12 : -0.2, 0.34, thick); if (h2 > 0.05 + 0.85 * dense) continue; const tall = h3 < 0.13 + 0.12 * D, out = tall ? 16.5 + 7 * h1 : 12.2 + 8.5 * h1 * h1 + 2.2 * noise2(s1 / 23, side), d = side < 0 ? -out : out + 5.3; ctx.track.at(s1, d, 0, at); const { x, z } = at; if (x < x0 || x >= x0 + C || z < z0 || z >= z0 + C) continue;
+        q.s = s1; q.d = d; if (this.blocked(s1, d, 2) || busy?.(x, z, 1.5)) continue; if (near.length && this.wet(near, x, z).sd > -2) continue; grid.at(x, z); if (Math.hypot(grid.hx, grid.hz) > 1.3) continue;
+        if (tall) { let sp = choose(treesOf(id), h4); if (/coconut|banyan|banana|teak|peepal|eucalyptus/.test(sp)) sp = h1 < 0.5 ? 'neem' : 'babul'; put(pick(sp, h1), x, z, 0.8, 0.62 + 0.4 * h2, h4); } else put(pick('thicket', h3 * 1.2 - 0.15), x, z, 0.3 + 0.5 * h4, 0.62 + 0.55 * h1 * dense + 0.2 * h4, h2, 0.2);
+      }
+    }
+    // Shade trees along the roads that cross the line.
+    if (away < 700) for (const r of ctx.route.features) if ((r.type === 'levelcrossing' || r.type === 'road') && Math.abs((r.s0 + r.s1) / 2 - line.f.s) < C) { const mid = (r.s0 + Math.max(r.s1, r.s0 + 6)) / 2, half = Math.max(3, (r.s1 - r.s0) / 2) + 8.6, at = { x: 0, y: 0, z: 0 }; for (let k = -52; k <= 52; k++) for (const e of [-1, 1]) { const h1 = hash2(k * 5 + 3, e * 9 + (r.s0 | 0)), h2 = hash2(k + 90, e * 3 + (r.s0 | 0)); if (h1 < 0.3) continue; const d = k * 12.5 + 4 * h2, s1 = mid + e * (half + 1.6 * h1); if (Math.max(-d, d - 5.3) < 24) continue; ctx.track.at(s1, d, 0, at); if (at.x < x0 || at.x >= x0 + C || at.z < z0 || at.z >= z0 + C) continue; q.s = s1; q.d = d; if (busy?.(at.x, at.z, 2) || (near.length && this.wet(near, at.x, at.z).sd > -3)) continue; put(pick(h2 < 0.5 ? 'neem' : h2 < 0.78 ? 'tamarind' : h2 < 0.9 ? 'gulmohar' : 'peepal', h1), at.x, at.z, 0.9, 0.7 + 0.35 * h1, h2); } }
     // Banana gardens are planted as trees on a tight lattice.
-    if (Math.abs(line.d0) < 480) { const id = this.biome(line.f.s, 0.5).id; for (let gx = Math.ceil(x0 / 3.1); gx * 3.1 < x0 + C; gx++) for (let gz = Math.ceil(z0 / 3.1); gz * 3.1 < z0 + C; gz++) { if ((++n & 31) === 0) yield; const x = gx * 3.1, z = gz * 3.1; parcelAt(x, z, id, pc); if (pc.crop !== 'banana') { continue; } if (pc.edge < 1.6 || pc.path < 3) continue; line.sd(x, z, q); if (Math.abs(q.d - 2.6) < railLand(q.s, q.d) + 1 || this.blocked(q.s, q.d, 2) || (grid.at(x, z), grid.field < 0.5) || (near.length && this.wet(near, x, z).sd > -4)) continue; const u = hash2(gx, gz); put('banana', x, z, ((130 + 260 * u * u) / range - 0.42) / 0.58, 0.62 + 0.3 * hash2(gz, gx), u, hash2(gx + 5, gz)); } }
+    if (Math.abs(line.d0) < 480) { const id = this.biome(line.f.s, 0.5).id; for (let gx = Math.ceil(x0 / 3.1); gx * 3.1 < x0 + C; gx++) for (let gz = Math.ceil(z0 / 3.1); gz * 3.1 < z0 + C; gz++) { if ((++n & 31) === 0) yield; const x = gx * 3.1, z = gz * 3.1; parcelAt(x, z, id, pc); if (pc.crop !== 'banana') { continue; } if (pc.edge < 1.6 || pc.path < 3) continue; line.sd(x, z, q); if (Math.abs(q.d - 2.6) < railLand(q.s, q.d) + 1 || this.blocked(q.s, q.d, 2) || (grid.at(x, z), grid.field < 0.5) || (near.length && this.wet(near, x, z).sd > -4)) continue; const u = hash2(gx, gz); put(pick('banana', 0), x, z, (130 + 260 * u * u) / range, 0.62 + 0.3 * hash2(gz, gx), u, hash2(gx + 5, gz)); } }
     sink.finish(); c.ready = true;
   }
 }

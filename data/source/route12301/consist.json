@@ -1,0 +1,168 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 of Howrah shed",
+   "approx": true
+  },
+  {
+   "label": "EOG1",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B5",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B6",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B7",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B8",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B9",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B10",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B11",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "PC",
+   "kind": "pantry",
+   "asset": "lhb_ac3",
+   "real": "pantry car; AC-3 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "H1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class; AC-2 body and AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "H2",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class; AC-2 body and AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A3",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A4",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A5",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A6",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "EOG2",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "HCP",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "high capacity parcel van; generator car body used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "rajdhani",
+ "source": "Order from ixigo.com (engine, B1 to B11, pantry, H1, H2, A1 to A6) and etrain.info (the same with generator cars at both ends and a parcel van, but B1 to B10). Wikipedia: LHB coaches since 3 February 2006, WAP-7 of Howrah, 130 km/h. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 23,
+ "reversals": [],
+ "runningDays": "Monday to Saturday",
+ "days": 126,
+ "sources": [
+  "https://www.ixigo.com/trains/12301",
+  "https://etrain.info/train/Kolkata-Rajdhni-12301/schedule",
+  "https://en.wikipedia.org/wiki/Howrah%E2%80%93New_Delhi_Rajdhani_Express_(via_Gaya)"
+ ]
+}

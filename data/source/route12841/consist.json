@@ -1,0 +1,171 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 or WAP-4",
+   "approx": true
+  },
+  {
+   "label": "HCP",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "high capacity parcel van; generator car body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "EOG",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "GS1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GS2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "H1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class; AC-2 body and AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "M1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "PC",
+   "kind": "pantry",
+   "asset": "lhb_ac3",
+   "real": "pantry car; AC-3 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S3",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S4",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S5",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S6",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GS3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GS4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "SLR1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, parcel van, power car, two general, H1, A1, A2, B1 to B4, M1, M2, pantry, S1 to S6, two general, guard and luggage). ixigo shows the same coaches the other way round. Wikipedia: LHB coaches, WAP-7 or WAP-4. Order on a given day can differ, and the train leaves Visakhapatnam with its other end in front.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 23,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/Coromandal-Exp-12841/schedule",
+  "https://www.ixigo.com/trains/12841",
+  "https://en.wikipedia.org/wiki/Coromandel_Express"
+ ]
+}

@@ -1,11 +1,13 @@
 /** Checks one train end to end the way the app does: data store -> track -> sim. Bundled and run by coverage.mjs. */
+import { readdirSync } from 'node:fs';
 import { createDataStore } from '../../src/data';
 import * as Data from '../../src/data';
 import { isNarrow } from '../../src/data/consists';
 import { createRouteTrack, createSim } from '../../src/sim';
 export const store = createDataStore();
 export const quality = (no: string) => (Data as any).routeQuality?.(no) ?? 'generated';
-const ASSETS = new Set(['wap7', 'lhb_sleeper', 'lhb_general', 'lhb_ac3', 'lhb_ac2', 'lhb_eog']);
+/** Every packed model counts as known, so a new vehicle needs no change here. */
+const ASSETS = new Set(readdirSync('public/assets').filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)));
 export interface Row { no: string; type: string; bad: string[]; warn: string[]; ms: number; [k: string]: unknown }
 export async function check(no: string, type: string, official: number | null): Promise<Row> {
   const bad: string[] = [], warn: string[] = [], a0 = performance.now(), R: Row = { no, type, bad, warn, ms: 0 };

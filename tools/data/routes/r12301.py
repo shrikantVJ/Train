@@ -1,0 +1,11 @@
+"""12301 Howrah to New Delhi Rajdhani by the Grand Chord"""
+NAME = 'Howrah - New Delhi Rajdhani Express'; LIVERY = 'rajdhani'; LEAD, TAIL = 420, 700; DAYS = 126; DAYS_TEXT = 'Monday to Saturday'; VMAX = 130
+IX, ET = 'https://www.ixigo.com/trains/12301', 'https://etrain.info/train/Kolkata-Rajdhni-12301/schedule'; TIMES = f'Times: {IX} and {ET}, read 25 December 2026; they differ by up to 5 minutes at three halts'
+T = [('HWH', 'Howrah Junction', 0, None, '16:50', 1, '9'), ('ASN', 'Asansol Junction', 200, '18:47', '18:49', 1, '4'), ('DHN', 'Dhanbad Junction', 259, '19:55', '20:00', 1, '3'), ('PNME', 'Parasnath', 306, '20:30', '20:32', 1, '3'), ('GAYA', 'Gaya Junction', 458, '22:32', '22:35', 1, '1'), ('MGS', 'Pt Deen Dayal Upadhyaya Junction', 661, '00:43', '00:50', 2, '7'), ('ALD', 'Prayagraj Junction', 813, '02:40', '02:42', 2, '1'), ('CNB', 'Kanpur Central', 1008, '04:45', '04:50', 2, '1'), ('NDLS', 'New Delhi', 1449, '10:05', None, 2, '14')]
+NOTES = {'MGS': 'Mughalsarai until 2018, code now DDU. etrain has arrival 00:40.', 'ALD': 'Allahabad until 2020, code now PRYJ. etrain has 02:43 to 02:45.', 'CNB': 'etrain has 04:50 to 04:55.', 'NDLS': 'etrain lists platform 16.'}
+VIA = ['HWH', 'DKAE', 'KQU', 'BWN', 'ASN', 'BRR', 'DHN', 'GMO', 'PNME', 'KQR', 'GAYA', 'DOS', 'SSM', 'MGS', 'CAR', 'MZP', 'NYN', 'ALD', 'FTP', 'CNB', 'ETW', 'TDL', 'ALJN', 'GZB', 'ANVT', 'TKJ', 'NDLS']
+TIGHT = [('GJD', 'GAP', 350, 4)]; GRADE = [('GJD', 'GAP', 78)]; RELIEF = [('HWH', 'BWN', .1), ('BWN', 'UDL', .3), ('UDL', 'KQR', .5), ('KQR', 'GAP', .1), ('GAP', 'NDLS', .3)]
+COACHES = 'ENG EOG1 B1-B11 PC H1 H2 A1-A6 EOG2 HCP'; LOCO = 'WAP-7'; LOCO_REAL = 'WAP-7 of Howrah shed'
+COACH_NOTE = 'Order from ixigo.com (engine, B1 to B11, pantry, H1, H2, A1 to A6) and etrain.info (the same with generator cars at both ends and a parcel van, but B1 to B10). Wikipedia: LHB coaches since 3 February 2006, WAP-7 of Howrah, 130 km/h. The order on a given day can change.'
+COACH_SRC = [IX, ET, 'https://en.wikipedia.org/wiki/Howrah%E2%80%93New_Delhi_Rajdhani_Express_(via_Gaya)']
+BIO = [('HWH', -1, 'urban'), ('DKAE', 2, 'odisha_coast'), ('MNAE', 0, 'konkan'), ('KQR', 3, 'seshachalam'), ('PRP', -2, 'gangetic'), ('DER', -4, 'urban')]

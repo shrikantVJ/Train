@@ -1,0 +1,149 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WCAM-3, WCAM-2 or WAP-7 of Kalyan shed",
+   "approx": true
+  },
+  {
+   "label": "PWR",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "D1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "DC",
+   "kind": "pantry",
+   "asset": "lhb_ac3",
+   "real": "dining car; AC-3 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D5",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D6",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D7",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D8",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "DL1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "EV1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "garibrath",
+ "source": "Order from etrain.info (engine, power car, D1, C1 to C4, dining car, D2 to D8, DL1, EV1), the mirror image of 12123; ixigo lists nearly the same. Green livery: the nearest one we have. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 16,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/Deccan-Queen-12124/schedule",
+  "https://www.ixigo.com/trains/12124",
+  "https://en.wikipedia.org/wiki/Deccan_Queen"
+ ]
+}

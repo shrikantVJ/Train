@@ -5,7 +5,7 @@ Every position is an **estimate from a timetable** unless the badge in the app s
 
 **Open it:** https://shrikantvj.github.io/Train/
 
-Coverage: 5,184 trains from the open timetable can be boarded. 22102 and 12951 have hand-made route data; every other route's scenery and stations are generated and the app says so. See `docs/COVERAGE.md`.
+Coverage: 5,193 trains from the open timetable can be boarded. 31 have hand-made route data from sources; every other route's scenery and stations are generated and the app says so. See `docs/COVERAGE.md` and `CHANGELOG.md`.
 
 ## Run it
 ```bash

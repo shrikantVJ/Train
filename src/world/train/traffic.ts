@@ -12,8 +12,9 @@ export interface TrafficSource { near(ctx: Ctx, range: number): Opposing[] }
  * of the same length (27 open wagons), because goods trains are what one meets most on this line.
  */
 export function simTraffic(ctx: Ctx): TrafficSource {
+  /* on a suburban line the ordinary trains we meet are locals too */ const city = ctx.route.consist.coaches[0]?.asset === 'emu_motor';
   const t = createTraffic(ctx.route, ctx.track), out: Opposing[] = [], made = new Map<number, Consist>();
-  return { near(c, range) { const list = t.near(c.env.timeMs, c.visualS, range); out.length = 0; for (const q of list) { let k = made.get(q.id); if (!k) { k = q.kind === 'passenger' && hash2(q.id, 31) < 0.5 ? simulatedConsist('freight', 0) : { coaches: q.coaches, livery: q.livery, source: 'simulated', approx: true, vmaxKmh: 110 }; if (made.size > 40) made.clear(); made.set(q.id, k); } out.push({ id: q.id, type: q.kind, s: q.s, speed: q.speed, accel: 0, consist: k }); } return out; } };
+  return { near(c, range) { const list = t.near(c.env.timeMs, c.visualS, range); out.length = 0; for (const q of list) { let k = made.get(q.id); if (!k) { k = q.kind === 'passenger' && city ? simulatedConsist('suburban', 0) : q.kind === 'passenger' && hash2(q.id, 31) < 0.5 ? simulatedConsist('freight', 0) : { coaches: q.livery === 'icf_blue' ? q.coaches.map((x) => (x.asset === 'lhb_general' ? { ...x, asset: 'icf_general' } : x)) : q.coaches, livery: q.livery, source: 'simulated', approx: true, vmaxKmh: 110 }; if (made.size > 40) made.clear(); made.set(q.id, k); } out.push({ id: q.id, type: q.kind, s: q.s, speed: q.speed, accel: 0, consist: k }); } return out; } };
 }
 
 /** Deterministic timetable of made-up opposing trains: the same evening always meets the same trains. */

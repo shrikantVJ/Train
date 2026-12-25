@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Ctx } from '../../core/contracts';
 import { hash2 } from '../../core/rng';
+import { baysOf } from './consist';
 import type { Vehicle } from './rake';
 
 /** Part of a figure: ellipsoid or limb, tagged 0 skin, 1 cloth, 2 hair, 3 second cloth. */
@@ -35,9 +36,9 @@ export class Riders {
   }
   begin() { this.n.fill(0); }
   add(ctx: Ctx, v: Vehicle, key: number) {
-    const k = v.coach.kind; if ((k !== 'sleeper' && k !== 'general') || v.coach.asset.startsWith('wagon')) return; const h = ctx.env.hourLocal, awake = h > 22.2 || h < 5.4 ? 0.12 : k === 'general' ? 0.92 : 0.62;
-    for (let b = 0; b < 10; b++) for (const side of [-1, 1]) for (const face of [-1, 1]) { const id = b * 4 + (side + 1) + (face + 1) / 2, r = hash2(id, key); if (r > awake) continue; const t = Math.floor(hash2(id, key + 9) * 4) + (side * face < 0 ? 4 : 0), i = this.n[t]; if (i >= this.cap) continue; this.n[t]++;
-      const q = hash2(id, key + 21), rock = Math.sin(ctx.time * (0.5 + q) + id) * 0.02; this.L.makeRotationY((face > 0 ? 0 : Math.PI) + (q - 0.5) * 0.5 + rock); this.L.setPosition(-8.1 + 1.8 * b - face * (0.5 + 0.08 * q), 1.303 + 0.47, side * (1.2 + 0.05 * q)); this.M.multiplyMatrices(v.body, this.L); this.M.toArray(this.m[t].instanceMatrix.array, i * 16); const c = this.c[Math.floor(hash2(id, key + 33) * this.c.length)], s = this.s[Math.floor(q * this.s.length)]; this.tint[t].setXYZ(i, c.r, c.g, c.b); this.tint2[t].setXYZ(i, s.r, s.g, s.b); this.lamp[t].setXYZ(i, v.lamp.r, v.lamp.g, v.lamp.b); }
+    const k = v.coach.kind, bays = baysOf(v.coach.asset), n = bays.x.length; if ((k !== 'sleeper' && k !== 'general') || v.coach.asset.startsWith('wagon')) return; const h = ctx.env.hourLocal, awake = h > 22.2 || h < 5.4 ? 0.12 : k === 'general' ? 0.92 : 0.62;
+    for (let b = 0; b < n; b++) for (const side of [-1, 1]) for (const face of [-1, 1]) { const id = b * 4 + (side + 1) + (face + 1) / 2, r = hash2(id, key); if (r > awake) continue; const t = Math.floor(hash2(id, key + 9) * 4) + (side * face < 0 ? 4 : 0), i = this.n[t]; if (i >= this.cap) continue; this.n[t]++;
+      const q = hash2(id, key + 21), rock = Math.sin(ctx.time * (0.5 + q) + id) * 0.02; this.L.makeRotationY((face > 0 ? 0 : Math.PI) + (q - 0.5) * 0.5 + rock); this.L.setPosition(bays.x[b] - face * (bays.half + 0.08 * q), v.dims.floor + 0.47, side * (bays.side + 0.05 * q)); this.M.multiplyMatrices(v.body, this.L); this.M.toArray(this.m[t].instanceMatrix.array, i * 16); const c = this.c[Math.floor(hash2(id, key + 33) * this.c.length)], s = this.s[Math.floor(q * this.s.length)]; this.tint[t].setXYZ(i, c.r, c.g, c.b); this.tint2[t].setXYZ(i, s.r, s.g, s.b); this.lamp[t].setXYZ(i, v.lamp.r, v.lamp.g, v.lamp.b); }
   }
   end() { this.m.forEach((m, t) => { m.count = this.n[t]; m.visible = m.count > 0; if (m.count) m.instanceMatrix.needsUpdate = this.lamp[t].needsUpdate = this.tint[t].needsUpdate = this.tint2[t].needsUpdate = true; }); }
   dispose() { this.m.forEach((m) => { m.geometry.dispose(); m.dispose(); }); (this.m[0].material as THREE.Material).dispose(); }

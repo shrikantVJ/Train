@@ -19,13 +19,13 @@ export const BIOME_LIST = Object.keys(BIOMES) as BiomeId[];
 export const BIOME_INDEX = Object.fromEntries(BIOME_LIST.map((b, i) => [b, i])) as Record<BiomeId, number>;
 export interface Parcel { id: number; crop: string; edge: number; dir: number; path: number; fallow: boolean; /** 0..1 random per parcel */ rnd: number; slot: number }
 
-/** Look of each crop from a distance: canopy colour, soil cover 0..1, row spacing in metres (0 = broadcast), late-December growth. */
-export interface CropLook { color: string; alt: string; cover: number; row: number; wet: number }
+/** Look of each crop from a distance: canopy colour, soil cover 0..1, row spacing in metres (0 = broadcast), standing height in metres, late-December growth. */
+export interface CropLook { color: string; alt: string; cover: number; row: number; wet: number; height: number }
 export const CROP_LOOKS: Record<string, CropLook> = {
-  paddy: { color: '#6c7640', alt: '#93874f', cover: 0.93, row: 0.25, wet: 0.35 }, stubble: { color: '#a08c62', alt: '#947c56', cover: 0.62, row: 0.3, wet: 0 }, cotton: { color: '#62603f', alt: '#706248', cover: 0.6, row: 0.95, wet: 0 },
-  sugarcane: { color: '#6b7a43', alt: '#83854f', cover: 0.96, row: 1.3, wet: 0.05 }, jowar: { color: '#667343', alt: '#868052', cover: 0.8, row: 0.55, wet: 0 }, tur: { color: '#5a663b', alt: '#756d42', cover: 0.78, row: 1.1, wet: 0 },
-  banana: { color: '#54713a', alt: '#667f42', cover: 0.85, row: 1.9, wet: 0.1 }, wheat: { color: '#627e42', alt: '#73874b', cover: 0.9, row: 0.23, wet: 0.05 }, mustard: { color: '#a3963f', alt: '#7f8543', cover: 0.9, row: 0.4, wet: 0 },
-  ploughed: { color: '#8a7355', alt: '#7a6448', cover: 0, row: 0.7, wet: 0 }, fallow: { color: '#8f8052', alt: '#8f8052', cover: 0, row: 0, wet: 0 },
+  paddy: { color: '#6c7640', alt: '#93874f', cover: 0.93, row: 0.25, wet: 0.35, height: 0.75 }, stubble: { color: '#a08c62', alt: '#947c56', cover: 0.62, row: 0.3, wet: 0, height: 0.2 }, cotton: { color: '#62603f', alt: '#706248', cover: 0.6, row: 0.95, wet: 0, height: 1.05 },
+  sugarcane: { color: '#6b7a43', alt: '#83854f', cover: 0.96, row: 1.3, wet: 0.05, height: 2.7 }, jowar: { color: '#667343', alt: '#868052', cover: 0.8, row: 0.55, wet: 0, height: 1.75 }, tur: { color: '#5a663b', alt: '#756d42', cover: 0.78, row: 1.1, wet: 0, height: 1.6 },
+  banana: { color: '#54713a', alt: '#667f42', cover: 0.85, row: 1.9, wet: 0.1, height: 3.0 }, wheat: { color: '#627e42', alt: '#73874b', cover: 0.9, row: 0.23, wet: 0.05, height: 0.6 }, mustard: { color: '#a3963f', alt: '#7f8543', cover: 0.9, row: 0.4, wet: 0, height: 1.1 },
+  ploughed: { color: '#8a7355', alt: '#7a6448', cover: 0, row: 0.7, wet: 0, height: 0 }, fallow: { color: '#8f8052', alt: '#8f8052', cover: 0, row: 0, wet: 0, height: 0 },
 };
 export const CROP_KEYS = Object.keys(CROP_LOOKS);
 
@@ -42,7 +42,7 @@ export function setFieldContext(f: ((x: number, z: number) => BiomeId) | null) {
 export interface Domain { biome: BiomeId; angByte: number; cos: number; sin: number; w: number; h: number }
 export function domainOf(i: number, j: number, fallback: BiomeId): Domain {
   const key = `${i},${j}`; let d = domains.get(key); if (d) return d; const biome = biomeOf ? biomeOf((i + 0.5) * DOMAIN, (j + 0.5) * DOMAIN) : fallback, angByte = Math.floor(hash2(i + 71, j - 33) * 255), a = (angByte / 255) * Math.PI, size = BIOMES[biome].field.size;
-  d = { biome, angByte, cos: Math.cos(a), sin: Math.sin(a), w: size * 1.45, h: size * 0.78 }; if (biomeOf) { if (domains.size > 6000) domains.clear(); domains.set(key, d); } return d;
+  d = { biome, angByte, cos: Math.cos(a), sin: Math.sin(a), w: size * 1.05, h: size * 0.56 }; if (biomeOf) { if (domains.size > 6000) domains.clear(); domains.set(key, d); } return d;
 }
 const h1 = (a: number, b: number) => hash2(a, b) - 0.5;
 /** Large-scale warp so cart tracks and field rows bend; same sines in GLSL with phases kept small. */
@@ -73,7 +73,7 @@ Par parcel(vec2 p){
   vec2 g=w/760.0+uDomF; ivec2 f=ivec2(floor(g)); int dj=f.y+uDomI.y; float lo=krb(dj,uDomI.y),hi=krb(dj+1,uDomI.y); if(g.y<lo){dj--;hi=lo;lo=krb(dj,uDomI.y);} else if(g.y>=hi){dj++;lo=hi;hi=krb(dj+1,uDomI.y);}
   int di=f.x+uDomI.x; int hy=dj*7+5; float a=float(di-uDomI.x)+(kh(di,hy)-0.5)*0.5,b=float(di+1-uDomI.x)+(kh(di+1,hy)-0.5)*0.5; if(g.x<a){di--;b=a;a=float(di-uDomI.x)+(kh(di,hy)-0.5)*0.5;} else if(g.x>=b){di++;a=b;b=float(di+1-uDomI.x)+(kh(di+1,hy)-0.5)*0.5;}
   o.path=min(min(g.y-lo,hi-g.y),min(g.x-a,b-g.x))*760.0; vec4 D=texelFetch(uDomTex,ivec2(di&63,dj&63),0); o.biome=int(D.r*255.0+0.5); float an=D.g*3.14159265359; vec2 cs=vec2(cos(an),sin(an)); o.cs=cs; float size=D.b*255.0;
-  vec2 l=(g-vec2(float(di-uDomI.x)+0.5,float(dj-uDomI.y)+0.5))*760.0; vec2 q=vec2(l.x*cs.x+l.y*cs.y,-l.x*cs.y+l.y*cs.x); o.q=q; int sx=di*131, sz=dj*197; float W=size*1.45,H=size*0.78;
+  vec2 l=(g-vec2(float(di-uDomI.x)+0.5,float(dj-uDomI.y)+0.5))*760.0; vec2 q=vec2(l.x*cs.x+l.y*cs.y,-l.x*cs.y+l.y*cs.x); o.q=q; int sx=di*131, sz=dj*197; float W=size*1.05,H=size*0.56;
   float v=q.y/H; int j=int(floor(v)); lo=float(j)+(kh(j+sx,sz+17)-0.5)*0.52; hi=float(j+1)+(kh(j+1+sx,sz+17)-0.5)*0.52; if(v<lo){j--;hi=lo;lo=float(j)+(kh(j+sx,sz+17)-0.5)*0.52;} else if(v>=hi){j++;lo=hi;hi=float(j+1)+(kh(j+1+sx,sz+17)-0.5)*0.52;}
   float u=q.x/W+(v-(float(j)+0.5))*(kh(j+sx+9,sz-41)-0.5)*0.34; int i=int(floor(u)); int cy=sz+j*57+23; a=float(i)+(kh(i+sx,cy)-0.5)*0.56; b=float(i+1)+(kh(i+1+sx,cy)-0.5)*0.56; if(u<a){i--;b=a;a=float(i)+(kh(i+sx,cy)-0.5)*0.56;} else if(u>=b){i++;a=b;b=float(i+1)+(kh(i+1+sx,cy)-0.5)*0.56;}
   float du=min(u-a,b-u)*W, dv=min(v-lo,hi-v)*H; int hf=0; if(kh(i*3+sx,j*5+sz)<0.38){ float m=(a+b)*0.5; hf=u>m?1:0; du=min(du,abs(u-m)*W); }

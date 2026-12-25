@@ -4,7 +4,7 @@
  */
 import * as THREE from 'three';
 import type { Ctx, System } from '../../core/contracts';
-import { hash2 } from '../../core/rng';
+import { clamp, hash2 } from '../../core/rng';
 import { bodies, type WaterBody } from '../terrain';
 import { createAir, type Air } from './air';
 import { coverBody, lineDistance, Sheet, type Look } from './mesh';
@@ -24,7 +24,7 @@ function lookOf(w: WaterBody): Look {
 }
 
 class Water implements System {
-  readonly name = 'water'; private mat!: WaterMaterial; private slots = new Map<WaterBody, Slot>(); private all: WaterBody[] = []; private ponds: Small = { mesh: null, job: null, at: NaN, next: NaN }; private pits: Small = { mesh: null, job: null, at: NaN, next: NaN }; private air!: Air; private mirror: Mirror | null = null; private frame = 0; private fallback = new THREE.CubeTexture();
+  readonly name = 'water'; private mat!: WaterMaterial; private slots = new Map<WaterBody, Slot>(); private all: WaterBody[] = []; private ponds: Small = { mesh: null, job: null, at: NaN, next: NaN }; private pits: Small = { mesh: null, job: null, at: NaN, next: NaN }; private air!: Air; private mirror: Mirror | null = null; private frame = 0; private last = 0; private at = 1e12; private fallback = new THREE.CubeTexture();
 
   async init(ctx: Ctx) {
     this.all = bodies(ctx.route, ctx.track); this.mat = createWaterMaterial(ctx); const u = this.mat.u; u.tEnv.value = ctx.env.envMap ?? this.fallback;
@@ -45,7 +45,7 @@ class Water implements System {
     if (a !== this.ponds.next) { this.ponds.next = a; this.ponds.job = buildPonds(ctx, Math.min(a, ctx.track.length), R + 500); } if (b !== this.pits.next) { this.pits.next = b; this.pits.job = buildPits(ctx, b - half, b + half); } this.step(ctx, this.pits, end); if (performance.now() < end) this.step(ctx, this.ponds, end);
   }
   update(ctx: Ctx) {
-    this.frame++; if (this.frame % 20 === 1) this.pick(ctx); const end = performance.now() + 1.6; for (const q of this.slots.values()) if (q.job) { while (performance.now() < end) if (q.job.next().done) { q.job = null; break; } if (performance.now() >= end) break; } this.small(ctx, Math.max(0.2, end - performance.now()));
+    this.frame++; if (this.frame % 20 === 1 || Math.abs(ctx.visualS - this.at) > 300) { this.at = ctx.visualS; this.pick(ctx); } /* building time follows the clock, so slow phones are not left with an empty river bed; water beside the train may take more */ const now = performance.now(), gap = Math.min(900, now - this.last), by = [...this.slots.values()].some((q) => q.job && !q.mesh && q.body.s0 - 900 < ctx.visualS && q.body.s1 + 900 > ctx.visualS); this.last = now; const end = now + clamp(gap * (by ? 0.35 : 0.1), by ? 6 : 1.6, by ? 200 : 60); for (const q of this.slots.values()) if (q.job) { while (performance.now() < end) if (q.job.next().done) { q.job = null; break; } if (performance.now() >= end) break; } this.small(ctx, Math.max(0.2, end - performance.now()));
     const hide = ctx.env.inTunnel > 0.97 && ctx.cameraInside; for (const m of [this.ponds.mesh, this.pits.mesh]) if (m) m.visible = !hide; feed(this.mat, ctx); this.air.update(ctx); this.mirror?.update(ctx, this.mat, this.slots.values());
   }
   setQuality(ctx: Ctx) { this.mat.defines.TIER = { low: 0, medium: 1, high: 2, ultra: 3 }[ctx.quality.tier]; this.mat.needsUpdate = true; for (const q of this.slots.values()) { q.mesh?.removeFromParent(); q.mesh?.geometry.dispose(); } this.slots.clear(); this.pick(ctx); this.air.setQuality(ctx); }

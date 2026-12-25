@@ -1,0 +1,188 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 or WAP-5 of Vadodara shed",
+   "approx": true
+  },
+  {
+   "label": "EV2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "EOG1",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C5",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C6",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C7",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C8",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C9",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C10",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C11",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C12",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C13",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "K1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Anubhuti, the top class of seat; AC chair car used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "E1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "E2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "E3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "AC chair car; AC-3 interior used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "EOG2",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "EV1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_ac3",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "shatabdi",
+ "source": "Order from etrain.info (engine, EV2, power car, C1 to C13, K1, E1 to E3, power car, EV1); ixigo lists the same seated coaches without the glass-roofed ones. Wikipedia: LHB coaches, WAP-7 or WAP-5 of Vadodara, first Shatabdi with a Vistadome coach at both ends. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 21,
+ "reversals": [],
+ "runningDays": "every day but Sunday",
+ "days": 126,
+ "sources": [
+  "https://etrain.info/train/Shatabdi-Exp-12009/schedule",
+  "https://www.ixigo.com/trains/12009",
+  "https://en.wikipedia.org/wiki/Mumbai_Central%E2%80%93Ahmedabad_Shatabdi_Express"
+ ]
+}

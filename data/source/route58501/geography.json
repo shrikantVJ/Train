@@ -1,0 +1,2636 @@
+[
+ {
+  "type": "landmark",
+  "lat": 17.7299,
+  "lon": 83.31159,
+  "nearStation": "VSKP",
+  "kmFromOrigin": 0.0,
+  "kmTrack": 0.0,
+  "lengthM": 3000,
+  "side": 1,
+  "offsetM": 2500,
+  "name": "Visakhapatnam port",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Visakhapatnam"
+ },
+ {
+  "type": "junction",
+  "lat": 17.72216,
+  "lon": 83.28943,
+  "nearStation": "VSKP",
+  "kmFromOrigin": 0.0,
+  "kmTrack": 0.0,
+  "lengthM": 1200,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Visakhapatnam terminal",
+  "params": {
+   "branches": "none, trains change ends"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 17.72216,
+  "lon": 83.28943,
+  "nearStation": "VSKP",
+  "kmFromOrigin": 0.0,
+  "kmTrack": 0.0,
+  "lengthM": 14858,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Visakhapatnam",
+  "params": {
+   "pop": 1728128,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Visakhapatnam"
+ },
+ {
+  "type": "hill",
+  "lat": 17.7035,
+  "lon": 83.23654,
+  "nearStation": "VSKP",
+  "kmFromOrigin": 0.5,
+  "kmTrack": 0.45,
+  "lengthM": 8000,
+  "side": -1,
+  "offsetM": 6000,
+  "name": "Yarada hills and Dolphin's Nose",
+  "params": {
+   "height": 320,
+   "radius": 2300,
+   "rock": "gneiss"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 17.71383,
+  "lon": 83.24554,
+  "nearStation": "MIPM",
+  "kmFromOrigin": 5.0,
+  "kmTrack": 4.48,
+  "lengthM": 1500,
+  "side": -1,
+  "offsetM": 2600,
+  "name": "Refinery flare, Visakhapatnam",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 17.7665,
+  "lon": 83.2505,
+  "nearStation": "MIPM",
+  "kmFromOrigin": 5.81,
+  "kmTrack": 5.43,
+  "lengthM": 60,
+  "side": 1,
+  "offsetM": 3180,
+  "name": "Simhachalam temple on its hill",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "gopuram_small"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Simhachalam_Temple"
+ },
+ {
+  "type": "landmark",
+  "lat": 17.7665,
+  "lon": 83.2505,
+  "nearStation": "MIPM",
+  "kmFromOrigin": 5.81,
+  "kmTrack": 5.43,
+  "lengthM": 80,
+  "side": 1,
+  "offsetM": 3180,
+  "name": "Simhachalam temple",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Simhachalam_Temple"
+ },
+ {
+  "type": "hill",
+  "lat": 17.766,
+  "lon": 83.245,
+  "nearStation": "MIPM",
+  "kmFromOrigin": 6.19,
+  "kmTrack": 5.87,
+  "lengthM": 5500,
+  "side": 1,
+  "offsetM": 3003,
+  "name": "Simhachalam hill",
+  "params": {
+   "height": 260,
+   "radius": 1600,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "road",
+  "lat": 17.74054,
+  "lon": 83.23411,
+  "nearStation": "SCM",
+  "kmFromOrigin": 6.66,
+  "kmTrack": 6.43,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 16 crossing",
+  "params": {
+   "ref": "NH 16",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 17.76167,
+  "lon": 83.22524,
+  "nearStation": "SCM",
+  "kmFromOrigin": 8.55,
+  "kmTrack": 8.55,
+  "lengthM": 9000,
+  "side": 1,
+  "offsetM": 1995,
+  "name": "Simhachalam range",
+  "params": {
+   "height": 330,
+   "radius": 2500,
+   "rock": "gneiss"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "cutting",
+  "lat": 17.86132,
+  "lon": 83.18881,
+  "nearStation": "KTV",
+  "kmFromOrigin": 22.4,
+  "kmTrack": 22.37,
+  "lengthM": 500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Laterite cutting near Kottavalasa",
+  "params": {
+   "depth": 6,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; depth estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 17.89329,
+  "lon": 83.1852,
+  "nearStation": "KTV",
+  "kmFromOrigin": 26.0,
+  "kmTrack": 25.95,
+  "lengthM": 800,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kottavalasa junction",
+  "params": {
+   "branches": "Araku, Kirandul"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "junction",
+  "lat": 17.89329,
+  "lon": 83.1852,
+  "nearStation": "KTV",
+  "kmFromOrigin": 26.0,
+  "kmTrack": 25.95,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kothavalasa junction",
+  "params": {
+   "branches": "Vizianagaram"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 17.89329,
+  "lon": 83.1852,
+  "nearStation": "KTV",
+  "kmFromOrigin": 26.0,
+  "kmTrack": 25.95,
+  "lengthM": 1892,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kottavalasa",
+  "params": {
+   "pop": 14321,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "river",
+  "lat": 17.95173,
+  "lon": 83.17766,
+  "nearStation": "MVW",
+  "kmFromOrigin": 32.75,
+  "kmTrack": 32.51,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gosthani",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 17.95173,
+  "lon": 83.17766,
+  "nearStation": "MVW",
+  "kmFromOrigin": 32.75,
+  "kmTrack": 32.51,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gosthani bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Gosthani",
+   "spanM": 18.3,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 18.04059,
+  "lon": 83.1418,
+  "nearStation": "MVW",
+  "kmFromOrigin": 43.5,
+  "kmTrack": 43.14,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Mallividu",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.18018,
+  "lon": 83.09426,
+  "nearStation": "BDVR",
+  "kmFromOrigin": 62.7,
+  "kmTrack": 61.46,
+  "lengthM": 137,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 1",
+  "params": {
+   "number": 1,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.19189,
+  "lon": 83.10183,
+  "nearStation": "BDVR",
+  "kmFromOrigin": 65.96,
+  "kmTrack": 64.67,
+  "lengthM": 204,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 2",
+  "params": {
+   "number": 2,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.2016,
+  "lon": 83.09007,
+  "nearStation": "SLPM",
+  "kmFromOrigin": 69.22,
+  "kmTrack": 67.87,
+  "lengthM": 271,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 3",
+  "params": {
+   "number": 3,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "cutting",
+  "lat": 18.1965,
+  "lon": 83.06525,
+  "nearStation": "SLPM",
+  "kmFromOrigin": 72.05,
+  "kmTrack": 70.66,
+  "lengthM": 400,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Hillside shelf below Tyada",
+  "params": {
+   "depth": 9
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.19534,
+  "lon": 83.0581,
+  "nearStation": "SLPM",
+  "kmFromOrigin": 72.83,
+  "kmTrack": 71.42,
+  "lengthM": 78,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 4",
+  "params": {
+   "number": 4,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.19112,
+  "lon": 83.05415,
+  "nearStation": "SLPM",
+  "kmFromOrigin": 73.48,
+  "kmTrack": 72.07,
+  "lengthM": 145,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 5",
+  "params": {
+   "number": 5,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "landmark",
+  "lat": 18.1667,
+  "lon": 83.0,
+  "nearStation": "SLPM",
+  "kmFromOrigin": 73.97,
+  "kmTrack": 72.54,
+  "lengthM": 200,
+  "side": -1,
+  "offsetM": 5992,
+  "name": "Borra Caves",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Borra_Caves"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.19269,
+  "lon": 83.05032,
+  "nearStation": "SLPM",
+  "kmFromOrigin": 74.14,
+  "kmTrack": 72.71,
+  "lengthM": 212,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 6",
+  "params": {
+   "number": 6,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.19798,
+  "lon": 83.04878,
+  "nearStation": "SLPM",
+  "kmFromOrigin": 74.8,
+  "kmTrack": 73.36,
+  "lengthM": 279,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 7",
+  "params": {
+   "number": 7,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.20208,
+  "lon": 83.05041,
+  "nearStation": "TXD",
+  "kmFromOrigin": 75.46,
+  "kmTrack": 74.01,
+  "lengthM": 86,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 8",
+  "params": {
+   "number": 8,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.20633,
+  "lon": 83.05446,
+  "nearStation": "TXD",
+  "kmFromOrigin": 76.11,
+  "kmTrack": 74.65,
+  "lengthM": 153,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 9",
+  "params": {
+   "number": 9,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.21143,
+  "lon": 83.05289,
+  "nearStation": "TXD",
+  "kmFromOrigin": 76.77,
+  "kmTrack": 75.3,
+  "lengthM": 220,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 10",
+  "params": {
+   "number": 10,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.21313,
+  "lon": 83.04748,
+  "nearStation": "TXD",
+  "kmFromOrigin": 77.43,
+  "kmTrack": 75.95,
+  "lengthM": 287,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 11",
+  "params": {
+   "number": 11,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "road",
+  "lat": 18.21373,
+  "lon": 83.04311,
+  "nearStation": "TXD",
+  "kmFromOrigin": 77.91,
+  "kmTrack": 76.42,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 516E crossing",
+  "params": {
+   "ref": "NH 516E",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.2214,
+  "lon": 83.05475,
+  "nearStation": "TXD",
+  "kmFromOrigin": 79.86,
+  "kmTrack": 78.34,
+  "lengthM": 94,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 12",
+  "params": {
+   "number": 12,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.22836,
+  "lon": 83.05406,
+  "nearStation": "TXD",
+  "kmFromOrigin": 80.82,
+  "kmTrack": 79.28,
+  "lengthM": 161,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 13",
+  "params": {
+   "number": 13,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.2308,
+  "lon": 83.06226,
+  "nearStation": "TXD",
+  "kmFromOrigin": 81.77,
+  "kmTrack": 80.22,
+  "lengthM": 228,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 14",
+  "params": {
+   "number": 14,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "river",
+  "lat": 18.23099,
+  "lon": 83.06277,
+  "nearStation": "TXD",
+  "kmFromOrigin": 81.83,
+  "kmTrack": 80.28,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ravine at Tyada",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 18.23099,
+  "lon": 83.06277,
+  "nearStation": "TXD",
+  "kmFromOrigin": 81.83,
+  "kmTrack": 80.28,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ravine at Tyada bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 22,
+   "river": "Ravine at Tyada",
+   "spanM": 18.3,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.23448,
+  "lon": 83.07001,
+  "nearStation": "TXD",
+  "kmFromOrigin": 82.73,
+  "kmTrack": 81.16,
+  "lengthM": 295,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 15",
+  "params": {
+   "number": 15,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.23227,
+  "lon": 83.07849,
+  "nearStation": "TXD",
+  "kmFromOrigin": 83.69,
+  "kmTrack": 82.11,
+  "lengthM": 102,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 16",
+  "params": {
+   "number": 16,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.23861,
+  "lon": 83.0826,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 84.64,
+  "kmTrack": 83.05,
+  "lengthM": 169,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 17",
+  "params": {
+   "number": 17,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.24067,
+  "lon": 83.09109,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 85.6,
+  "kmTrack": 83.99,
+  "lengthM": 236,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 18",
+  "params": {
+   "number": 18,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 18.225,
+  "lon": 83.1,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 85.82,
+  "kmTrack": 84.2,
+  "lengthM": 8000,
+  "side": 1,
+  "offsetM": 1995,
+  "name": "Hills over Sivalingapuram",
+  "params": {
+   "height": 450,
+   "radius": 2500,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.24621,
+  "lon": 83.09459,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 86.56,
+  "kmTrack": 84.93,
+  "lengthM": 303,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 19",
+  "params": {
+   "number": 19,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.25072,
+  "lon": 83.08776,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 87.51,
+  "kmTrack": 85.87,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 20",
+  "params": {
+   "number": 20,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.25189,
+  "lon": 83.07898,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 88.47,
+  "kmTrack": 86.81,
+  "lengthM": 177,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 21",
+  "params": {
+   "number": 21,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.26948,
+  "lon": 83.08564,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 91.13,
+  "kmTrack": 89.55,
+  "lengthM": 244,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 22",
+  "params": {
+   "number": 22,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.27273,
+  "lon": 83.08021,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 91.95,
+  "kmTrack": 90.45,
+  "lengthM": 311,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 23",
+  "params": {
+   "number": 23,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.27284,
+  "lon": 83.07165,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 92.77,
+  "kmTrack": 91.34,
+  "lengthM": 520,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 24",
+  "params": {
+   "number": 24,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.27426,
+  "lon": 83.06392,
+  "nearStation": "CMDP",
+  "kmFromOrigin": 93.59,
+  "kmTrack": 92.24,
+  "lengthM": 185,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 25",
+  "params": {
+   "number": 25,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.28225,
+  "lon": 83.063,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 94.41,
+  "kmTrack": 93.14,
+  "lengthM": 252,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 26",
+  "params": {
+   "number": 26,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 18.305,
+  "lon": 83.085,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 94.91,
+  "kmTrack": 93.68,
+  "lengthM": 8000,
+  "side": 1,
+  "offsetM": 3150,
+  "name": "Hills north of Chimidipalli",
+  "params": {
+   "height": 430,
+   "radius": 2400,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.28781,
+  "lon": 83.0589,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 95.23,
+  "kmTrack": 94.03,
+  "lengthM": 319,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 27",
+  "params": {
+   "number": 27,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.28248,
+  "lon": 83.0537,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 96.05,
+  "kmTrack": 94.93,
+  "lengthM": 126,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 28",
+  "params": {
+   "number": 28,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "river",
+  "lat": 18.28226,
+  "lon": 83.05348,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 96.08,
+  "kmTrack": 94.96,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gosthani gorge at Borra",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 18.28226,
+  "lon": 83.05348,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 96.08,
+  "kmTrack": 94.96,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gosthani gorge at Borra bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 28,
+   "river": "Gosthani gorge at Borra",
+   "spanM": 18.3,
+   "spans": 6,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.28145,
+  "lon": 83.04544,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 96.87,
+  "kmTrack": 95.83,
+  "lengthM": 193,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 29",
+  "params": {
+   "number": 29,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.26445,
+  "lon": 83.0346,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 99.69,
+  "kmTrack": 98.63,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 30",
+  "params": {
+   "number": 30,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.25689,
+  "lon": 83.02733,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 100.92,
+  "kmTrack": 99.77,
+  "lengthM": 327,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 31",
+  "params": {
+   "number": 31,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 18.235,
+  "lon": 83.015,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 101.48,
+  "kmTrack": 100.28,
+  "lengthM": 9000,
+  "side": -1,
+  "offsetM": 2396,
+  "name": "Ananthagiri hills",
+  "params": {
+   "height": 420,
+   "radius": 2600,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.25889,
+  "lon": 83.0252,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 102.15,
+  "kmTrack": 100.91,
+  "lengthM": 134,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 32",
+  "params": {
+   "number": 32,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.26769,
+  "lon": 83.02844,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 103.38,
+  "kmTrack": 102.05,
+  "lengthM": 201,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 33",
+  "params": {
+   "number": 33,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "river",
+  "lat": 18.2678,
+  "lon": 83.02838,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 103.4,
+  "kmTrack": 102.06,
+  "lengthM": 100,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ravine above Borra",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 18.2678,
+  "lon": 83.02838,
+  "nearStation": "BGHU",
+  "kmFromOrigin": 103.4,
+  "kmTrack": 102.06,
+  "lengthM": 100,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ravine above Borra bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 24,
+   "river": "Ravine above Borra",
+   "spanM": 18.3,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.27614,
+  "lon": 83.02265,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 104.62,
+  "kmTrack": 103.19,
+  "lengthM": 268,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 34",
+  "params": {
+   "number": 34,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.27972,
+  "lon": 83.01304,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 105.84,
+  "kmTrack": 104.33,
+  "lengthM": 75,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 35",
+  "params": {
+   "number": 35,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 18.245,
+  "lon": 82.975,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 106.99,
+  "kmTrack": 105.38,
+  "lengthM": 9000,
+  "side": -1,
+  "offsetM": 4941,
+  "name": "Galikonda",
+  "params": {
+   "height": 520,
+   "radius": 3200,
+   "rock": "granite",
+   "shape": "ridge"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Araku_Valley (5,000 feet); place and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.28086,
+  "lon": 83.00265,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 107.08,
+  "kmTrack": 105.47,
+  "lengthM": 142,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 36",
+  "params": {
+   "number": 36,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.2886,
+  "lon": 83.00565,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 108.31,
+  "kmTrack": 106.61,
+  "lengthM": 209,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 37",
+  "params": {
+   "number": 37,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.29325,
+  "lon": 82.98105,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 111.34,
+  "kmTrack": 109.42,
+  "lengthM": 276,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 38",
+  "params": {
+   "number": 38,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.29748,
+  "lon": 82.98252,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 112.39,
+  "kmTrack": 110.39,
+  "lengthM": 83,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 39",
+  "params": {
+   "number": 39,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.30268,
+  "lon": 82.98984,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 113.45,
+  "kmTrack": 111.37,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 40",
+  "params": {
+   "number": 40,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.31116,
+  "lon": 82.98849,
+  "nearStation": "KVLS",
+  "kmFromOrigin": 114.5,
+  "kmTrack": 112.35,
+  "lengthM": 217,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 41",
+  "params": {
+   "number": 41,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.31558,
+  "lon": 82.98086,
+  "nearStation": "SMLG",
+  "kmFromOrigin": 115.55,
+  "kmTrack": 113.33,
+  "lengthM": 284,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 42",
+  "params": {
+   "number": 42,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.31431,
+  "lon": 82.97243,
+  "nearStation": "SMLG",
+  "kmFromOrigin": 116.61,
+  "kmTrack": 114.31,
+  "lengthM": 91,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 43",
+  "params": {
+   "number": 43,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.31081,
+  "lon": 82.9665,
+  "nearStation": "SMLG",
+  "kmFromOrigin": 117.66,
+  "kmTrack": 115.29,
+  "lengthM": 158,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 44",
+  "params": {
+   "number": 44,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.29341,
+  "lon": 82.93384,
+  "nearStation": "SMLG",
+  "kmFromOrigin": 121.72,
+  "kmTrack": 119.3,
+  "lengthM": 225,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 45",
+  "params": {
+   "number": 45,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.30391,
+  "lon": 82.90955,
+  "nearStation": "SMLG",
+  "kmFromOrigin": 125.0,
+  "kmTrack": 122.64,
+  "lengthM": 292,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 46",
+  "params": {
+   "number": 46,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "road",
+  "lat": 18.30481,
+  "lon": 82.9076,
+  "nearStation": "ARK",
+  "kmFromOrigin": 125.23,
+  "kmTrack": 122.87,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 516E crossing",
+  "params": {
+   "ref": "NH 516E",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 18.30696,
+  "lon": 82.90423,
+  "nearStation": "ARK",
+  "kmFromOrigin": 125.6,
+  "kmTrack": 123.26,
+  "lengthM": 3500,
+  "side": 1,
+  "offsetM": 200,
+  "name": "Coffee under tall trees",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Araku_Valley"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.3181,
+  "lon": 82.88202,
+  "nearStation": "ARK",
+  "kmFromOrigin": 128.28,
+  "kmTrack": 125.99,
+  "lengthM": 99,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 47",
+  "params": {
+   "number": 47,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 18.29,
+  "lon": 82.86,
+  "nearStation": "ARK",
+  "kmFromOrigin": 128.37,
+  "kmTrack": 126.08,
+  "lengthM": 7000,
+  "side": -1,
+  "offsetM": 3892,
+  "name": "Ridge south of Araku",
+  "params": {
+   "height": 320,
+   "radius": 2200,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 18.375,
+  "lon": 82.885,
+  "nearStation": "ARK",
+  "kmFromOrigin": 130.57,
+  "kmTrack": 128.32,
+  "lengthM": 7000,
+  "side": 1,
+  "offsetM": 5145,
+  "name": "Ridge over Araku",
+  "params": {
+   "height": 330,
+   "radius": 2200,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "road",
+  "lat": 18.33128,
+  "lon": 82.82756,
+  "nearStation": "ARK",
+  "kmFromOrigin": 135.83,
+  "kmTrack": 133.31,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 516E crossing",
+  "params": {
+   "ref": "NH 516E",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 18.33271,
+  "lon": 82.8273,
+  "nearStation": "ARK",
+  "kmFromOrigin": 136.0,
+  "kmTrack": 133.47,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Araku",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 18.34091,
+  "lon": 82.69104,
+  "nearStation": "DPC",
+  "kmFromOrigin": 158.0,
+  "kmTrack": 152.34,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Machkund headwater",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 18.34091,
+  "lon": 82.69104,
+  "nearStation": "DPC",
+  "kmFromOrigin": 158.0,
+  "kmTrack": 152.34,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Machkund headwater bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Machkund headwater",
+   "spanM": 18.3,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 18.42,
+  "lon": 82.64,
+  "nearStation": "PFU",
+  "kmFromOrigin": 165.96,
+  "kmTrack": 162.98,
+  "lengthM": 7000,
+  "side": -1,
+  "offsetM": 4202,
+  "name": "Hills of Padua",
+  "params": {
+   "height": 230,
+   "radius": 2100,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 18.43048,
+  "lon": 82.68434,
+  "nearStation": "BHJA",
+  "kmFromOrigin": 168.0,
+  "kmTrack": 165.05,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Padua",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "hill",
+  "lat": 18.56,
+  "lon": 82.72,
+  "nearStation": "MKRD",
+  "kmFromOrigin": 181.7,
+  "kmTrack": 179.07,
+  "lengthM": 8000,
+  "side": 1,
+  "offsetM": 4714,
+  "name": "Hills of Machkund",
+  "params": {
+   "height": 260,
+   "radius": 2400,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "cutting",
+  "lat": 18.61941,
+  "lon": 82.66443,
+  "nearStation": "MKRD",
+  "kmFromOrigin": 190.5,
+  "kmTrack": 187.63,
+  "lengthM": 700,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Red earth cutting, Koraput",
+  "params": {
+   "depth": 6
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 18.68561,
+  "lon": 82.71722,
+  "nearStation": "PBV",
+  "kmFromOrigin": 201.0,
+  "kmTrack": 197.53,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Suku",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "lake",
+  "lat": 18.72625,
+  "lon": 82.69547,
+  "nearStation": "KRPU",
+  "kmFromOrigin": 211.6,
+  "kmTrack": 208.03,
+  "lengthM": 5000,
+  "side": -1,
+  "offsetM": 5000,
+  "name": "Kolab reservoir",
+  "params": {
+   "areaHa": 9000
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 18.79559,
+  "lon": 82.73315,
+  "nearStation": "KRPU",
+  "kmFromOrigin": 216.0,
+  "kmTrack": 212.54,
+  "lengthM": 80,
+  "side": 1,
+  "offsetM": 1500,
+  "name": "Jagannath temple, Koraput",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Koraput"
+ },
+ {
+  "type": "junction",
+  "lat": 18.79251,
+  "lon": 82.71928,
+  "nearStation": "KRPU",
+  "kmFromOrigin": 216.0,
+  "kmTrack": 212.54,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Koraput junction",
+  "params": {
+   "branches": "Rayagada"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 18.79251,
+  "lon": 82.71928,
+  "nearStation": "KRPU",
+  "kmFromOrigin": 216.0,
+  "kmTrack": 212.54,
+  "lengthM": 5293,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Koraput",
+  "params": {
+   "pop": 156716,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Koraput"
+ },
+ {
+  "type": "road",
+  "lat": 18.79999,
+  "lon": 82.72025,
+  "nearStation": "KRPU",
+  "kmFromOrigin": 216.93,
+  "kmTrack": 213.42,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 26 crossing",
+  "params": {
+   "ref": "NH 26",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "road",
+  "lat": 18.81116,
+  "lon": 82.7237,
+  "nearStation": "KRPU",
+  "kmFromOrigin": 218.35,
+  "kmTrack": 214.75,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 326 crossing",
+  "params": {
+   "ref": "NH 326",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 18.82,
+  "lon": 82.765,
+  "nearStation": "KRPU",
+  "kmFromOrigin": 218.5,
+  "kmTrack": 214.88,
+  "lengthM": 7000,
+  "side": 1,
+  "offsetM": 4452,
+  "name": "Hills near Koraput",
+  "params": {
+   "height": 240,
+   "radius": 2100,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "river",
+  "lat": 18.95206,
+  "lon": 82.63392,
+  "nearStation": "MVG",
+  "kmFromOrigin": 244.4,
+  "kmTrack": 239.76,
+  "lengthM": 160,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kolab",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 18.95206,
+  "lon": 82.63392,
+  "nearStation": "MVG",
+  "kmFromOrigin": 244.4,
+  "kmTrack": 239.76,
+  "lengthM": 160,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kolab bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 14,
+   "river": "Kolab",
+   "spanM": 30.5,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.95233,
+  "lon": 82.6272,
+  "nearStation": "MVG",
+  "kmFromOrigin": 245.06,
+  "kmTrack": 240.5,
+  "lengthM": 166,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 48",
+  "params": {
+   "number": 48,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.94045,
+  "lon": 82.60229,
+  "nearStation": "CTS",
+  "kmFromOrigin": 247.94,
+  "kmTrack": 243.72,
+  "lengthM": 233,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 49",
+  "params": {
+   "number": 49,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.91332,
+  "lon": 82.58727,
+  "nearStation": "CTS",
+  "kmFromOrigin": 251.2,
+  "kmTrack": 247.23,
+  "lengthM": 300,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 50",
+  "params": {
+   "number": 50,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.90315,
+  "lon": 82.58892,
+  "nearStation": "CTS",
+  "kmFromOrigin": 252.35,
+  "kmTrack": 248.36,
+  "lengthM": 107,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 51",
+  "params": {
+   "number": 51,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 18.895,
+  "lon": 82.61,
+  "nearStation": "CTS",
+  "kmFromOrigin": 252.78,
+  "kmTrack": 248.78,
+  "lengthM": 8000,
+  "side": -1,
+  "offsetM": 2257,
+  "name": "Ghat above Jeypore",
+  "params": {
+   "height": 330,
+   "radius": 2400,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.89411,
+  "lon": 82.5854,
+  "nearStation": "CTS",
+  "kmFromOrigin": 253.5,
+  "kmTrack": 249.49,
+  "lengthM": 174,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 52",
+  "params": {
+   "number": 52,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.89123,
+  "lon": 82.57501,
+  "nearStation": "JYP",
+  "kmFromOrigin": 254.65,
+  "kmTrack": 250.63,
+  "lengthM": 241,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 53",
+  "params": {
+   "number": 53,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.88972,
+  "lon": 82.56442,
+  "nearStation": "JYP",
+  "kmFromOrigin": 255.8,
+  "kmTrack": 251.76,
+  "lengthM": 308,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 54",
+  "params": {
+   "number": 54,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "road",
+  "lat": 18.89123,
+  "lon": 82.56177,
+  "nearStation": "JYP",
+  "kmFromOrigin": 256.12,
+  "kmTrack": 252.08,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 26 crossing",
+  "params": {
+   "ref": "NH 26",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 18.88691,
+  "lon": 82.5485,
+  "nearStation": "JYP",
+  "kmFromOrigin": 257.0,
+  "kmTrack": 252.95,
+  "lengthM": 800,
+  "side": -1,
+  "offsetM": 1200,
+  "name": "Rice and cashew mills, Jeypore",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Jeypore,_Odisha"
+ },
+ {
+  "type": "town",
+  "lat": 18.89577,
+  "lon": 82.555,
+  "nearStation": "JYP",
+  "kmFromOrigin": 257.0,
+  "kmTrack": 252.95,
+  "lengthM": 4065,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Jeypore",
+  "params": {
+   "pop": 84830,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Jeypore,_Odisha"
+ },
+ {
+  "type": "embankment",
+  "lat": 18.96789,
+  "lon": 82.48285,
+  "nearStation": "DIR",
+  "kmFromOrigin": 266.8,
+  "kmTrack": 264.43,
+  "lengthM": 900,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bank over the paddy, Jeypore",
+  "params": {
+   "height": 4
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 19.01504,
+  "lon": 82.42499,
+  "nearStation": "CJS",
+  "kmFromOrigin": 274.5,
+  "kmTrack": 272.61,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Khadapa",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 19.04746,
+  "lon": 82.27356,
+  "nearStation": "KPRR",
+  "kmFromOrigin": 293.5,
+  "kmTrack": 288.94,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Indravati feeder at Kotpar",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 19.04746,
+  "lon": 82.27356,
+  "nearStation": "KPRR",
+  "kmFromOrigin": 293.5,
+  "kmTrack": 288.94,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Indravati feeder at Kotpar bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 6,
+   "river": "Indravati feeder at Kotpar",
+   "spanM": 18.3,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 19.06839,
+  "lon": 82.19496,
+  "nearStation": "AGB",
+  "kmFromOrigin": 302.0,
+  "kmTrack": 297.62,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Ambagaon",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 19.06199,
+  "lon": 82.04061,
+  "nearStation": "JDB",
+  "kmFromOrigin": 318.85,
+  "kmTrack": 313.87,
+  "lengthM": 420,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Indravati",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 19.06199,
+  "lon": 82.04061,
+  "nearStation": "JDB",
+  "kmFromOrigin": 318.85,
+  "kmTrack": 313.87,
+  "lengthM": 420,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Indravati bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Indravati",
+   "spanM": 30.5,
+   "spans": 14,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "town",
+  "lat": 19.06579,
+  "lon": 82.01418,
+  "nearStation": "JDB",
+  "kmFromOrigin": 322.0,
+  "kmTrack": 316.72,
+  "lengthM": 7247,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Jagdalpur",
+  "params": {
+   "pop": 325463,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Jagdalpur"
+ },
+ {
+  "type": "road",
+  "lat": 19.01641,
+  "lon": 81.91675,
+  "nearStation": "TPQ",
+  "kmFromOrigin": 334.53,
+  "kmTrack": 329.4,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 30 crossing",
+  "params": {
+   "ref": "NH 30",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 19.00815,
+  "lon": 81.85886,
+  "nearStation": "TPQ",
+  "kmFromOrigin": 341.5,
+  "kmTrack": 335.85,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Tokapal",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.97696,
+  "lon": 81.72956,
+  "nearStation": "DMK",
+  "kmFromOrigin": 358.12,
+  "kmTrack": 352.51,
+  "lengthM": 115,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 55",
+  "params": {
+   "number": 55,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.97819,
+  "lon": 81.70969,
+  "nearStation": "DMK",
+  "kmFromOrigin": 360.37,
+  "kmTrack": 354.69,
+  "lengthM": 182,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 56",
+  "params": {
+   "number": 56,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.98787,
+  "lon": 81.69356,
+  "nearStation": "SZY",
+  "kmFromOrigin": 362.63,
+  "kmTrack": 356.87,
+  "lengthM": 249,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 57",
+  "params": {
+   "number": 57,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 19.02,
+  "lon": 81.71,
+  "nearStation": "SZY",
+  "kmFromOrigin": 364.19,
+  "kmTrack": 358.38,
+  "lengthM": 7000,
+  "side": 1,
+  "offsetM": 3379,
+  "name": "Hills of Dilmili",
+  "params": {
+   "height": 190,
+   "radius": 2100,
+   "rock": "sandstone"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 18.99907,
+  "lon": 81.68088,
+  "nearStation": "SZY",
+  "kmFromOrigin": 364.88,
+  "kmTrack": 359.06,
+  "lengthM": 316,
+  "side": 0,
+  "offsetM": 0,
+  "name": "KK line tunnel 58",
+  "params": {
+   "number": 58,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line (58 tunnels on the whole line, up to 520 m); where they lie and how long each is, estimated by us"
+ },
+ {
+  "type": "hill",
+  "lat": 18.86,
+  "lon": 81.66,
+  "nearStation": "KKLU",
+  "kmFromOrigin": 383.92,
+  "kmTrack": 378.58,
+  "lengthM": 7000,
+  "side": -1,
+  "offsetM": 1954,
+  "name": "Hills of Kaklur",
+  "params": {
+   "height": 180,
+   "radius": 2000,
+   "rock": "sandstone"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 18.91605,
+  "lon": 81.44586,
+  "nearStation": "DBF",
+  "kmFromOrigin": 415.0,
+  "kmTrack": 409.09,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Gidam",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 18.90841,
+  "lon": 81.36594,
+  "nearStation": "DWZ",
+  "kmFromOrigin": 426.8,
+  "kmTrack": 420.47,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Shankini at Dantewada",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 18.90841,
+  "lon": 81.36594,
+  "nearStation": "DWZ",
+  "kmFromOrigin": 426.8,
+  "kmTrack": 420.47,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Shankini at Dantewada bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Shankini at Dantewada",
+   "spanM": 30.5,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 18.92433,
+  "lon": 81.3554,
+  "nearStation": "DWZ",
+  "kmFromOrigin": 428.0,
+  "kmTrack": 421.52,
+  "lengthM": 80,
+  "side": 1,
+  "offsetM": 1800,
+  "name": "Danteshwari temple",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Dantewada"
+ },
+ {
+  "type": "town",
+  "lat": 18.90815,
+  "lon": 81.35588,
+  "nearStation": "DWZ",
+  "kmFromOrigin": 428.0,
+  "kmTrack": 421.52,
+  "lengthM": 1852,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Dantewada",
+  "params": {
+   "pop": 13633,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Dantewada"
+ },
+ {
+  "type": "road",
+  "lat": 18.90699,
+  "lon": 81.34547,
+  "nearStation": "DWZ",
+  "kmFromOrigin": 429.08,
+  "kmTrack": 422.63,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 163A crossing",
+  "params": {
+   "ref": "NH 163A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 18.81685,
+  "lon": 81.26192,
+  "nearStation": "BHNS",
+  "kmFromOrigin": 447.8,
+  "kmTrack": 440.96,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Stream at Bhansi",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 18.81685,
+  "lon": 81.26192,
+  "nearStation": "BHNS",
+  "kmFromOrigin": 447.8,
+  "kmTrack": 440.96,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Stream at Bhansi bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Stream at Bhansi",
+   "spanM": 18.3,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 18.79,
+  "lon": 81.22,
+  "nearStation": "BHNS",
+  "kmFromOrigin": 450.55,
+  "kmTrack": 443.48,
+  "lengthM": 9000,
+  "side": 1,
+  "offsetM": 4325,
+  "name": "Bailadila range, north",
+  "params": {
+   "height": 560,
+   "radius": 3000,
+   "rock": "laterite",
+   "shape": "ridge"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Bailadila_Range; width estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 18.7044,
+  "lon": 81.23169,
+  "nearStation": "BCHL",
+  "kmFromOrigin": 463.0,
+  "kmTrack": 455.68,
+  "lengthM": 1500,
+  "side": 1,
+  "offsetM": 700,
+  "name": "Iron ore yard, Bacheli",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line"
+ },
+ {
+  "type": "hill",
+  "lat": 18.7,
+  "lon": 81.205,
+  "nearStation": "BCHL",
+  "kmFromOrigin": 463.65,
+  "kmTrack": 456.37,
+  "lengthM": 22000,
+  "side": 1,
+  "offsetM": 3418,
+  "name": "Bailadila range",
+  "params": {
+   "height": 620,
+   "radius": 3600,
+   "rock": "laterite",
+   "shape": "ridge"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Bailadila_Range (1,210 or 1,276 m); width estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 18.63903,
+  "lon": 81.25434,
+  "nearStation": "KRDL",
+  "kmFromOrigin": 471.0,
+  "kmTrack": 464.13,
+  "lengthM": 1500,
+  "side": 1,
+  "offsetM": 500,
+  "name": "Iron ore loading, Kirandul",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Kothavalasa%E2%80%93Kirandul_line"
+ }
+]

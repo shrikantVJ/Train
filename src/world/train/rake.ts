@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Coach, Consist, Ctx, TrackFrame } from '../../core/contracts';
 import { clamp, damp, hash2, noise2, smooth } from '../../core/rng';
-import { bogieOf, dimsOf, wheelRadius } from './consist';
+import { bogieOf, dimsOf, hasPanto, isUnit, wheelRadius } from './consist';
 import { TrainMotion, type VehicleDims } from './motion';
 import type { RigState } from './pool';
 
@@ -10,7 +10,7 @@ const basis = (out: THREE.Matrix4, p: THREE.Vector3, dir: THREE.Vector3) => { X.
 const WARM = new THREE.Color(1.0, 0.86, 0.66), COOL = new THREE.Color(0.86, 0.95, 1.0), BLUE = new THREE.Color(0.02, 0.045, 0.16);
 
 export interface Vehicle {
-  coach: Coach; dims: VehicleDims; seed: number; offset: number; radius: number; bogie: string;
+  coach: Coach; dims: VehicleDims; /** the rear cab of a multiple unit looks back down the line */ turned: boolean; seed: number; offset: number; radius: number; bogie: string;
   /** on the rails, no suspension */ track: THREE.Matrix4; /** body with suspension */ body: THREE.Matrix4; b0: THREE.Matrix4; b1: THREE.Matrix4;
   lamp: THREE.Color; spill: THREE.Color; rig: RigState; s: number; dist: number; lod: number; visible: boolean; cell: number; doors: Float32Array; doorV: Float32Array; ends: number[]; lampLevel: number; lampOn: boolean;
 }
@@ -19,7 +19,7 @@ export interface Vehicle {
 export class Rake {
   readonly v: Vehicle[] = []; readonly motion: TrainMotion; readonly length: number; head = 0; speed = 0; private bog: Float64Array; private axle: Float64Array; private curv: Float64Array; private odo = 0; private lastHead = NaN;
   constructor(readonly consist: Consist, readonly d: number, readonly dir: 1 | -1, seed: number, cell: (label: string) => number) {
-    let off = 0; consist.coaches.forEach((coach, i) => { const dims = dimsOf(coach); this.v.push({ coach, dims, seed: hash2(i * 7 + 3, seed), offset: off + dims.length / 2, radius: wheelRadius(coach), bogie: bogieOf(coach), track: new THREE.Matrix4(), body: new THREE.Matrix4(), b0: new THREE.Matrix4(), b1: new THREE.Matrix4(), lamp: new THREE.Color(0, 0, 0), spill: new THREE.Color(0, 0, 0), rig: { last: i === consist.coaches.length - 1, spin: 0, doors: [0, 0, 0, 0], panto: coach.kind === 'loco' ? 1 : 0, pantoY: 5.6 }, s: 0, dist: 1e9, lod: 2, visible: false, cell: cell(coach.label), doors: new Float32Array(4), doorV: new Float32Array(4), ends: [0, 0, 0, 0], lampLevel: 0, lampOn: true }); off += dims.length; });
+    let off = 0; consist.coaches.forEach((coach, i) => { const dims = dimsOf(coach); this.v.push({ coach, dims, turned: i > 0 && i === consist.coaches.length - 1 && coach.asset === 'emu_motor', seed: hash2(i * 7 + 3, seed), offset: off + dims.length / 2, radius: wheelRadius(coach), bogie: bogieOf(coach), track: new THREE.Matrix4(), body: new THREE.Matrix4(), b0: new THREE.Matrix4(), b1: new THREE.Matrix4(), lamp: new THREE.Color(0, 0, 0), spill: new THREE.Color(0, 0, 0), rig: { last: i === consist.coaches.length - 1, spin: 0, doors: [0, 0, 0, 0], panto: hasPanto(coach.asset) ? 1 : 0, pantoY: 5.6 }, s: 0, dist: 1e9, lod: 2, visible: false, cell: cell(coach.label), doors: new Float32Array(4), doorV: new Float32Array(4), ends: [0, 0, 0, 0], lampLevel: 0, lampOn: true }); off += dims.length; });
     this.length = off; const n = this.v.length; this.motion = new TrainMotion(n, seed * 13); this.bog = new Float64Array(n * 2); this.axle = Float64Array.from(this.v, (q) => q.dims.pivot * 2); this.curv = new Float64Array(n);
   }
   /** Place everything for a head position. Exact on curves: each body hangs between its two bogie pivots. */
@@ -40,7 +40,7 @@ export class Rake {
   service(ctx: Ctx, dark: number, doorsOpen: boolean, platformSide: number): void {
     const { dt, env, time } = ctx, h = env.hourLocal, sleep = smooth(21.6, 22.6, h) + (1 - smooth(4.6, 5.6, h)), k = damp(3.5, dt || 1);
     for (let i = 0; i < this.v.length; i++) {
-      const v = this.v[i], c = v.coach.kind, berths = c === 'sleeper' || c === 'ac3' || c === 'ac2' || c === 'ac1'; const asleep = berths ? clamp(sleep - v.seed * 0.12, 0, 1) * (v.seed > 0.86 ? 0.45 : 1) : 0; let lit = c === 'loco' ? 0.03 : c === 'eog' ? 0.4 : v.coach.asset.startsWith('wagon') ? 0 : 0.86 + 0.1 * v.seed; if (!v.lampOn) lit = 0.02;
+      const v = this.v[i], unit = isUnit(v.coach.asset), c = unit ? 'emu' : v.coach.kind, berths = c === 'sleeper' || c === 'ac3' || c === 'ac2' || c === 'ac1'; const asleep = berths ? clamp(sleep - v.seed * 0.12, 0, 1) * (v.seed > 0.86 ? 0.45 : 1) : 0; let lit = c === 'loco' ? 0.03 : c === 'eog' ? 0.4 : v.coach.asset.startsWith('wagon') ? 0 : 0.86 + 0.1 * v.seed; if (!v.lampOn) lit = 0.02;
       v.lampLevel += (lit * dark - v.lampLevel) * k; const f = v.lampLevel * (v.seed > 0.93 ? 0.96 + 0.04 * Math.sin(time * 41) : 1), base = c === 'sleeper' || c === 'general' ? WARM : COOL; v.lamp.copy(base).multiplyScalar(f * (1 - 0.94 * asleep)); if (asleep > 0.01) v.lamp.add(COL.copy(BLUE).multiplyScalar(asleep * v.lampLevel * 1.4)); v.spill.copy(v.lamp).multiplyScalar(c === 'ac3' || c === 'ac2' || c === 'chair' ? 0.4 : c === 'eog' || c === 'loco' || v.coach.asset.startsWith('wagon') ? 0 : 1);
       // Doors: AC and power cars open only at a halt; people ride with sleeper and general doors hooked back on warm runs.
       const free = (c === 'sleeper' || c === 'general') && !v.coach.asset.startsWith('wagon'); for (let j = 0; j < 4; j++) { const side = j % 2 === 0 ? -1 : 1, r = hash2(i * 4 + j, 991); let t = 0; if (c !== 'loco' && c !== 'eog') { if (doorsOpen && (platformSide === 0 || side === platformSide) && (free || r > 0.3)) t = 1; else if (free && r > 0.66) t = 0.9 + 0.08 * Math.sin(time * 1.7 + i) * clamp(this.speed / 25, 0, 1); }

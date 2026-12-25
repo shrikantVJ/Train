@@ -253,3 +253,4 @@ i0, i1, j0, j1 = np.searchsorted(la, 5), np.searchsorted(la, 38), np.searchsorte
 hd = json.dumps(dict(lat0=float(la[i0]), lon0=float(lo[j0]), step=float(la[1] - la[0]), rows=g.shape[0], cols=g.shape[1])).encode(); hd += b' ' * (-(len(hd) + 4) % 4); gz(f'{OUT}/dem.bin.gz', struct.pack('<I', len(hd)) + hd + dl.tobytes())
 np.save(f'{BLD}/dem.npy', g); json.dump([float(la[i0]), float(lo[j0]), float(la[1] - la[0])], open(f'{BLD}/dem.json', 'w'))
 log('odd speeds', len(fast), fast[:30]); log(dict(stats)); json.dump(dict(stats), open(f'{BLD}/clean_report.json', 'w'), indent=1)
+import patch_detailed; patch_detailed.main()  # today's times for the hand-detailed trains
