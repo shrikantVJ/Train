@@ -11,6 +11,6 @@
 | three.js, meshoptimizer, suncalc | npm | MIT, MIT, BSD-2-Clause |
 | Models, other textures, sounds, interface | made for this project, scripted in this repository | Original |
 
-Times and coach order for the 31 detailed trains come from public listings read in December 2026; see `docs/research`. Not affiliated with Indian Railways or any other train tracker.
+Times and coach order for the detailed trains come from public listings read in December 2026; see `docs/research`. Not affiliated with Indian Railways or any other train tracker.
 
 Also used: terrain height and land cover near route 22102, "Global Map - Global version - Version 2, Geospatial Information Authority of Japan" and "GLCNMO Version 3 © Geospatial Information Authority of Japan, Chiba University and Collaborating Organizations" (attribution required; check terms before commercial use). Interface font Inter, SIL OFL 1.1.
