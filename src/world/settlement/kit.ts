@@ -9,21 +9,22 @@ import type { Ctx } from '../../core/contracts'; import { BlockStack, packs } fr
 
 export interface PartLods { ids: number[]; tris: number[]; box: THREE.Box3; radius: number; height: number }
 const ATTR: [string, number, 'f' | 'u' | 'i'][] = [['position', 3, 'f'], ['normal', 4, 'i'], ['aUv', 2, 'f'], ['aTint', 4, 'u'], ['aSurf', 4, 'u'], ['aLamp', 4, 'u']];
-const LAYERS = 40;
+const LAYERS_PHONE = 40, LAYERS_FULL = 64;
 /** Sets that read as one colour on parts this small; they would only fill the texture array. */
 const FLAT = new Set(['aluminium', 'steel_worn', 'painted_metal', 'granite', 'bark_tree', 'paddy_mud']), means = new WeakMap<object, THREE.Color>();
 function mean(img: ImageBitmap): THREE.Color { let c = means.get(img); if (!c) { const d = reader(img).d; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 16) { r += lin(d[i] / 255); g += lin(d[i + 1] / 255); b += lin(d[i + 2] / 255); } const n = d.length / 16; c = new THREE.Color(r / n, g / n, b / n); means.set(img, c); } return c; }
 
 /** Texture array shared by all batches of this system. */
 export class Layers {
+  private readonly max: number;
   readonly tex: THREE.DataArrayTexture | THREE.CompressedArrayTexture; private stack: BlockStack | null = null; private map = new Map<string, number>(); private n = 1; private cv: OffscreenCanvas; private g: OffscreenCanvasRenderingContext2D;
-  constructor(readonly size: number, aniso: number, /** phones: keep the pictures as the graphics chip's own blocks, a quarter of the memory and none on this side */ blocks?: THREE.WebGLRenderer) {
-    this.cv = new OffscreenCanvas(size, size); this.g = this.cv.getContext('2d', { willReadFrequently: true })!; if (blocks && packs(blocks)) { this.stack = new BlockStack(size, LAYERS, true, aniso); this.tex = this.stack.tex; this.stack.plain(0, 255, 255, 255, 255); return; }
+  constructor(readonly size: number, aniso: number, /** phones: keep the pictures as the graphics chip's own blocks, a quarter of the memory and none on this side */ blocks?: THREE.WebGLRenderer, /** high and ultra bring more kits */ roomy = false) {
+    const LAYERS = (this.max = roomy ? LAYERS_FULL : LAYERS_PHONE); this.cv = new OffscreenCanvas(size, size); this.g = this.cv.getContext('2d', { willReadFrequently: true })!; if (blocks && packs(blocks)) { this.stack = new BlockStack(size, LAYERS, true, aniso); this.tex = this.stack.tex; this.stack.plain(0, 255, 255, 255, 255); return; }
     const d = new Uint8Array(size * size * 4 * LAYERS); d.fill(255, 0, size * size * 4); const t = (this.tex = new THREE.DataArrayTexture(d, size, size, LAYERS)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.addLayerUpdate(0); t.needsUpdate = true;
   }
   /** Layer for an image; 0 (plain white) when the array is full or the image is missing. */
   of(key: string, img: CanvasImageSource | null | undefined, mask?: CanvasImageSource, cut = false): number {
-    const had = this.map.get(key); if (had !== undefined) return had; if (!img || this.n >= LAYERS) { if (img) console.warn('[settlement] texture array full', key); return 0; } const S = this.size, l = this.n++; this.g.globalCompositeOperation = 'copy'; this.g.drawImage(img, 0, 0, S, S); const p = this.g.getImageData(0, 0, S, S).data;
+    const had = this.map.get(key); if (had !== undefined) return had; if (!img || this.n >= this.max) { if (img) console.warn('[settlement] texture array full', key); return 0; } const S = this.size, l = this.n++; this.g.globalCompositeOperation = 'copy'; this.g.drawImage(img, 0, 0, S, S); const p = this.g.getImageData(0, 0, S, S).data;
     if (mask) { this.g.drawImage(mask, 0, 0, S, S); const q = this.g.getImageData(0, 0, S, S).data; for (let i = 0; i < p.length; i += 4) p[i + 3] = q[i]; } else if (!cut) for (let i = 3; i < p.length; i += 4) p[i] = 255;
     else { const m = [0, 0, 0, 1]; for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 128) { m[0] += p[i]; m[1] += p[i + 1]; m[2] += p[i + 2]; m[3]++; } for (let i = 0; i < p.length; i += 4) if (p[i + 3] < 24) for (let j = 0; j < 3; j++) p[i + j] = m[j] / m[3]; }
     this.map.set(key, l); if (this.stack) { void this.stack.set(l, p as Uint8ClampedArray, cut || mask ? 'numbers' : 'colour').catch(() => {}); return l; } ((this.tex.image as { data: Uint8Array }).data).set(p, l * S * S * 4); this.tex.addLayerUpdate(l); this.tex.needsUpdate = true; return l;

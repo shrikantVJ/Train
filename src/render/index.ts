@@ -14,7 +14,7 @@ export interface RenderPipeline { render(ctx: Ctx): void; resize(w: number, h: n
 
 type U = Record<string, THREE.IUniform>;
 /** Blur diameter as a share of picture height per dioptre of focus error. Indoors stays close to deep focus. */
-const APERTURE: Record<CameraMode, number> = { seat: 0.0085, door: 0.007, cab: 0.006, platform: 0.045, trackside: 0.05, chase: 0.02, orbit: 0.02, drone: 0 };
+const APERTURE: Record<CameraMode, number> = { seat: 0.0026, door: 0.0026, cab: 0.002, platform: 0.022, trackside: 0.025, chase: 0.02, orbit: 0.02, drone: 0 };
 
 class Pass {
   readonly mat: THREE.RawShaderMaterial; constructor(frag: string, readonly u: U, defines: Record<string, unknown> = {}, blend = false) { this.mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: frag, uniforms: u, defines, depthTest: false, depthWrite: false, toneMapped: false, transparent: blend, blending: blend ? THREE.NormalBlending : THREE.NoBlending }); if (blend) this.mat.premultipliedAlpha = false; }

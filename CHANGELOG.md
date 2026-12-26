@@ -4,6 +4,7 @@ Newest first. Dates are in Indian time.
 
 ## 26 December 2026
 
+- Fixed: the outside view no longer blinks to black again and again on long bridges, and the coach stays sharp at the high picture setting.
 - 145 trains are now detailed from sources, up from 31.
 - Land follows the place: Kashmir valley and Pir Panjal forests, Punjab wheat, Bengal ponds, Konkan coast, wet Ghats, Araku.
 - Nights are readable: coaches, people and platforms are lit by the lamps around them.
