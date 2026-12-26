@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { MeshoptSimplifier } from 'meshoptimizer';
 import type { Ctx, System } from '../../core/contracts';
 import { hash2 } from '../../core/rng';
+import { riding, turn } from '../../assets/turn';
 import { pondsNear } from '../terrain';
 import { Batch, boxes, flatten, Layers, reduce, townMaterial } from './kit';
 import { Glow } from './glow';
@@ -23,7 +24,7 @@ const SKIP = /^(rock_|boulder|bund_|fence_|road_seg|metro_pier|dukes|person_vend
 /** Share of homes with a lamp on, by hour: supper time bright, a few after eleven, early risers before dawn. */
 const LIT: [number, number][] = [[0, 0.12], [3.5, 0.07], [4.5, 0.12], [5.5, 0.4], [6.5, 0.5], [16.5, 0.35], [18, 0.8], [19, 0.95], [21, 0.9], [22, 0.62], [23, 0.28], [24, 0.12]];
 const litAt = (h: number) => { for (let i = 1; i < LIT.length; i++) if (h <= LIT[i][0]) { const [a, p] = LIT[i - 1], [b, q] = LIT[i]; return p + ((q - p) * (h - a)) / (b - a); } return 0.12; };
-const nextTick = () => new Promise<void>((r) => setTimeout(r, 0));
+const nextTick = turn;
 
 class Settlement implements System {
   readonly name = 'settlement'; private ctx!: Ctx; private root = new THREE.Group(); private anchor = { x: 0, y: 0, z: 0 }; private planner!: Planner; private live = new Map<number, Live>(); private layers!: Layers; private mat!: THREE.MeshStandardMaterial; private tu = { uLit: { value: 0.5 }, uHour: { value: 12 } };
@@ -31,20 +32,20 @@ class Settlement implements System {
   private m = new THREE.Matrix4(); private q = new THREE.Quaternion(); private e = new THREE.Euler(0, 0, 0, 'YXZ'); private p = new THREE.Vector3(); private sv = new THREE.Vector3(); private v4 = new THREE.Vector4(); private w = { x: 0, y: 0, z: 0 };
 
   init(ctx: Ctx) {
-    this.ctx = ctx; const t = ctx.quality.tier; clearOccupied(); this.planner = new Planner(ctx, ROWS[t]); this.layers = new Layers(SIZE[t], Math.min(4, ctx.quality.anisotropy)); this.mat = townMaterial(ctx, this.layers, this.tu);
+    this.ctx = ctx; const t = ctx.quality.tier; clearOccupied(); this.planner = new Planner(ctx, ROWS[t]); this.layers = new Layers(SIZE[t], Math.min(4, ctx.quality.anisotropy), t === 'ultra' ? undefined : ctx.renderer); this.mat = townMaterial(ctx, this.layers, this.tu);
     this.root.name = 'settlement'; this.root.userData.world = this.anchor; ctx.scene.add(this.root); const f = ctx.track.frameAt(ctx.visualS); Object.assign(this.anchor, { x: f.x, y: f.y, z: f.z });
     this.near = new Glow(ctx, this.tu.uLit, 1.6); this.far = new Glow(ctx, this.tu.uLit, 1.5); this.beams = new Glow(ctx, this.tu.uLit, 1.6); this.wires = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ name: 'settlement_wire', color: '#1d1e20', transparent: true, opacity: 0.5, depthWrite: false })); this.wires.frustumCulled = false; this.wires.visible = false; this.pools = makePools(ctx); if (t === 'low' || t === 'medium') { this.shade = new Shade(t === 'low' ? 200 : 480); this.root.add(this.shade.mesh); } this.root.add(this.pools, this.near.points, this.far.points, this.beams.points, this.wires);
     // Plan first, so that planting knows about houses before it starts; models follow in the background.
-    this.stream(true); const t0 = performance.now(); for (const l of this.live.values()) { while (l.job && performance.now() - t0 < 350) if (l.job.next().done) l.job = null; } void this.kits().catch((e) => console.error('[settlement] kits', e));
+    this.stream(true); const t0 = performance.now(); for (const l of this.live.values()) { while (l.job && performance.now() - t0 < (riding() ? 6 : 350)) if (l.job.next().done) l.job = null; } void this.kits().catch((e) => console.error('[settlement] kits', e));
   }
   // ---------- models ----------
   private async kits() {
     await MeshoptSimplifier.ready; const main = new Batch('settlement', 7000, 420000, 1300000, this.mat, this.ctx.quality.tier === 'high' || this.ctx.quality.tier === 'ultra'), asphalt = await this.layer('asphalt'), gravel = await this.layer('gravel'); if (this.gone) return; this.main = main; this.root.add(main.mesh);
     const road = boxes([[0, -0.32, 0, 12.4, 0.72, 5.8, '#b9b4ac', asphalt, 2], [0, -0.36, 0, 12.4, 0.7, 7.6, '#c9b9a0', gravel, 2], [-3, 0.045, 0, 3, 0.012, 0.12, '#d9d4c4', 0, 1], [3, 0.045, 0, 3, 0.012, 0.12, '#d9d4c4', 0, 1], [0, 0.044, 2.72, 12.4, 0.01, 0.1, '#c4bfae', 0, 1], [0, 0.044, -2.72, 12.4, 0.01, 0.1, '#c4bfae', 0, 1]]), plain = boxes([[0, -0.32, 0, 12.4, 0.72, 5.8, '#b9b4ac', asphalt, 2], [0, -0.36, 0, 12.4, 0.7, 7.6, '#c9b9a0', gravel, 2]]); main.add('road12', [road, plain, plain]); main.add('lane12', Array(3).fill(boxes([[0, -0.31, 0, 12.6, 0.68, 3, '#d9d0c2', gravel, 3], [0, -0.33, 0, 12.6, 0.68, 4.2, '#c4b9a8', gravel, 3]])));
     this.skins = await loadSkins(this.ctx, this.layers); let t0 = performance.now(); for (const name in TOWN) { if (this.gone) return; main.add(name, levels(this.skins, name)); if (performance.now() - t0 > 5) { await nextTick(); t0 = performance.now(); } }
-    await this.kit('props_rural', main); await this.kit('props_urban', main); await this.kit('props_life', main);
+    await this.kit('props_rural', main); await this.kit('props_urban', main); await this.kit('props_life', main); main.close(); (this.wheels as Batch | null)?.close();
   }
-  private async layer(set: string) { try { const t = await this.ctx.assets.texture(`${set}_a`, { srgb: true }); return this.layers.of(set, t.image as ImageBitmap); } catch { return 0; } }
+  private async layer(set: string) { try { const t = await this.ctx.assets.texture(`${set}_a`, { srgb: true, read: true }); return this.layers.of(set, t.image as ImageBitmap); } catch { return 0; } }
   private async kit(id: string, batch: Batch) {
     if (this.loading.has(id)) return; this.loading.add(id); const h = await this.ctx.assets.load(id), landmark = id.startsWith('lm_'); let t0 = performance.now();
     for (const node of KITS[id]) {
@@ -59,7 +60,7 @@ class Settlement implements System {
   }
   private makeWheels() { const b = new Batch('settlement_traffic', 40, 30000, 90000, this.mat, false); this.root.add(b.mesh); return b; }
   /** Landmark kits are big, so each comes only when one of its models is within reach. */
-  private batchFor(part: string): Batch | null { for (const id of ['lm_tamil', 'lm_deccan']) if (KITS[id].includes(part)) { let b = this.marks.get(id); if (!b) { b = new Batch(id, 80, 60000, 200000, this.mat, false); this.marks.set(id, b); this.root.add(b.mesh); void MeshoptSimplifier.ready.then(() => this.kit(id, b!)).catch((e) => console.error('[settlement]', id, e)); } return b; } return this.main; }
+  private batchFor(part: string): Batch | null { for (const id of ['lm_tamil', 'lm_deccan']) if (KITS[id].includes(part)) { let b = this.marks.get(id); if (!b) { b = new Batch(id, 80, 60000, 200000, this.mat, false); this.marks.set(id, b); this.root.add(b.mesh); void MeshoptSimplifier.ready.then(() => this.kit(id, b!)).then(() => b!.close()).catch((e) => console.error('[settlement]', id, e)); } return b; } return this.main; }
 
   // ---------- streaming ----------
   private stream(all: boolean) {

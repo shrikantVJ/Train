@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Uniforms } from '../../core/contracts';
 
 /**
- * Foliage shading. One patch over MeshStandardMaterial that adds: compact instancing (8 floats per plant), dithered LOD cross-fade,
+ * Foliage shading. One patch over MeshStandardMaterial that adds: compact instancing (8 floats per plant), leaf-by-leaf LOD cross-fade,
  * wind with travelling gusts, the train's slipstream, warm light from the coach windows, light through leaves and baked sky visibility.
  * iA = x, y, z (relative to the mesh), scale.  iB = yaw, hue -1..1, distance at which the plant is gone, packed ground slope.
  */
@@ -37,14 +37,25 @@ vec2 fTrain(vec3 root) { vec2 r = root.xz - uTrain.xy; return vec2(dot(r, uTrain
 attribute vec2 sway; attribute float skyVis; varying float vSky;
 #ifdef BLADES
 varying vec2 vBlade;
+#ifdef TUFT
+varying vec3 vTuft;
+#endif
 #endif
 vec3 fPlace() {
-  vec3 root = (modelMatrix * vec4(iA.xyz, 1.0)).xyz; if (!fLod(root)) { vSky = 1.0; vTint = vec3(1.0); vSpill = 0.0;
+  vec3 root = (modelMatrix * vec4(iA.xyz, 1.0)).xyz; float card = fract(sway.y * 41.37 + 0.173 + iB.x); /* levels change over leaf by leaf: each card has its own moment, the same in both levels, so nothing is ever half drawn */ if (!fLod(root) || card >= vLod.x || card < vLod.y) { vSky = 1.0; vTint = vec3(1.0); vSpill = 0.0;
   #if defined(SPRAY) || defined(BLADES)
     vEye = vec3(1.0);
   #endif
   return vec3(0.0, -1e4, 0.0); }
-  float c = cos(iB.x), s = sin(iB.x), grow = fGrow(root); vec3 p = position * iA.w; p.xz = vec2(c * p.x + s * p.z, c * p.z - s * p.x); float wide = mix(mix(0.6, 1.0, grow) * mix(1.0, 1.35, smoothstep(24.0, 95.0, distance(root, uEye))), 1.0, uPlant.w); p *= vec3(wide, grow, wide);
+  float c = cos(iB.x), s = sin(iB.x), grow = fGrow(root); vec3 p = position * iA.w;
+  #ifdef TUFT /* a wild tuft is round and ragged; only sown patches are square. Cards are a metre or two wide, so far ones are cut per pixel and only near ones bend their corners down. */
+    #ifdef BLADES
+      vTuft = vec3(position.xz, iB.x);
+    #else
+      { float a = atan(position.z, position.x) + iB.x, rr = length(position.xz) * (1.0 + 0.34 * sin(a * 2.0 + iB.x * 5.0) + 0.24 * sin(a * 5.0 - iB.x * 9.0)); p.y *= 0.42 + 0.68 * (1.0 - smoothstep(0.45, 1.35, rr)); }
+    #endif
+  #endif
+  p.xz = vec2(c * p.x + s * p.z, c * p.z - s * p.x); float wide = mix(mix(0.6, 1.0, grow) * mix(1.0, 1.35, smoothstep(24.0, 95.0, distance(root, uEye))), 1.0, uPlant.w); p *= vec3(wide, grow, wide);
   float h = clamp(position.y / uPlant.x, 0.0, 1.2), bend = sway.x, ph = sway.y * 6.2832 + iB.x * 3.0; vec2 wdir = normalize(uWindV + vec2(1e-4)); float wind = clamp(length(uWindV) * 0.16, 0.05, 1.6);
   // Gust fronts roll over the land; plants lean with them, then recover.
   float gust = 0.5 + 0.5 * sin(dot(root.xz, wdir) * 0.075 - uT * 1.35 + 2.0 * fNoise(root.xz * 0.021)); gust = gust * gust * (0.6 + 0.4 * sin(uT * 0.31 + root.x * 0.013));
@@ -56,7 +67,7 @@ vec3 fPlace() {
   float shiver = 0.6 + 0.4 * sin(uT * 19.0 + ph + tr.x * 0.8); push += (uTrain.zw * 0.8 + away * 0.6) * slip * stem * 2.6 * shiver / mix(1.0, 0.35, uPlant.w); flut += vec3(sin(uT * 27.0 + ph), 0.4 * sin(uT * 31.0 + ph * 2.0), cos(uT * 24.0 + ph)) * slip * bend * 0.05;
   float maxPush = max(p.y, 0.0) * 0.8; float pl = length(push); push *= pl > maxPush ? maxPush / max(pl, 1e-4) : 1.0; float down = p.y - sqrt(max(p.y * p.y - dot(push, push), 0.0));
   p.xz += push; p.y -= down * 0.8; p += flut;
-  vec2 g = (vec2(floor(iB.w / 1024.0), mod(iB.w, 1024.0)) / 1023.0 * 2.0 - 1.0) * 1.5; p.y += dot(g, p.xz);
+  vec2 g = (vec2(floor(iB.w / 1024.0), mod(iB.w, 1024.0)) / 1023.0 * 2.0 - 1.0) * 1.5 * (1.0 - uPlant.w); p.y += dot(g, p.xz); /* ground cover lies on the slope, trees stand upright */
   vSky = skyVis * mix(0.55 + 0.45 * smoothstep(0.0, 0.5, h), 1.0, uPlant.w); float lit = 1.0 + (gust - 0.35) * 0.16 * h * (1.0 - uPlant.w);
   vTint = (vec3(1.0) + iB.y * vec3(0.17, 0.06, -0.10)) * (1.0 + 0.10 * sin(iB.x * 11.0)) * lit;
   vSpill = uTrainB.z * smoothstep(-uTrainB.x, -uTrainB.x + 3.0, tr.x) * (1.0 - smoothstep(-26.0, -22.0, tr.x)) * (0.45 + 0.55 * smoothstep(0.1, 0.5, abs(fract(tr.x / 1.9) - 0.5) * 2.0)) / (1.0 + 0.035 * tr.y * tr.y);
@@ -89,11 +100,14 @@ varying vec3 vEye;
 float leafThin = 1.0;
 #ifdef BLADES
 varying vec2 vBlade;
+#ifdef TUFT
+varying vec3 vTuft;
+#endif
 /** Blades about 2 cm wide near by; further off neighbours join, so one is never thinner than a pixel and tufts keep their strokes. x: how much shows, y: this blade's own random number. */
 vec3 fBlade(float u) { float k = u * 640.0, f = fwidth(k), join = exp2(clamp(ceil(log2(max(f * 0.75, 0.001))), 0.0, 4.0)); k = k / join + 0.35 * sin(vBlade.x * 5.0 + floor(k / join) * 1.7); return vec3(1.0 - smoothstep(12.0, 24.0, f), fract(sin(floor(k) * 12.9898 + floor(vBlade.y)) * 43758.5453), abs(fract(k) - 0.5) * 2.0); }
 #endif
-/** Two LODs share one noise value, so together they always cover the plant exactly once. */
-void fDither() { float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if (n >= vLod.x || n < vLod.y) discard; }
+/** Soft blobs the size of a bough, 0..1, spread evenly: far pictures come and go in these, never in a screen of dots. */
+float fBough(vec2 q) { q += 0.11 * sin(q.yx * 17.0 + vec2(0.0, 1.7)); float n = sin(q.x * 23.0 + 1.3 * sin(q.y * 11.0)) + sin(q.y * 27.0 + 1.1 * sin(q.x * 13.0 + 2.0)) + 0.7 * sin((q.x + q.y) * 47.0); return clamp(0.5 + 0.27 * n, 0.002, 0.998); }
 float fMip(vec2 uv, vec2 size) { vec2 dx = dFdx(uv * size), dy = dFdy(uv * size); return max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))); }
 /** Small mips blur gaps and leaves into one grey: this keeps the covered share of the picture the same at every size, so gaps stay open and crowns neither fill up nor thin out. */
 float fCover(float mip) { return ALPHA_COVER; }
@@ -107,18 +121,22 @@ void RE_Direct_Leaf(const in IncidentLight directLight, const in vec3 geometryPo
 #undef RE_Direct
 #define RE_Direct RE_Direct_Leaf
 `;
-export interface FoliageOptions { leaf: boolean; /** whole-branch cards: normal map with light transmission in blue, no edge-on cards */ spray?: boolean; /** grass and cereal cards: break the picture into separate blades with uneven tips */ blades?: boolean; impostor?: { albedo: THREE.Texture; normal: THREE.Texture; grid: THREE.Vector2 } }
+export interface FoliageOptions { leaf: boolean; /** whole-branch cards: normal map with light transmission in blue, no edge-on cards */ spray?: boolean; /** wild grass: patches rounded into tufts */ tuft?: boolean; /** grass and cereal cards: break the picture into separate blades with uneven tips */ blades?: boolean; impostor?: { albedo: THREE.Texture; normal: THREE.Texture; grid: THREE.Vector2 } }
 
 /** Patches a material you own (clone library materials first). */
 export function patchFoliage(m: THREE.MeshStandardMaterial | THREE.MeshDepthMaterial, shared: SharedUniforms, list: ListUniforms, o: FoliageOptions): void {
-  const depth = (m as THREE.MeshDepthMaterial).isMeshDepthMaterial === true, defs = `${o.leaf ? '#define LEAF\n' : ''}${o.spray ? '#define SPRAY\n' : ''}${o.blades ? '#define BLADES\n' : ''}${o.impostor ? '#define IMPOSTOR\n' : ''}`;
+  const depth = (m as THREE.MeshDepthMaterial).isMeshDepthMaterial === true, defs = `${o.leaf ? '#define LEAF\n' : ''}${o.spray ? '#define SPRAY\n' : ''}${o.blades ? '#define BLADES\n' : ''}${o.tuft ? '#define TUFT\n' : ''}${o.impostor ? '#define IMPOSTOR\n' : ''}`;
   const BLADE = o.blades ? `
-{ vec3 gn = normalize(cross(dFdx(vEye), dFdy(vEye))); if (abs(gn.y) > 0.7 && abs(normalize(vEye).y) < 0.35) discard; /* the lying top picture is only for eyes above */ vec3 b = fBlade(vMapUv.x); float tip = mix(1.0, 0.45 + 0.75 * b.y, 0.35 + 0.65 * b.x) * (1.0 - 0.3 * b.z * b.x); if (vBlade.x > tip) discard; ${depth ? '' : 'diffuseColor.rgb *= mix(1.0, 0.62 + 0.66 * fract(b.y * 7.3), b.x) * mix(0.42, 1.08, smoothstep(0.0, 0.7, vBlade.x));'} if (b.x > 0.2 && fract(b.y * 13.7) > mix(1.0, 0.86, b.x)) discard; }` : '';
+{ vec3 gn = normalize(cross(dFdx(vEye), dFdy(vEye))); if (abs(gn.y) > 0.7 && abs(normalize(vEye).y) < 0.35) discard; /* the lying top picture is only for eyes above */ vec3 b = fBlade(vMapUv.x); float tip = mix(1.0, 0.45 + 0.75 * b.y, 0.35 + 0.65 * b.x) * (1.0 - 0.3 * b.z * b.x);
+#ifdef TUFT
+{ float a = atan(vTuft.y, vTuft.x + 1e-4) + vTuft.z, rr = length(vTuft.xy) * (1.0 + 0.30 * sin(a * 2.0 + vTuft.z * 5.0) + 0.22 * sin(a * 5.0 - vTuft.z * 9.0)); tip *= (1.08 - 1.12 * smoothstep(0.30, 1.0, rr)) * (0.72 + 0.4 * b.y); }
+#endif
+if (vBlade.x > tip) discard; ${depth ? '' : 'diffuseColor.rgb *= mix(1.0, 0.62 + 0.66 * fract(b.y * 7.3), b.x) * mix(0.42, 1.08, smoothstep(0.0, 0.7, vBlade.x));'} if (b.x > 0.2 && fract(b.y * 13.7) > mix(1.0, 0.86, b.x)) discard; }` : '';
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, shared, list); if (o.impostor) Object.assign(s.uniforms, { uAtlas: { value: o.impostor.albedo }, uAtlasN: { value: o.impostor.normal }, uGrid: { value: o.impostor.grid } });
     const v = s.vertexShader.replace('#include <common>', `#include <common>\n${defs}${VERT_PARS}${o.impostor ? 'uniform vec2 uGrid;' + IMP_VERT : ''}`);
     s.vertexShader = v.replace('#include <beginnormal_vertex>', o.impostor ? 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);' : '#include <beginnormal_vertex>\nobjectNormal = fNormal(objectNormal);').replace('#include <begin_vertex>', `vec3 transformed = ${o.impostor ? 'fCard()' : 'fPlace()'};`);
-    let f = s.fragmentShader.replace('#include <common>', `#include <common>\n${defs}${FRAG_PARS.replace('ALPHA_COVER', COVER)}${o.impostor ? IMP_FRAG : ''}`).replace('#include <map_fragment>', o.impostor ? IMP_MAP : `fDither();\n${o.spray ? '#ifdef USE_MAP\ndiffuseColor *= texture2D(map, vMapUv, -0.7);\n#endif' : '#include <map_fragment>'}${depth ? '' : '\ndiffuseColor.rgb *= vTint;'}${BLADE}`);
+    let f = s.fragmentShader.replace('#include <common>', `#include <common>\n${defs}${FRAG_PARS.replace('ALPHA_COVER', COVER)}${o.impostor ? IMP_FRAG : ''}`).replace('#include <map_fragment>', o.impostor ? IMP_MAP : `${o.spray ? '#ifdef USE_MAP\ndiffuseColor *= texture2D(map, vMapUv, -0.7);\n#endif' : '#include <map_fragment>'}${depth ? '' : '\ndiffuseColor.rgb *= vTint;'}${BLADE}`);
     const ALPHA = o.spray ? 'diffuseColor.a *= fCover(fMip(vMapUv, vec2(textureSize(map, 0)))); { vec3 gn = normalize(cross(dFdx(vEye), dFdy(vEye))); diffuseColor.a *= smoothstep(0.02, 0.3, abs(dot(gn, normalize(vEye)))) * 0.9 + 0.1; }' : 'diffuseColor.a *= mix(0.85, 1.0, uPlant.w) + 0.04 * fMip(vMapUv, vec2(textureSize(map, 0)));';
     f = f.replace('#include <alphatest_fragment>', `#ifdef USE_ALPHATEST\n#if defined(USE_MAP) && !defined(IMPOSTOR)\n${ALPHA}\n#endif\nif (diffuseColor.a < alphaTest) discard;\n#endif`);
     if (!depth) {
@@ -129,14 +147,14 @@ export function patchFoliage(m: THREE.MeshStandardMaterial | THREE.MeshDepthMate
     }
     s.fragmentShader = f;
   };
-  m.customProgramCacheKey = () => `foliage:${depth}:${o.leaf}:${!!o.spray}:${!!o.blades}:${!!o.impostor}`;
+  m.customProgramCacheKey = () => `foliage:${depth}:${o.leaf}:${!!o.spray}:${!!o.blades}:${!!o.tuft}:${!!o.impostor}`;
 }
 
 /** Far trees: one quad each from the atlas baked by blender/assets/veg_far_bake.mjs: four sides at eye level and two from above, per model.
  * iB = yaw, hue, gone distance, atlas slot. iC = half width and height of the model. */
 const IMP_VERT = /* glsl */ `
 varying vec2 vCard; varying vec2 vCardB; varying float vCardMix; varying vec3 vCardR; varying vec3 vCardU; varying vec3 vCardF; attribute vec2 iC;
-vec2 fTile(float i, vec2 q) { float k = iB.w * 6.0 + i; return vec2((mod(k, uGrid.x) + q.x) / uGrid.x, (floor(k / uGrid.x) + q.y) / uGrid.y); }
+vec2 fTile(float i, vec2 q) { float k = mod(iB.w, 64.0) * 6.0 + i; return vec2((mod(k, uGrid.x) + q.x) / uGrid.x, (floor(k / uGrid.x) + q.y) / uGrid.y); }
 vec3 fCard() {
   vec3 root = (modelMatrix * vec4(iA.xyz, 1.0)).xyz; vSpill = 0.0; vTint = (vec3(1.0) + iB.y * vec3(0.17, 0.06, -0.10)) * (1.0 + 0.10 * sin(iB.x * 11.0)); if (!fLod(root)) return vec3(0.0, -1e4, 0.0);
   float W = iC.x * iA.w, H = iC.y * iA.w; vec3 to = normalize(uEye - root - vec3(0.0, H * 0.5, 0.0)); vec2 flat2 = normalize(to.xz + vec2(1e-5)); float high = step(0.3, to.y), el = high * 0.61;
@@ -147,8 +165,8 @@ vec3 fCard() {
   return root + vec3(0.0, H * 0.5, 0.0) + r * (position.x + swayTop) * W + u * position.y * half2 + f * W * 0.15 - modelMatrix[3].xyz;
 }
 `;
-const IMP_FRAG = /* glsl */ `uniform sampler2D uAtlas; uniform sampler2D uAtlasN; varying vec2 vCard; varying vec2 vCardB; varying float vCardMix; varying vec3 vCardR; varying vec3 vCardU; varying vec3 vCardF;`;
-const IMP_MAP = /* glsl */ `fDither(); vec2 gx = dFdx(vCard), gy = dFdy(vCard); float pickB = fract(52.9829189 * fract(dot(gl_FragCoord.yx, vec2(0.06711056, 0.00583715)))); vec2 at = pickB < vCardMix ? vCardB : vCard; vec4 card = textureGrad(uAtlas, at, gx, gy); card.a *= 1.0 + 0.12 * fMip(vCard, vec2(textureSize(uAtlas, 0))); if (card.a < 0.45) discard; vec4 cardT = textureGrad(uAtlasN, at, gx, gy); vec3 cardN = cardT.xyz * 2.0 - 1.0; float cardSky = cardT.a; leafThin = 0.6; diffuseColor = vec4(card.rgb * vTint, 1.0);`;
+const IMP_FRAG = /* glsl */ `uniform sampler2D uAtlas; uniform sampler2D uAtlasN; uniform vec2 uGrid; varying vec2 vCard; varying vec2 vCardB; varying float vCardMix; varying vec3 vCardR; varying vec3 vCardU; varying vec3 vCardF;`;
+const IMP_MAP = /* glsl */ `vec2 bq = fract(vCard * uGrid); if (vLod.x < 0.999 && fBough(bq) >= vLod.x) discard; vec2 gx = dFdx(vCard), gy = dFdy(vCard); float pickB = fBough(bq.yx * 1.31 + 0.4); vec2 at = pickB < vCardMix ? vCardB : vCard; vec4 card = textureGrad(uAtlas, at, gx, gy); card.a *= 1.0 + 0.12 * fMip(vCard, vec2(textureSize(uAtlas, 0))); if (card.a < 0.45) discard; vec4 cardT = textureGrad(uAtlasN, at, gx, gy); vec3 cardN = cardT.xyz * 2.0 - 1.0; float cardSky = cardT.a; leafThin = 0.16; /* a whole crown lets little light through */ diffuseColor = vec4(card.rgb * vTint, 1.0);`;
 export function createImpostorMaterial(shared: SharedUniforms, list: ListUniforms, atlas: { albedo: THREE.Texture; normal: THREE.Texture; grid: THREE.Vector2 }): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.DoubleSide }); m.name = 'LEAF_far'; patchFoliage(m, shared, list, { leaf: true, impostor: atlas }); return m;
 }
@@ -159,7 +177,7 @@ export function createShadeMaterial(shared: SharedUniforms, list: ListUniforms):
     Object.assign(s.uniforms, shared, list); s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n#define IMPOSTOR\n${VERT_PARS}uniform vec3 uShade; attribute vec2 iC; varying vec3 vShade;
 vec3 fShade() {
   vec3 root = (modelMatrix * vec4(iA.xyz, 1.0)).xyz; vShade = vec3(0.0); vSpill = 0.0; vTint = vec3(1.0); if (!fLod(root) || uShade.x < 0.01) return vec3(0.0, -1e4, 0.0); vec2 k = uShade.yz; float l = length(k), W = iC.x * iA.w, H = iC.y * iA.w; k /= max(l, 1e-3); l = min(l, 2.6);
-  vec2 q = (k * (position.x * (W + l * H * 0.32) + l * H * 0.38) + vec2(-k.y, k.x) * position.y * W * 0.95); vShade = vec3(position.xy, uShade.x * vLod.x); vec3 p = root + vec3(q.x, 0.15, q.y); return mix(p, uEye, 0.012) - modelMatrix[3].xyz; // pulled a little towards the eye so rough ground does not cut it
+  vec2 q = (k * (position.x * (W + l * H * 0.32) + l * H * 0.38) + vec2(-k.y, k.x) * position.y * W * 0.95); vShade = vec3(position.xy, uShade.x * vLod.x); float sl = floor(iB.w / 64.0); vec2 gs = (vec2(floor(sl / 256.0), mod(sl, 256.0)) / 255.0 * 2.0 - 1.0) * 1.5; vec3 p = root + vec3(q.x, 0.2 + dot(gs, q), q.y); return mix(p, uEye, 0.012) - modelMatrix[3].xyz; // pulled a little towards the eye so rough ground does not cut it
 }`).replace('#include <begin_vertex>', 'vec3 transformed = fShade();');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vShade;').replace('#include <map_fragment>', 'float sr = dot(vShade.xy, vShade.xy); diffuseColor.a = vShade.z * (1.0 - smoothstep(0.1, 1.0, sr));');
   };

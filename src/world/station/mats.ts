@@ -9,7 +9,7 @@ export function createMats(ctx: Ctx) {
   const cache = new Map<string, THREE.MeshStandardMaterial>(); let sets: Promise<Sets> | null = null;
   return function tiled(set: string, o: MatOpts = {}): THREE.MeshStandardMaterial {
     const key = set + JSON.stringify(o); const hit = cache.get(key); if (hit) return hit;
-    const m = new THREE.MeshStandardMaterial({ name: `stn_${set}`, color: o.color ?? '#ffffff', roughness: o.rough ?? 0.85, metalness: o.metal ?? 0 }); cache.set(key, m); patchBaked(m, ctx.uniforms, { baked: o.baked !== false }); if (o.floor) patchFloor(m, o.floor, ctx);
+    const m = new THREE.MeshStandardMaterial({ name: `stn_${set}`, color: o.color ?? '#ffffff', roughness: o.rough ?? 0.85, metalness: o.metal ?? 0 }); cache.set(key, m); patchBaked(m, ctx.uniforms, { baked: o.baked !== false }); if (o.baked !== false) ownLight(m); if (o.floor) patchFloor(m, o.floor, ctx);
     sets ??= ctx.assets.json<Sets>('textures/sets.json').catch((): Sets => ({}));
     void (async () => { const s = (await sets!)[set]; if (!s) return; try {
       const [a, n, r] = await Promise.all([ctx.assets.texture(`${set}_a`, { srgb: true }), ctx.assets.texture(`${set}_n`), ctx.assets.texture(`${set}_orm`)]); const rep = (t: THREE.Texture) => { const c = t.clone(); c.repeat.setScalar(1 / s.size); return c; };
@@ -18,6 +18,8 @@ export function createMats(ctx: Ctx) {
     return m;
   };
 }
+/** Slabs carry their lamp light baked in, so the lamp rows of the sky (sky/lampLight.ts) must not light them twice. */
+function ownLight(m: THREE.MeshStandardMaterial) { const prev = m.onBeforeCompile.bind(m), pk = m.customProgramCacheKey(); m.onBeforeCompile = (s, r) => { prev(s, r); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n#define K_NO_ROWS'); }; m.customProgramCacheKey = () => pk + ':own'; }
 /**
  * Platform floor: broad stains and foot polish so tiles do not repeat, rain wetness, and the tube lights of the roof mirrored in the polished
  * stone. The reflection is analytic: follow the mirrored view ray up to the lamp plane and test it against the lamp rows (uv is metres).

@@ -4,7 +4,7 @@ Trainset make-up (cab cars at both ends, pantograph cars 3, 6, 11, 14 or 15, 18)
 Colours: 26401 is white and blue (outlookindia.com, first Kashmir trainset). The others are our estimate from the year the trainset came: third generation 20 car sets of 2024 and later saffron and grey, 2022 and 2023 sets white and blue."""
 import glob, gzip, json, math, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-SAFFRON = {'22436', '22439', '22226'}
+SAFFRON = {'22436', '22439', '22226', '22435', '22440', '22225', '20633', '20634'}
 VB_NOTE = ' Drawn as the real kind of trainset: a cab at each end, no separate engine. Which colours this rake wears is our estimate.'
 def interior():
     p = json.load(open(f'{ROOT}/tools/pack.json')); return 'int_chair' if 'int_chair' in p and os.path.exists(f'{ROOT}/public/assets/int_chair.json') else 'int_ac3'
@@ -23,7 +23,7 @@ def swap(co, pick):
             q['asset'] = a
             if 'stand-in' in q.get('real', ''): q['real'] = q['real'].split(';')[0]
 def have(a): return os.path.exists(f'{ROOT}/public/assets/{a}.json')
-WAP5 = {'12002', '16345', '12015', '12009'}  # Wikipedia articles of these trains name the WAP-5 (12015 and 12009: WAP-5 or WAP-7)
+WAP5 = {'12002', '16345', '12015', '12009', '12001', '16346', '12016', '12010', '12049', '12050'}  # Wikipedia articles of these trains name the WAP-5 (12015 and 12009: WAP-5 or WAP-7)
 def consist(co, no):
     if co['livery'].startswith('vandebharat') and have('vande_dtc'): trainset(co, no); return
     if no in WAP5 and have('wap5'):
@@ -39,19 +39,19 @@ def bridge(F, sub):
     return next((f for f in F if f['type'] == 'bridge' and sub in f['name'] and f['params'].get('great') != 'part'), None)
 def great(no, D):
     F = D['features']
-    if no == '26401':
-        b = bridge(F, 'Chenab')
+    if no in ('26401', '26402'):
+        back = no == '26402'; b = bridge(F, 'Chenab')  # back: the way from Srinagar meets the arch first and the approach viaduct last
         if b:
-            s0, s1 = b['s0'], b['s1']; a0 = s1 - 785; F[:] = [f for f in F if not (f.get('params', {}).get('great') == 'part' and f['name'].startswith('Chenab')) and not (f['type'] == 'river' and f['name'] == 'Chenab')]
-            b['params'] = dict(kind='psc', great='chenab', spans=17, archM=467, archMid=(a0 + s1) / 2, pierHeightM=359, height=52, viaduct=1, river='Chenab'); i = F.index(b)
-            m = (a0 + s1) / 2; F.insert(i + 1, dict(type='bridge', s0=m - 338, s1=m + 338, side=0, name='Chenab gorge', approx=True, params=dict(kind='psc', great='part', height=359, viaduct=1), source=b['source']))
-            straighten(D, a0 + 392 - 330, a0 + 392 + 330)
+            s0, s1 = b['s0'], b['s1']; a0 = s0 if back else s1 - 785; F[:] = [f for f in F if not (f.get('params', {}).get('great') == 'part' and f['name'].startswith('Chenab')) and not (f['type'] == 'river' and f['name'] == 'Chenab')]
+            b['params'] = dict(kind='psc', great='chenab', spans=17, archM=467, archMid=a0 + 392.5, pierHeightM=359, height=52, viaduct=1, river='Chenab'); i = F.index(b)
+            m = a0 + 392.5; F.insert(i + 1, dict(type='bridge', s0=m - 338, s1=m + 338, side=0, name='Chenab gorge', approx=True, params=dict(kind='psc', great='part', height=359, viaduct=1), source=b['source']))
+            if not back: straighten(D, a0 + 392 - 330, a0 + 392 + 330)  # the way back is laid on the straightened points
         b = bridge(F, 'Anji')
         if b:
             F[:] = [f for f in F if not (f['type'] == 'river' and f['name'] == 'Anji Khad')]
             b['params'] = dict(kind='psc', great='anji', pylonAt=b['s0'] + 38 + 290, pylonM=193, cables=96, pierHeightM=186, height=14, viaduct=1, river='Anji Khad'); F[:] = [f for f in F if not (f.get('params', {}).get('great') == 'part' and f['name'].startswith('Anji'))]
-            F.insert(F.index(b) + 1, dict(type='bridge', s0=b['s0'], s1=b['s0'] + 420, side=0, name='Anji gorge', approx=True, params=dict(kind='psc', great='part', height=186, viaduct=1), source=b['source']))
-    if no == '12841':
+            F.insert(F.index(b) + 1, dict(type='bridge', s0=b['s1'] - 420 if back else b['s0'], s1=b['s1'] if back else b['s0'] + 420, side=0, name='Anji gorge', approx=True, params=dict(kind='psc', great='part', height=186, viaduct=1), source=b['source']))
+    if no in ('12841', '12842', '12839', '12840'):
         b = bridge(F, 'Godavari bridge')
         if b: b['params'] = {**{k: v for k, v in b['params'].items() if k not in ('node', 'note', 'spanM')}, 'kind': 'psc', 'great': 'godavari', 'greatSpanM': 97.55, 'spans': 28}
 def straighten(D, a, b, ramp=300):

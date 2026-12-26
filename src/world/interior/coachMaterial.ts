@@ -69,11 +69,22 @@ const WEAR: Record<string, string> = {
   laminate: `{ vec2 q = vec2(vCoach.x * 1.3 + vCoach.z * 1.7, vCoach.y); float h = vCoach.y - uBerth.x, a = cNoise(q * vec2(3.1, 2.3)), run = cNoise(vec2(q.x * 34.0, q.y * 1.6)); float hand = smoothstep(0.45, 0.8, a) * smoothstep(0.5, 0.95, h) * smoothstep(1.75, 1.2, h), drip = smoothstep(0.66, 0.9, run) * smoothstep(1.3, 0.5, h); diffuseColor.rgb *= mix(vec3(1.0), vec3(0.8, 0.755, 0.68), clamp(0.55 * hand + 0.5 * drip, 0.0, 1.0)); roughnessFactor = clamp(roughnessFactor * mix(0.8, 1.2, a) - 0.12 * hand, 0.18, 1.0); }`,
   painted_metal: `{ float a = cNoise(vCoach.xz * 2.7 + vCoach.y * 1.9), b = cNoise(vCoach.xz * vec2(21.0, 17.0) + vCoach.y * 13.0); diffuseColor.rgb *= mix(vec3(0.88, 0.855, 0.8), vec3(1.03), smoothstep(0.1, 0.7, a)) * (1.0 - 0.09 * smoothstep(0.6, 0.9, b)); roughnessFactor = clamp(roughnessFactor * mix(0.85, 1.25, b), 0.2, 1.0); }`,
   steel_brushed: `{ float a = cNoise(vCoach.xz * 6.0 + vCoach.y * 5.0); roughnessFactor = clamp(roughnessFactor * mix(0.7, 1.6, a), 0.14, 0.9); diffuseColor.rgb *= mix(0.8, 1.04, a); }`,
+  /** spun steel: fine rings round the pot, a few dull patches where hands hold it */
+  tiffin: `{ float a = cNoise(vec2(vCoach.y * 1300.0, 3.0)), b = cNoise(vCoach.xz * 60.0 + vCoach.y * 40.0); roughnessFactor = 0.13 + 0.2 * a + 0.12 * b; diffuseColor.rgb *= 0.72 + 0.3 * a; }`,
   vinyl_floor: `{ float a = cNoise(vCoach.xz * 2.1), path = exp(-(vCoach.z - 0.69) * (vCoach.z - 0.69) / 0.068); diffuseColor.rgb *= mix(0.74, 1.05, a) * mix(0.86, 1.06, path); roughnessFactor = clamp(roughnessFactor * mix(1.2, 0.72, path * a), 0.2, 1.0); }`,
 };
 /** Smoothed normals can cancel to zero inside a thin simplified triangle. One such pixel is not a number, and bloom would spread it over the picture. */
 const NORMAL_GUARD = '#include <normal_fragment_begin>\nif (!(dot(normal, normal) > 0.25)) { normal = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); nonPerturbedNormal = normal; }';
-const wearOf = (name: string) => { const k = /^T_([a-z_]+?)__/.exec(name)?.[1]; return (k && WEAR[k]) || ''; };
+const wearOf = (name: string) => { const k = name === 'tiffin' ? name : /^T_([a-z_]+?)__/.exec(name)?.[1]; return (k && WEAR[k]) || ''; };
+/** Green fields and red soil do tint a coach, but every bounce off ivory paint washes most of that out before it reaches the ceiling, and a camera's white balance takes half of the rest. */
+const CALM = /* glsl */ `
+#if defined( RE_IndirectDiffuse )
+  irradiance = mix(vec3(dot(irradiance, vec3(0.2126, 0.7152, 0.0722))), irradiance, 0.3);
+#if defined( RE_IndirectSpecular )
+  radiance = mix(vec3(dot(radiance, vec3(0.2126, 0.7152, 0.0722))), radiance, 0.6);
+#endif
+#endif
+`;
 const LIGHTS = /* glsl */ `
   { vec3 cN = normalize(uV2C * normal); float skyA = 1.0;
 #ifdef COACH_BAKED
@@ -83,7 +94,7 @@ const LIGHTS = /* glsl */ `
     for (int i = 0; i < ${SWEEPS}; i++) { vec3 c = uSweepCol[i]; if (c.r + c.g + c.b < 0.0005) continue; vec3 L = uSweepPos[i] - vCoach; float d2 = dot(L, L); L *= inversesqrt(d2); float nl = dot(cN, L); if (nl <= 0.0) continue;
       IncidentLight sw; sw.color = c * coachOpen(vCoach, L, 0.05) * 16.0 / d2; sw.direction = normalize(L * uV2C); sw.visible = true; RE_Direct(sw, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }
     if (uNightLamp > 0.001) { float b = floor((vCoach.x - uWinA.x) / uWinA.y + 0.5); vec3 L = vec3(uWinA.x + b * uWinA.y + uNightPos.x, uNightPos.yz) - vCoach; float d2 = dot(L, L) + 0.02; L *= inversesqrt(d2);
-      reflectedLight.indirectDiffuse += vec3(0.05, 0.13, 0.62) * uNightLamp * (max(dot(cN, L), 0.0) * 0.55 / d2 + 0.055) * diffuseColor.rgb * (1.0 - 0.8 * metalnessFactor); }
+      reflectedLight.indirectDiffuse += vec3(0.10, 0.175, 0.40) * uNightLamp * (max(dot(cN, L), 0.0) * 0.6 / (d2 + 0.12) + 0.17) * diffuseColor.rgb * (1.0 - 0.8 * metalnessFactor); }
     if (uCubeMix > 0.0) { vec3 r = uV2C * reflect(-geometryViewDir, normal); r = normalize(mix(r, cN, material.roughness * material.roughness * 0.6)); vec3 rad = textureLod(uCube, boxDir(vCoach, r + 1e-5), material.roughness * 6.5).rgb; rad = min(rad, vec3(6.0));
       reflectedLight.indirectSpecular += rad * uCubeMix * (material.specularColorBlended * material.dfg.x + material.dfg.y) * (1.0 - 0.45 * material.roughness); }
     if (uHi > 0.0) { float rim = 1.0 - abs(dot(normal, geometryViewDir)); totalEmissiveRadiance += vec3(1.0, 0.44, 0.1) * uHi * (0.05 + 0.55 * rim * rim); } }
@@ -105,7 +116,7 @@ export function coachMaterial(src: THREE.Material, baked: boolean, o: PatchOpts)
       #endif
         vCoach = (uCoachInv * (modelMatrix * cp)).xyz; }`);
     const begin = THREE.ShaderChunk.lights_fragment_begin.replace(/RE_Direct\( directLight,/g, 'if (uSunIn > 0.0) { vec3 cL = uV2C * directLight.direction; directLight.color *= uSunIn * coachOpen(vCoach, cL, 0.006) * coachDapple(vCoach, cL); } else directLight.color = vec3(0.0);\n\t\tRE_Direct( directLight,');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n${baked ? '#define COACH_BAKED\n' : ''}${DECL}`).replace('#include <normal_fragment_begin>', NORMAL_GUARD).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (!(dot(normal, normal) > 0.25)) normal = nonPerturbedNormal;').replace('#include <opaque_fragment>', 'if (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e4)) { outgoingLight = totalDiffuse; if (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e4)) outgoingLight = diffuseColor.rgb * 0.12; }\n#include <opaque_fragment>').replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${wear}`).replace('#include <lights_fragment_begin>', begin).replace('4.0 * uBakeLamp', '4.0 * uBakeLamp * bayLamp(vCoach.x)').replace('totalEmissiveRadiance *= uBakeLamp;', isNight ? 'totalEmissiveRadiance *= uBakeLamp;' : 'totalEmissiveRadiance *= uBakeLamp * uBay[int(clamp(floor((vCoach.x - uWinA.x) / uWinA.y + 0.5), 0.0, uWinB.w - 1.0))];').replace('#include <aomap_fragment>', `${LIGHTS}\n#include <aomap_fragment>`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n#define K_NO_ROWS\n${baked ? '#define COACH_BAKED\n' : ''}${DECL}`).replace('#include <normal_fragment_begin>', NORMAL_GUARD).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (!(dot(normal, normal) > 0.25)) normal = nonPerturbedNormal;').replace('#include <opaque_fragment>', 'if (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e4)) { outgoingLight = totalDiffuse; if (!(outgoingLight.r + outgoingLight.g + outgoingLight.b < 1e4)) outgoingLight = diffuseColor.rgb * 0.12; }\n#include <opaque_fragment>').replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${wear}`).replace('#include <lights_fragment_begin>', begin).replace('4.0 * uBakeLamp', '4.0 * uBakeLamp * bayLamp(vCoach.x) * vec3(1.13, 1.05, 0.91)').replace('totalEmissiveRadiance *= uBakeLamp;', isNight ? 'totalEmissiveRadiance *= uBakeLamp;' : 'totalEmissiveRadiance *= uBakeLamp * uBay[int(clamp(floor((vCoach.x - uWinA.x) / uWinA.y + 0.5), 0.0, uWinB.w - 1.0))];').replace('#include <lights_fragment_end>', `${CALM}\n#include <lights_fragment_end>`).replace('#include <aomap_fragment>', `${LIGHTS}\n#include <aomap_fragment>`);
   };
   if (src.name === PLAIN.name) { const lit = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { lit.call(m, s, r); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aTint; varying vec3 vTint;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTint = aTint;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTint;').replace('#include <map_fragment>', 'diffuseColor.rgb = vTint;'); }; }
   m.customProgramCacheKey = () => `${key}|coach|${baked}|${isNight}|${src.name === PLAIN.name}|${wear.length}`; return m;

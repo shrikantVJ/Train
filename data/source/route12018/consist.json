@@ -1,0 +1,134 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-5 or WAP-7",
+   "approx": true
+  },
+  {
+   "label": "PWR1",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "E1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "E2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C5",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C6",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C7",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C8",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C9",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C10",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C11",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C12",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "PWR2",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "shatabdi",
+ "source": "Order from etrain.info (engine, power car, E1, E2, C1 to C12, power car); ixigo lists the same seated coaches. Which end leads changes at Saharanpur. Wikipedia: LHB coaches. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 16,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://www.ixigo.com/trains/12018",
+  "https://etrain.info/train/12018/schedule",
+  "https://en.wikipedia.org/wiki/Dehradun_Shatabdi_Express"
+ ]
+}

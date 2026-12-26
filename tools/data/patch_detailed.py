@@ -7,10 +7,13 @@ import numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); F = f'{ROOT}/public/data/india.bin.gz'
 RENUMBER = {'16529': '11301', '16530': '11302'}  # https://en.wikipedia.org/wiki/Udyan_Express
 EXTEND = {'12002': ['HBJ'], '12015': ['DOZ']}  # to Rani Kamlapati since 1 September 2014 per https://en.wikipedia.org/wiki/Rani_Kamalapati%E2%80%93New_Delhi_Shatabdi_Express; Ajmer Shatabdi to Daurai since 2018 per https://en.wikipedia.org/wiki/New_Delhi%E2%80%93Daurai_(Ajmer)_Shatabdi_Express
-NEW = {'22436': 'vandebharat', '26401': 'vandebharat', '22439': 'vandebharat', '22301': 'vandebharat', '22227': 'vandebharat', '22119': 'tejas', '22223': 'vandebharat', '22226': 'vandebharat', '22101': 'superfast'}  # started after 2016; their stations come from data/source/route<no>, and stations and rails the pack lacks are added (grow)
+NEW = {'22436': 'vandebharat', '26401': 'vandebharat', '22439': 'vandebharat', '22301': 'vandebharat', '22227': 'vandebharat', '22119': 'tejas', '22223': 'vandebharat', '22226': 'vandebharat', '22101': 'superfast', '22120': 'tejas', **{t: 'vandebharat' for t in ('22435', '26402', '22224', '22225', '22228', '22302', '22440', '22229', '22230', '20607', '20608', '20901', '20902', '20633', '20634')}, '22221': 'rajdhani', '22222': 'rajdhani', '12049': 'superfast', '12050': 'superfast'}  # started after 2016; their stations come from data/source/route<no>, and stations and rails the pack lacks are added (grow)
 INSERT = {'58501': [('SUP', 'BDVR'), ('JDB', 'KMEZ')]}  # halts of today that the 2016 list lacks
 MOVED = {'58501': ['KRDL']}  # Kirandul stands 13 km too far north in the open data, https://en.wikipedia.org/wiki/Kirandul_railway_station
 DAYMASK = {'12951': 127}; ALIAS = {'DDCC': 'DDJA', 'SADP': 'NRPD', 'KLBG': 'GR'}
+def JOINED():
+    """trains put together from researched pieces (routes/parts.py) that have been built"""
+    t = [re.search(r'r(\w+)\.py', p)[1] for p in sorted(glob.glob(f'{ROOT}/tools/data/routes/r[0-9]*.py')) if re.search(r'^PARTS = ', open(p, encoding='utf-8').read(), re.M)]; return [q for q in t if os.path.exists(f'{ROOT}/public/data/route_{q}.json.gz')]
 def grow(H, X, D, points, move=()):
     """Adds the stations of one train that the pack does not know, and the rail between its stations where the pack has none (new lines such as Katra to Srinagar)."""
     ss0 = D['passing'][0]['s'] if D['passing'][0]['code'] == D['stops'][0]['code'] else next(q['s'] for q in D['passing'] if q['code'] == D['stops'][0]['code']); row = sorted((q['s'], q['code'], q['name']) for q in D['passing']); at = lambda s: points[min(len(points) - 1, max(0, round(s / 100)))]
@@ -47,12 +50,17 @@ def reshape(H, X, no, nm):
         if not os.path.exists(f): continue
         D = json.loads(gzip.open(f).read()); P = D['points']; w = {q['code']: P[3 * min(len(P) // 3 - 1, round(q['s'] / 100))] for q in D['passing']}; code = H['stCode'].split('|')
         if any(abs(X['stLat'][code.index(c)] / 1e5 - w[c]) > .005 for c in cs): grow(H, X, D, [(P[i], P[i + 1]) for i in range(0, len(P), 3)], cs)
-    fresh = [t for t in NEW if t not in no and os.path.exists(f'{ROOT}/data/source/route{t}/stations.json')]
+    fresh = [t for t in NEW if t not in no and os.path.exists(f'{ROOT}/data/source/route{t}/stations.json')]; code = H['stCode'].split('|'); first = np.concatenate([[0], np.cumsum(X['trN'].astype(int))]); misfit = []
+    for t in JOINED():  # a run that changed since 2016 (other ends, a halt the old list lacks): its whole list of stations is written again from the route
+        if t not in no: fresh += [] if t in fresh else [t]; continue
+        rows = [code[c] for c in X['sqSt'][first[no.index(t)]:first[no.index(t) + 1]]]; st = [ALIAS.get(q['code'], q['code']) if q['code'] not in rows else q['code'] for q in json.load(open(f'{ROOT}/data/source/route{t}/timetable.json'))]; k = [rows.index(c) if c in rows else -1 for c in st]
+        if -1 in k or k != sorted(k) or k[0] or k[-1] != len(rows) - 1: misfit.append(t)
+    fresh += misfit; print('station lists written again', misfit) if misfit else None
     if not fresh and not any(a in no for a in RENUMBER) and not any(X['sqSt'][int(X['trN'][:no.index(t) + 1].astype(int).sum()) - 1] != H['stCode'].split('|').index(c[-1]) for t, c in EXTEND.items() if t in no) and all(H['stCode'].split('|').index(c) in X['sqSt'][int(X['trN'][:no.index(t)].astype(int).sum()):int(X['trN'][:no.index(t) + 1].astype(int).sum())] for t, l in INSERT.items() if t in no for _, c in l): return
     for t in fresh:
         D = json.loads(gzip.open(f'{ROOT}/public/data/route_{t}.json.gz').read()); P = D['points']; known = H['stCode'].split('|')
         if any(q['code'] not in known for q in D['passing']): grow(H, X, D, [(P[i], P[i + 1]) for i in range(0, len(P), 3)])
-    code = H['stCode'].split('|'); first = np.concatenate([[0], np.cumsum(X['trN'].astype(int))]); L = []
+    code = H['stCode'].split('|'); first = np.concatenate([[0], np.cumsum(X['trN'].astype(int))]); L = []; gone = []
     for i, t in enumerate(no):
         r = slice(first[i], first[i + 1]); q = [list(X[k][r]) for k in ('sqSt', 'sqTrv', 'sqDw')]
         for a, c in INSERT.get(t, ()):
@@ -60,9 +68,12 @@ def reshape(H, X, no, nm):
         for c in EXTEND.get(t, ()):
             if code.index(c) not in q[0]: q[0].append(code.index(c)); q[1].append(1); q[2].append(0)
         L.append((RENUMBER.get(t, t), nm[i], {k: X[k][i] for k in ('trDep', 'trKm', 'trType', 'trDays', 'trFlag')}, q))
+    gone = [a for a in L if a[0] in fresh]; L = [a for a in L if a[0] not in fresh]
     for t in fresh:
         D = f'{ROOT}/data/source/route{t}/'; tt = json.load(open(D + 'timetable.json')); r = sorted([(q['kmTrack'], q['code']) for q in tt] + [(q['kmTrack'], q['code']) for q in json.load(open(D + 'stations.json'))['passing'] if q['code'] in code]); g = json.loads(gzip.open(f'{ROOT}/public/data/route_{t}.json.gz').read())['name']
-        L.append((t, g.replace('|', ' '), dict(trDep=tt[0]['dep'], trKm=round(tt[-1]['km']), trType=H['types'].index(NEW[t]), trDays=0, trFlag=0), [[code.index(c) for _, c in r], [0] + [1] * (len(r) - 1), [0] * len(r)]))
+        L.append((t, g.replace('|', ' '), dict(trDep=tt[0]['dep'], trKm=round(tt[-1]['km']), trType=H['types'].index(NEW.get(t, 'superfast')), trDays=0, trFlag=0), [[code.index(c) for _, c in r], [0] + [max(1, round(v[0] - u[0])) for u, v in zip(r, r[1:])], [0] * len(r)]))
+    kinds = {a[0]: a[2]['trType'] for a in gone}
+    for a in L: a[2]['trType'] = kinds.get(a[0], a[2]['trType'])
     L.sort(key=lambda a: a[0]); assert len({a[0] for a in L}) == len(L); H['trNo'] = '|'.join(a[0] for a in L); H['trName'] = '|'.join(a[1] for a in L); X['trN'] = np.array([len(a[3][0]) for a in L], X['trN'].dtype)
     for k in L[0][2]: X[k] = np.array([a[2][k] for a in L], X[k].dtype)
     for j, k in enumerate(('sqSt', 'sqTrv', 'sqDw')): X[k] = np.array([v for a in L for v in a[3][j]], X[k].dtype)

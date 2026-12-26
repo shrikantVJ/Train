@@ -16,7 +16,8 @@ export class DetailBudget {
   /** tris and calls of the last frame; dt in seconds; strained: frames are late although the picture is already at its smallest, or the processor is the limit. Returns true when the scale moved. */
   frame(tris: number, calls: number, dt: number, strained = false): boolean {
     this.share = strained ? Math.max(0.5, this.share - dt * 0.12) : Math.min(1, this.share + dt * 0.01);
-    const l = LIMIT[this.base.tier], t = tris / l.tris / this.share, c = calls / l.calls, load = Math.max(t, c), low = t > 0.96 ? FLOOR : 0.6; // shorter distances save few draw calls, so for calls alone we stop early this.wait -= dt; if (this.wait > 0) return false;
+    const l = LIMIT[this.base.tier], t = tris / l.tris / this.share, c = calls / l.calls, load = Math.max(t, c), low = t > 0.96 ? FLOOR : 0.6; // shorter distances save few draw calls, so for calls alone we stop early
+    this.wait -= dt; if (this.wait > 0) return false;
     // Systems need a moment to act on a new distance, so look again after a short rest instead of overshooting.
     if (load > 0.96 && this.scale > low) { this.calm = 0; this.wait = load > 1.15 ? 0.15 : 0.35; this.scale = Math.max(low, this.scale * Math.max(0.72, GOAL / load)); return true; }
     if (load < 0.85 && this.scale < 1) { this.calm += dt; if (this.calm > 1.5) { this.scale = Math.min(1, this.scale * (1 + 0.03 * Math.min(1, 0.15 + (0.85 - load) * 6))); this.wait = 0.25; return true; } } else this.calm = Math.max(0, this.calm - dt);

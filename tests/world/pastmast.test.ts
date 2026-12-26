@@ -1,0 +1,2 @@
+import { expect, it } from 'vitest'; import { shortOfMast } from '../../src/app/cameras/lineside';
+it('no mast crosses the picture taken beside the line', () => { for (let d = -7.6; d <= 12.5; d += 0.1) { if (d > -4.9 && d < 10.2) continue; const side = d < 0 ? -d - 3.1 : d - 8.4; for (const more of [0, 3]) { const a = shortOfMast(d) + more; expect((Math.atan2(a, side) * 180) / Math.PI).toBeGreaterThan(75); expect(54 - a).toBeGreaterThan(26); } } });

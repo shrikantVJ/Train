@@ -5,13 +5,14 @@
  * Exact yard plans are not public: loop count and turnout positions are artistic.
  */
 import { stopS } from '../../core/stations';
+import { trainLength } from '../../sim/stops';
 import type { RouteData, RouteFeature, StationLayout } from '../../core/contracts';
 import { clamp, smooth } from '../../core/rng';
 
 export const G = { gauge: 1.676, railD: 0.874, line: 5.3, edge: 1.68, sleeper: 0.6, mast: 54, mastD: 3.1, contact: 5.6, catenary: 7.0, bedTop: -0.2, formation: -0.75 };
 export interface Track { id: number; s0: number; s1: number; d(s: number): number; /** length of the turnout curve at each end, 0 for main lines */ lead: number; dMain: number; /** offset of the line it leaves */ dFrom: number }
 export interface PlatformStrip { code: string; s0: number; s1: number; /** track-side edges; null = no face on that side */ left: number | null; right: number | null; dMin: number; dMax: number; /** first face number */ no: number }
-/** stop: index in route.stops, -1 for stations we run through */
+/** stop: index in route.stops, -1 for stations we run through. s: where our train's nose stops, or the middle of a station we run through */
 export interface StationSpan { code: string; name: string; s: number; s0: number; s1: number; layout: StationLayout; stop: number; tracks: Track[]; platforms: PlatformStrip[] }
 
 const PLAT_W = 10, W = 2 * G.edge + PLAT_W; // 13.36, track to track across an island platform
@@ -37,7 +38,7 @@ const spans = new WeakMap<RouteData, StationSpan[]>(), tracks = new WeakMap<Rout
 const lenOf = (route: RouteData) => (route.points.length / 3 - 1) * route.step;
 export function stationSpans(route: RouteData): StationSpan[] {
   let r = spans.get(route); if (r) return r; r = []; const len = lenOf(route);
-  route.stops.forEach((q, i) => r!.push(spanOf(route, q.code, q.name, clamp(stopS(route, q), 0, len), i)));
+  /* the train stands with its middle at the station, so its nose is half a train further on, exactly as in src/sim/stops.ts */ const half = trainLength(route) / 2; route.stops.forEach((q, i) => r!.push(spanOf(route, q.code, q.name, clamp(stopS(route, q) + half, 0, len), i)));
   for (const p of route.passing) if (!r.some((q) => q.code === p.code || Math.abs(q.s - p.s) < 900)) r.push(spanOf(route, p.code, p.name, p.s, -1)); r.sort((a, b) => a.s - b.s); spans.set(route, r); return r;
 }
 /** Opposite line: 5.3 m to the right, swinging out to 13.36 m where our platform stands between the two (layout.ourSide = +1). */

@@ -13,7 +13,7 @@ export const LHB = { pitch: 24, half: 11.77, side: 1.62, floor: 1.303, bay0: -8.
 export const bodyHalf = (ctx: Ctx, i: number) => { const c = ctx.route.consist.coaches[i]; return c ? dimsOf(c).length / 2 : 12; };
 /** Middle of the vestibule door and the driver's eye differ by make. */
 export const doorXOf = (c?: Coach) => (c?.asset.startsWith('icf_') ? 9.97 : LHB.doorX);
-export const cabOf = (c?: Coach) => (c?.asset.startsWith('emu_') ? { x: 9.05, y: 2.62 } : c?.asset === 'wdp4d' ? { x: LOCO.cabX, y: 3.1 } : { x: LOCO.cabX, y: LOCO.eyeY });
+export const cabOf = (c?: Coach) => (c?.asset.startsWith('emu_') ? { x: 9.45, y: 2.62 } : c?.asset === 'wap5' ? { x: 6.75, y: LOCO.eyeY } : c?.asset === 'wdp4d' ? { x: 8.28, y: 3.06 } : { x: LOCO.cabX, y: LOCO.eyeY });
 export const LOCO = { pitch: 20.562, cabX: 7.95, eyeY: 2.78, seatZ: 0.52 };
 /** Coupler to coupler: LHB 24.0 m, ICF 22.3 m, suburban 21.3 m, engines their own. */
 const len = (c: Coach) => dimsOf(c).length;

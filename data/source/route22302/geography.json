@@ -1,0 +1,2851 @@
+[
+ {
+  "type": "landmark",
+  "lat": 26.7094,
+  "lon": 88.43859,
+  "nearStation": "NJP",
+  "kmFromOrigin": 0.0,
+  "kmTrack": 0.0,
+  "lengthM": 3500,
+  "side": 1,
+  "offsetM": 3000,
+  "name": "Siliguri towers",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Siliguri"
+ },
+ {
+  "type": "landmark",
+  "lat": 26.68397,
+  "lon": 88.44214,
+  "nearStation": "NJP",
+  "kmFromOrigin": 0.0,
+  "kmTrack": 0.0,
+  "lengthM": 500,
+  "side": 1,
+  "offsetM": 150,
+  "name": "Narrow gauge yard for Darjeeling",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/New_Jalpaiguri_Junction_railway_station"
+ },
+ {
+  "type": "junction",
+  "lat": 26.68263,
+  "lon": 88.44232,
+  "nearStation": "NJP",
+  "kmFromOrigin": 0.0,
+  "kmTrack": 0.0,
+  "lengthM": 1500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "New Jalpaiguri junction",
+  "params": {
+   "branches": "Siliguri, Haldibari"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 26.68262,
+  "lon": 88.44222,
+  "nearStation": "NJP",
+  "kmFromOrigin": 0.01,
+  "kmTrack": 0.01,
+  "lengthM": 8816,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Siliguri",
+  "params": {
+   "pop": 513264,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Siliguri"
+ },
+ {
+  "type": "hill",
+  "lat": 26.86833,
+  "lon": 88.40095,
+  "nearStation": "NJP",
+  "kmFromOrigin": 1.47,
+  "kmTrack": 1.46,
+  "lengthM": 22000,
+  "side": 1,
+  "offsetM": 21000,
+  "name": "Darjeeling hills beyond Siliguri",
+  "params": {
+   "height": 1300,
+   "radius": 7600,
+   "rock": "gneiss"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "river",
+  "lat": 26.67862,
+  "lon": 88.40655,
+  "nearStation": "NJP",
+  "kmFromOrigin": 3.68,
+  "kmTrack": 3.65,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Balasan and Mahananda",
+  "params": {
+   "dry": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 26.67862,
+  "lon": 88.40655,
+  "nearStation": "NJP",
+  "kmFromOrigin": 3.68,
+  "kmTrack": 3.65,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Balasan and Mahananda bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Balasan and Mahananda",
+   "spanM": 30.5,
+   "spans": 8,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 26.66148,
+  "lon": 88.36963,
+  "nearStation": "RNI",
+  "kmFromOrigin": 7.94,
+  "kmTrack": 7.88,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 27 crossing",
+  "params": {
+   "ref": "NH 27",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 26.60883,
+  "lon": 88.34274,
+  "nearStation": "NJB",
+  "kmFromOrigin": 14.52,
+  "kmTrack": 14.4,
+  "lengthM": 3500,
+  "side": 1,
+  "offsetM": 300,
+  "name": "Tea gardens near Rangapani",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 26.58697,
+  "lon": 88.33787,
+  "nearStation": "NJB",
+  "kmFromOrigin": 16.99,
+  "kmTrack": 16.86,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Highway crossing",
+  "params": {
+   "ref": "Highway",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 26.45123,
+  "lon": 88.29137,
+  "nearStation": "TMH",
+  "kmFromOrigin": 33.81,
+  "kmTrack": 33.54,
+  "lengthM": 5000,
+  "side": -1,
+  "offsetM": 250,
+  "name": "Tea gardens near Tin Mile Hat",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 26.42498,
+  "lon": 88.2695,
+  "nearStation": "TMH",
+  "kmFromOrigin": 37.52,
+  "kmTrack": 37.22,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 27 crossing",
+  "params": {
+   "ref": "NH 27",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 26.38648,
+  "lon": 88.24388,
+  "nearStation": "MXJ",
+  "kmFromOrigin": 42.69,
+  "kmTrack": 42.35,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Mangurjan",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "junction",
+  "lat": 26.26869,
+  "lon": 88.18505,
+  "nearStation": "AUB",
+  "kmFromOrigin": 57.15,
+  "kmTrack": 56.7,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Aluabari Road junction",
+  "params": {
+   "branches": "Siliguri"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 26.26863,
+  "lon": 88.18502,
+  "nearStation": "AUB",
+  "kmFromOrigin": 57.16,
+  "kmTrack": 56.71,
+  "lengthM": 3357,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Islampur",
+  "params": {
+   "pop": 54340,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "river",
+  "lat": 26.17066,
+  "lon": 88.07328,
+  "nearStation": "GIL",
+  "kmFromOrigin": 73.03,
+  "kmTrack": 72.45,
+  "lengthM": 100,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Donk",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 26.17066,
+  "lon": 88.07328,
+  "nearStation": "GIL",
+  "kmFromOrigin": 73.03,
+  "kmTrack": 72.45,
+  "lengthM": 100,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Donk bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 6,
+   "river": "Donk",
+   "spanM": 18.3,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 26.12071,
+  "lon": 87.98235,
+  "nearStation": "PJP",
+  "kmFromOrigin": 83.77,
+  "kmTrack": 83.1,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Panjipara",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "town",
+  "lat": 26.09792,
+  "lon": 87.94947,
+  "nearStation": "KNE",
+  "kmFromOrigin": 87.97,
+  "kmTrack": 87.27,
+  "lengthM": 4470,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kishanganj",
+  "params": {
+   "pop": 105782,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "landmark",
+  "lat": 26.09381,
+  "lon": 87.95153,
+  "nearStation": "KNE",
+  "kmFromOrigin": 88.0,
+  "kmTrack": 87.3,
+  "lengthM": 40,
+  "side": -1,
+  "offsetM": 500,
+  "name": "Mosque at Kishanganj",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village mosque, artistic"
+ },
+ {
+  "type": "road",
+  "lat": 26.09058,
+  "lon": 87.93651,
+  "nearStation": "KNE",
+  "kmFromOrigin": 89.56,
+  "kmTrack": 88.81,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 27 crossing",
+  "params": {
+   "ref": "NH 27",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 26.07847,
+  "lon": 87.92509,
+  "nearStation": "KNE",
+  "kmFromOrigin": 91.39,
+  "kmTrack": 90.58,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ramzan",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 26.07847,
+  "lon": 87.92509,
+  "nearStation": "KNE",
+  "kmFromOrigin": 91.39,
+  "kmTrack": 90.58,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ramzan bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 5,
+   "river": "Ramzan",
+   "spanM": 18.3,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "lake",
+  "lat": 25.90321,
+  "lon": 87.84937,
+  "nearStation": "SJKL",
+  "kmFromOrigin": 113.76,
+  "kmTrack": 112.25,
+  "lengthM": 1000,
+  "side": -1,
+  "offsetM": 700,
+  "name": "Old river bend near Dalkolha",
+  "params": {
+   "areaHa": 35
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 25.87942,
+  "lon": 87.83877,
+  "nearStation": "DLK",
+  "kmFromOrigin": 116.68,
+  "kmTrack": 115.07,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 12 crossing",
+  "params": {
+   "ref": "NH 12",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "town",
+  "lat": 25.87326,
+  "lon": 87.83909,
+  "nearStation": "DLK",
+  "kmFromOrigin": 117.39,
+  "kmTrack": 115.76,
+  "lengthM": 2843,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Dalkhola",
+  "params": {
+   "pop": 36930,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 25.79275,
+  "lon": 87.84356,
+  "nearStation": "TETA",
+  "kmFromOrigin": 126.67,
+  "kmTrack": 124.75,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Telta",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 25.74826,
+  "lon": 87.86779,
+  "nearStation": "SUD",
+  "kmFromOrigin": 132.38,
+  "kmTrack": 130.28,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sudhani",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 25.74826,
+  "lon": 87.86779,
+  "nearStation": "SUD",
+  "kmFromOrigin": 132.38,
+  "kmTrack": 130.28,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sudhani bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 6,
+   "river": "Sudhani",
+   "spanM": 18.3,
+   "spans": 6,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 25.65408,
+  "lon": 87.92027,
+  "nearStation": "BOE",
+  "kmFromOrigin": 145.0,
+  "kmTrack": 142.5,
+  "lengthM": 40,
+  "side": 1,
+  "offsetM": 400,
+  "name": "Mosque at Barsoi",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village mosque, artistic"
+ },
+ {
+  "type": "junction",
+  "lat": 25.65743,
+  "lon": 87.92172,
+  "nearStation": "BOE",
+  "kmFromOrigin": 145.0,
+  "kmTrack": 142.5,
+  "lengthM": 900,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Barsoi junction",
+  "params": {
+   "branches": "Katihar, Radhikapur"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 25.65736,
+  "lon": 87.9219,
+  "nearStation": "BOE",
+  "kmFromOrigin": 145.02,
+  "kmTrack": 142.52,
+  "lengthM": 1930,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Barsoi",
+  "params": {
+   "pop": 15000,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 25.52331,
+  "lon": 87.83978,
+  "nearStation": "KMPH",
+  "kmFromOrigin": 163.32,
+  "kmTrack": 161.8,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Azamnagar Road",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 25.46224,
+  "lon": 87.81592,
+  "nearStation": "KWE",
+  "kmFromOrigin": 170.16,
+  "kmTrack": 169.0,
+  "lengthM": 330,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Fulahar arm",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 25.46224,
+  "lon": 87.81592,
+  "nearStation": "KWE",
+  "kmFromOrigin": 170.16,
+  "kmTrack": 169.0,
+  "lengthM": 330,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Fulahar arm bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Fulahar arm",
+   "spanM": 30.5,
+   "spans": 11,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 25.43349,
+  "lon": 87.80443,
+  "nearStation": "KDPR",
+  "kmFromOrigin": 173.38,
+  "kmTrack": 172.4,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kumedpur junction",
+  "params": {
+   "branches": "Katihar"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "road",
+  "lat": 25.4121,
+  "lon": 87.85247,
+  "nearStation": "HCR",
+  "kmFromOrigin": 178.73,
+  "kmTrack": 178.03,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 31 crossing",
+  "params": {
+   "ref": "NH 31",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 25.40335,
+  "lon": 87.86437,
+  "nearStation": "HCR",
+  "kmFromOrigin": 180.31,
+  "kmTrack": 179.7,
+  "lengthM": 40,
+  "side": 1,
+  "offsetM": 350,
+  "name": "Mosque at Harischandrapur",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village mosque, artistic"
+ },
+ {
+  "type": "landmark",
+  "lat": 25.27441,
+  "lon": 88.00681,
+  "nearStation": "SM",
+  "kmFromOrigin": 199.87,
+  "kmTrack": 200.3,
+  "lengthM": 30,
+  "side": 1,
+  "offsetM": 350,
+  "name": "Village temple near Samsi",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "temple_mh",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village shrine, artistic"
+ },
+ {
+  "type": "town",
+  "lat": 25.27694,
+  "lon": 88.00892,
+  "nearStation": "SM",
+  "kmFromOrigin": 199.9,
+  "kmTrack": 200.34,
+  "lengthM": 1753,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Samsi",
+  "params": {
+   "pop": 12000,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 25.26738,
+  "lon": 88.02651,
+  "nearStation": "SM",
+  "kmFromOrigin": 201.86,
+  "kmTrack": 202.4,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Samsi",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 25.1824,
+  "lon": 88.08668,
+  "nearStation": "MBC",
+  "kmFromOrigin": 212.72,
+  "kmTrack": 213.84,
+  "lengthM": 210,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Mahananda",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 25.1824,
+  "lon": 88.08668,
+  "nearStation": "MBC",
+  "kmFromOrigin": 212.72,
+  "kmTrack": 213.84,
+  "lengthM": 210,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Mahananda bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Mahananda",
+   "spanM": 30.5,
+   "spans": 7,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 25.16848,
+  "lon": 88.09858,
+  "nearStation": "EKI",
+  "kmFromOrigin": 214.58,
+  "kmTrack": 215.8,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Eklakhi junction",
+  "params": {
+   "branches": "Balurghat"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "lake",
+  "lat": 25.14626,
+  "lon": 88.10412,
+  "nearStation": "EKI",
+  "kmFromOrigin": 217.09,
+  "kmTrack": 218.44,
+  "lengthM": 1200,
+  "side": 1,
+  "offsetM": 800,
+  "name": "Adina wetland",
+  "params": {
+   "areaHa": 50
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 25.12024,
+  "lon": 88.14487,
+  "nearStation": "ADF",
+  "kmFromOrigin": 220.85,
+  "kmTrack": 222.4,
+  "lengthM": 150,
+  "side": -1,
+  "offsetM": 2300,
+  "name": "Adina mosque",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "note": "stand-in for a vast ruin"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 25.0837,
+  "lon": 88.13335,
+  "nearStation": "ADF",
+  "kmFromOrigin": 224.22,
+  "kmTrack": 225.95,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Tangon",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 25.0837,
+  "lon": 88.13335,
+  "nearStation": "ADF",
+  "kmFromOrigin": 224.22,
+  "kmTrack": 225.95,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Tangon bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 6,
+   "river": "Tangon",
+   "spanM": 18.3,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "town",
+  "lat": 25.05358,
+  "lon": 88.14357,
+  "nearStation": "OMLF",
+  "kmFromOrigin": 227.54,
+  "kmTrack": 229.45,
+  "lengthM": 4048,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Old Malda",
+  "params": {
+   "pop": 84012,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "junction",
+  "lat": 25.05318,
+  "lon": 88.14371,
+  "nearStation": "OMLF",
+  "kmFromOrigin": 227.59,
+  "kmTrack": 229.5,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Old Malda junction",
+  "params": {
+   "branches": "Singhabad"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "river",
+  "lat": 25.03713,
+  "lon": 88.13394,
+  "nearStation": "OMLF",
+  "kmFromOrigin": 230.02,
+  "kmTrack": 232.06,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Mahananda at Malda",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 25.03713,
+  "lon": 88.13394,
+  "nearStation": "OMLF",
+  "kmFromOrigin": 230.02,
+  "kmTrack": 232.06,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Mahananda at Malda bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Mahananda at Malda",
+   "spanM": 45.7,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 25.01551,
+  "lon": 88.13066,
+  "nearStation": "MLDT",
+  "kmFromOrigin": 233.0,
+  "kmTrack": 235.2,
+  "lengthM": 1200,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Malda yard",
+  "params": {
+   "branches": "none"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 25.01547,
+  "lon": 88.13067,
+  "nearStation": "MLDT",
+  "kmFromOrigin": 233.0,
+  "kmTrack": 235.2,
+  "lengthM": 6077,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Malda",
+  "params": {
+   "pop": 216083,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/English_Bazar"
+ },
+ {
+  "type": "road",
+  "lat": 25.00369,
+  "lon": 88.13476,
+  "nearStation": "MLDT",
+  "kmFromOrigin": 234.36,
+  "kmTrack": 236.58,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 131A crossing",
+  "params": {
+   "ref": "NH 131A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.94665,
+  "lon": 88.11337,
+  "nearStation": "GZM",
+  "kmFromOrigin": 241.18,
+  "kmTrack": 243.5,
+  "lengthM": 6000,
+  "side": -1,
+  "offsetM": 300,
+  "name": "Mango orchards of Malda",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/English_Bazar"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.87433,
+  "lon": 88.11757,
+  "nearStation": "GZM",
+  "kmFromOrigin": 244.04,
+  "kmTrack": 246.4,
+  "lengthM": 2500,
+  "side": -1,
+  "offsetM": 6500,
+  "name": "Ruins of Gour",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/English_Bazar"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 24.90866,
+  "lon": 88.05838,
+  "nearStation": "JMQ",
+  "kmFromOrigin": 248.18,
+  "kmTrack": 250.6,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Khaltipur",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 24.89663,
+  "lon": 88.04433,
+  "nearStation": "JMQ",
+  "kmFromOrigin": 250.11,
+  "kmTrack": 252.55,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bhagirathi arm, Malda",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.89663,
+  "lon": 88.04433,
+  "nearStation": "JMQ",
+  "kmFromOrigin": 250.11,
+  "kmTrack": 252.55,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bhagirathi arm, Malda bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 5,
+   "river": "Bhagirathi arm, Malda",
+   "spanM": 18.3,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "embankment",
+  "lat": 24.83971,
+  "lon": 87.97808,
+  "nearStation": "CMX",
+  "kmFromOrigin": 259.25,
+  "kmTrack": 261.82,
+  "lengthM": 1500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bank over the Ganga lowland",
+  "params": {
+   "height": 6
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.81908,
+  "lon": 87.96589,
+  "nearStation": "CMX",
+  "kmFromOrigin": 261.79,
+  "kmTrack": 264.4,
+  "lengthM": 40,
+  "side": -1,
+  "offsetM": 350,
+  "name": "Mosque at Chamagram",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village mosque, artistic"
+ },
+ {
+  "type": "river",
+  "lat": 24.80463,
+  "lon": 87.93299,
+  "nearStation": "NFK",
+  "kmFromOrigin": 265.4,
+  "kmTrack": 268.07,
+  "lengthM": 2304,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ganga at Farakka Barrage",
+  "params": {},
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Farakka_Barrage (barrage 2,304 m long with 109 gates, rail and road over it); span count follows the gates"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.80463,
+  "lon": 87.93299,
+  "nearStation": "NFK",
+  "kmFromOrigin": 265.4,
+  "kmTrack": 268.07,
+  "lengthM": 2304,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ganga at Farakka Barrage bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Ganga at Farakka Barrage",
+   "spanM": 20.9,
+   "spans": 110,
+   "node": "plate_girder_span"
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Farakka_Barrage (barrage 2,304 m long with 109 gates, rail and road over it); span count follows the gates"
+ },
+ {
+  "type": "town",
+  "lat": 24.79372,
+  "lon": 87.9154,
+  "nearStation": "NFK",
+  "kmFromOrigin": 267.67,
+  "kmTrack": 270.37,
+  "lengthM": 2184,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Farakka",
+  "params": {
+   "pop": 20000,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "junction",
+  "lat": 24.79344,
+  "lon": 87.91532,
+  "nearStation": "NFK",
+  "kmFromOrigin": 267.7,
+  "kmTrack": 270.4,
+  "lengthM": 900,
+  "side": 0,
+  "offsetM": 0,
+  "name": "New Farakka junction",
+  "params": {
+   "branches": "Azimganj"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.76932,
+  "lon": 87.92554,
+  "nearStation": "NFK",
+  "kmFromOrigin": 268.65,
+  "kmTrack": 271.36,
+  "lengthM": 1500,
+  "side": -1,
+  "offsetM": 2300,
+  "name": "NTPC Farakka",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "thermal_plant"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 24.78478,
+  "lon": 87.90535,
+  "nearStation": "NFK",
+  "kmFromOrigin": 269.3,
+  "kmTrack": 272.02,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 33 crossing",
+  "params": {
+   "ref": "NH 33",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 24.78452,
+  "lon": 87.90235,
+  "nearStation": "NFK",
+  "kmFromOrigin": 269.6,
+  "kmTrack": 272.32,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Feeder Canal of Farakka",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.78452,
+  "lon": 87.90235,
+  "nearStation": "NFK",
+  "kmFromOrigin": 269.6,
+  "kmTrack": 272.32,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Feeder Canal of Farakka bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Feeder Canal of Farakka",
+   "spanM": 30.5,
+   "spans": 6,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 24.78728,
+  "lon": 87.80741,
+  "nearStation": "GMAN",
+  "kmFromOrigin": 286.02,
+  "kmTrack": 288.98,
+  "lengthM": 130,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gumani",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.78728,
+  "lon": 87.80741,
+  "nearStation": "GMAN",
+  "kmFromOrigin": 286.02,
+  "kmTrack": 288.98,
+  "lengthM": 130,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gumani bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Gumani",
+   "spanM": 18.3,
+   "spans": 7,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 24.74892,
+  "lon": 87.74295,
+  "nearStation": "GMAN",
+  "kmFromOrigin": 288.06,
+  "kmTrack": 291.05,
+  "lengthM": 12000,
+  "side": 1,
+  "offsetM": 7500,
+  "name": "Rajmahal hills, north end",
+  "params": {
+   "height": 260,
+   "radius": 3600,
+   "rock": "basalt"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 24.65789,
+  "lon": 87.84751,
+  "nearStation": "TBB",
+  "kmFromOrigin": 300.83,
+  "kmTrack": 304.0,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Tilbhita",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "town",
+  "lat": 24.63883,
+  "lon": 87.85553,
+  "nearStation": "PKR",
+  "kmFromOrigin": 303.07,
+  "kmTrack": 306.27,
+  "lengthM": 3120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Pakur",
+  "params": {
+   "pop": 45840,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.63395,
+  "lon": 87.8417,
+  "nearStation": "PKR",
+  "kmFromOrigin": 303.1,
+  "kmTrack": 306.3,
+  "lengthM": 2500,
+  "side": 1,
+  "offsetM": 1500,
+  "name": "Quarries of Pakur",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 24.635,
+  "lon": 87.85682,
+  "nearStation": "PKR",
+  "kmFromOrigin": 303.51,
+  "kmTrack": 306.72,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 133A crossing",
+  "params": {
+   "ref": "NH 133A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 24.5597,
+  "lon": 87.7913,
+  "nearStation": "NGF",
+  "kmFromOrigin": 308.37,
+  "kmTrack": 311.65,
+  "lengthM": 12000,
+  "side": 1,
+  "offsetM": 8500,
+  "name": "Rajmahal hills",
+  "params": {
+   "height": 230,
+   "radius": 3800,
+   "rock": "basalt"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "river",
+  "lat": 24.50384,
+  "lon": 87.86213,
+  "nearStation": "BSBR",
+  "kmFromOrigin": 318.18,
+  "kmTrack": 321.6,
+  "lengthM": 170,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Banshloi",
+  "params": {
+   "dry": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.50384,
+  "lon": 87.86213,
+  "nearStation": "BSBR",
+  "kmFromOrigin": 318.18,
+  "kmTrack": 321.6,
+  "lengthM": 170,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Banshloi bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Banshloi",
+   "spanM": 18.3,
+   "spans": 9,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.44173,
+  "lon": 87.86217,
+  "nearStation": "MRR",
+  "kmFromOrigin": 324.99,
+  "kmTrack": 328.5,
+  "lengthM": 40,
+  "side": -1,
+  "offsetM": 350,
+  "name": "Mosque at Murarai",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village mosque, artistic"
+ },
+ {
+  "type": "river",
+  "lat": 24.40782,
+  "lon": 87.8539,
+  "nearStation": "MRR",
+  "kmFromOrigin": 328.78,
+  "kmTrack": 332.35,
+  "lengthM": 70,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Pagla",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.40782,
+  "lon": 87.8539,
+  "nearStation": "MRR",
+  "kmFromOrigin": 328.78,
+  "kmTrack": 332.35,
+  "lengthM": 70,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Pagla bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 6,
+   "river": "Pagla",
+   "spanM": 18.3,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 24.33465,
+  "lon": 87.84383,
+  "nearStation": "CTR",
+  "kmFromOrigin": 336.87,
+  "kmTrack": 340.55,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Chatra",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.30127,
+  "lon": 87.78964,
+  "nearStation": "NHT",
+  "kmFromOrigin": 341.15,
+  "kmTrack": 344.9,
+  "lengthM": 1500,
+  "side": 1,
+  "offsetM": 5000,
+  "name": "Stone crushers, Rampurhat side",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 24.29582,
+  "lon": 87.83861,
+  "nearStation": "NHT",
+  "kmFromOrigin": 341.15,
+  "kmTrack": 344.9,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Nalhati junction",
+  "params": {
+   "branches": "Azimganj"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 24.29576,
+  "lon": 87.8386,
+  "nearStation": "NHT",
+  "kmFromOrigin": 341.16,
+  "kmTrack": 344.91,
+  "lengthM": 2990,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Nalhati",
+  "params": {
+   "pop": 41534,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "river",
+  "lat": 24.24252,
+  "lon": 87.81723,
+  "nearStation": "SDLE",
+  "kmFromOrigin": 347.41,
+  "kmTrack": 351.25,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Brahmani of Birbhum",
+  "params": {
+   "dry": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.24252,
+  "lon": 87.81723,
+  "nearStation": "SDLE",
+  "kmFromOrigin": 347.41,
+  "kmTrack": 351.25,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Brahmani of Birbhum bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Brahmani of Birbhum",
+   "spanM": 18.3,
+   "spans": 8,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 24.1803,
+  "lon": 87.78269,
+  "nearStation": "RPH",
+  "kmFromOrigin": 355.06,
+  "kmTrack": 359.0,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Rampurhat junction",
+  "params": {
+   "branches": "Dumka"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 24.1802,
+  "lon": 87.78263,
+  "nearStation": "RPH",
+  "kmFromOrigin": 355.07,
+  "kmTrack": 359.01,
+  "lengthM": 3448,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Rampurhat",
+  "params": {
+   "pop": 57833,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 24.17446,
+  "lon": 87.77935,
+  "nearStation": "RPH",
+  "kmFromOrigin": 355.78,
+  "kmTrack": 359.73,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 114A crossing",
+  "params": {
+   "ref": "NH 114A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "road",
+  "lat": 24.15874,
+  "lon": 87.77056,
+  "nearStation": "RPH",
+  "kmFromOrigin": 357.71,
+  "kmTrack": 361.69,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Highway crossing",
+  "params": {
+   "ref": "Highway",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.10412,
+  "lon": 87.80089,
+  "nearStation": "TPF",
+  "kmFromOrigin": 361.76,
+  "kmTrack": 365.8,
+  "lengthM": 60,
+  "side": -1,
+  "offsetM": 5500,
+  "name": "Tarapith temple",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "temple_mh"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 24.11439,
+  "lon": 87.7459,
+  "nearStation": "TPF",
+  "kmFromOrigin": 363.17,
+  "kmTrack": 367.23,
+  "lengthM": 140,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Dwarka",
+  "params": {
+   "dry": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 24.11439,
+  "lon": 87.7459,
+  "nearStation": "TPF",
+  "kmFromOrigin": 363.17,
+  "kmTrack": 367.23,
+  "lengthM": 140,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Dwarka bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Dwarka",
+   "spanM": 18.3,
+   "spans": 8,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 24.07873,
+  "lon": 87.72968,
+  "nearStation": "MLV",
+  "kmFromOrigin": 367.38,
+  "kmTrack": 371.5,
+  "lengthM": 30,
+  "side": -1,
+  "offsetM": 350,
+  "name": "Village temple near Mallarpur",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "temple_mh",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village shrine, artistic"
+ },
+ {
+  "type": "road",
+  "lat": 24.07167,
+  "lon": 87.72205,
+  "nearStation": "MLV",
+  "kmFromOrigin": 368.42,
+  "kmTrack": 372.56,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 14 crossing",
+  "params": {
+   "ref": "NH 14",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 24.04686,
+  "lon": 87.70828,
+  "nearStation": "MLV",
+  "kmFromOrigin": 371.47,
+  "kmTrack": 375.65,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Gadadharpur",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 23.97197,
+  "lon": 87.67851,
+  "nearStation": "SNT",
+  "kmFromOrigin": 380.24,
+  "kmTrack": 384.55,
+  "lengthM": 420,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Mayurakshi",
+  "params": {
+   "dry": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.97197,
+  "lon": 87.67851,
+  "nearStation": "SNT",
+  "kmFromOrigin": 380.24,
+  "kmTrack": 384.55,
+  "lengthM": 420,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Mayurakshi bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Mayurakshi",
+   "spanM": 30.5,
+   "spans": 14,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 23.95741,
+  "lon": 87.68028,
+  "nearStation": "SNT",
+  "kmFromOrigin": 381.85,
+  "kmTrack": 386.18,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 114 crossing",
+  "params": {
+   "ref": "NH 114",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 23.94914,
+  "lon": 87.68123,
+  "nearStation": "SNT",
+  "kmFromOrigin": 382.76,
+  "kmTrack": 387.1,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sainthia junction",
+  "params": {
+   "branches": "Andal"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 23.94891,
+  "lon": 87.68124,
+  "nearStation": "SNT",
+  "kmFromOrigin": 382.79,
+  "kmTrack": 387.13,
+  "lengthM": 3083,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sainthia",
+  "params": {
+   "pop": 44601,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 23.94867,
+  "lon": 87.68125,
+  "nearStation": "SNT",
+  "kmFromOrigin": 382.81,
+  "kmTrack": 387.15,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 114 crossing",
+  "params": {
+   "ref": "NH 114",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 23.83231,
+  "lon": 87.69289,
+  "nearStation": "AMP",
+  "kmFromOrigin": 395.77,
+  "kmTrack": 400.3,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ahmadpur junction",
+  "params": {
+   "branches": "Katwa"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 23.81761,
+  "lon": 87.69169,
+  "nearStation": "AMP",
+  "kmFromOrigin": 397.39,
+  "kmTrack": 401.94,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Kopai",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 23.79556,
+  "lon": 87.68975,
+  "nearStation": "AMP",
+  "kmFromOrigin": 399.82,
+  "kmTrack": 404.4,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bakreshwar",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.79556,
+  "lon": 87.68975,
+  "nearStation": "AMP",
+  "kmFromOrigin": 399.82,
+  "kmTrack": 404.4,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bakreshwar bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 6,
+   "river": "Bakreshwar",
+   "spanM": 18.3,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 23.73284,
+  "lon": 87.6905,
+  "nearStation": "KPLE",
+  "kmFromOrigin": 406.7,
+  "kmTrack": 411.38,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kopai",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.73284,
+  "lon": 87.6905,
+  "nearStation": "KPLE",
+  "kmFromOrigin": 406.7,
+  "kmTrack": 411.38,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kopai bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Kopai",
+   "spanM": 18.3,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 23.66188,
+  "lon": 87.69835,
+  "nearStation": "BHP",
+  "kmFromOrigin": 414.52,
+  "kmTrack": 419.31,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 114 crossing",
+  "params": {
+   "ref": "NH 114",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 23.65493,
+  "lon": 87.67354,
+  "nearStation": "BHP",
+  "kmFromOrigin": 415.0,
+  "kmTrack": 419.8,
+  "lengthM": 900,
+  "side": 1,
+  "offsetM": 2600,
+  "name": "Santiniketan and Visva-Bharati",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Santiniketan"
+ },
+ {
+  "type": "landmark",
+  "lat": 23.65845,
+  "lon": 87.70769,
+  "nearStation": "BHP",
+  "kmFromOrigin": 415.0,
+  "kmTrack": 419.8,
+  "lengthM": 300,
+  "side": -1,
+  "offsetM": 900,
+  "name": "Rice mills, Bolpur",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "grain_silo"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "town",
+  "lat": 23.65716,
+  "lon": 87.69895,
+  "nearStation": "BHP",
+  "kmFromOrigin": 415.04,
+  "kmTrack": 419.84,
+  "lengthM": 3969,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bolpur",
+  "params": {
+   "pop": 80210,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 23.59767,
+  "lon": 87.7095,
+  "nearStation": "BDH",
+  "kmFromOrigin": 421.75,
+  "kmTrack": 426.55,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 114 crossing",
+  "params": {
+   "ref": "NH 114",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 23.56934,
+  "lon": 87.71557,
+  "nearStation": "BDH",
+  "kmFromOrigin": 424.97,
+  "kmTrack": 429.76,
+  "lengthM": 520,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ajay",
+  "params": {
+   "dry": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.56934,
+  "lon": 87.71557,
+  "nearStation": "BDH",
+  "kmFromOrigin": 424.97,
+  "kmTrack": 429.76,
+  "lengthM": 520,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ajay bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Ajay",
+   "spanM": 30.5,
+   "spans": 17,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 23.51064,
+  "lon": 87.72848,
+  "nearStation": "GKH",
+  "kmFromOrigin": 431.63,
+  "kmTrack": 436.42,
+  "lengthM": 50,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kunur",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.51064,
+  "lon": 87.72848,
+  "nearStation": "GKH",
+  "kmFromOrigin": 431.63,
+  "kmTrack": 436.42,
+  "lengthM": 50,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kunur bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 5,
+   "river": "Kunur",
+   "spanM": 18.3,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 23.48834,
+  "lon": 87.73063,
+  "nearStation": "GKH",
+  "kmFromOrigin": 434.11,
+  "kmTrack": 438.9,
+  "lengthM": 30,
+  "side": 1,
+  "offsetM": 350,
+  "name": "Village temple near Guskara",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "temple_mh",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village shrine, artistic"
+ },
+ {
+  "type": "town",
+  "lat": 23.48876,
+  "lon": 87.73404,
+  "nearStation": "GKH",
+  "kmFromOrigin": 434.14,
+  "kmTrack": 438.92,
+  "lengthM": 2791,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Guskara",
+  "params": {
+   "pop": 35388,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 23.38435,
+  "lon": 87.74866,
+  "nearStation": "BPS",
+  "kmFromOrigin": 445.87,
+  "kmTrack": 450.65,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Banpas",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 23.34088,
+  "lon": 87.7522,
+  "nearStation": "JTL",
+  "kmFromOrigin": 450.72,
+  "kmTrack": 455.5,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Khari",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.34088,
+  "lon": 87.7522,
+  "nearStation": "JTL",
+  "kmFromOrigin": 450.72,
+  "kmTrack": 455.5,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Khari bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 4,
+   "river": "Khari",
+   "spanM": 12.2,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 23.32124,
+  "lon": 87.76951,
+  "nearStation": "KAN",
+  "kmFromOrigin": 453.63,
+  "kmTrack": 458.4,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Khana junction",
+  "params": {
+   "branches": "Sahibganj loop"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "junction",
+  "lat": 23.32124,
+  "lon": 87.76951,
+  "nearStation": "KAN",
+  "kmFromOrigin": 453.63,
+  "kmTrack": 458.4,
+  "lengthM": 700,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Khana, where the loop begins",
+  "params": {
+   "branches": "Asansol"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "river",
+  "lat": 23.31089,
+  "lon": 87.79005,
+  "nearStation": "KAN",
+  "kmFromOrigin": 456.03,
+  "kmTrack": 460.8,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Khari",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.31089,
+  "lon": 87.79005,
+  "nearStation": "KAN",
+  "kmFromOrigin": 456.03,
+  "kmTrack": 460.8,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Khari bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 5,
+   "river": "Khari",
+   "spanM": 18.3,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 23.29528,
+  "lon": 87.81603,
+  "nearStation": "TIT",
+  "kmFromOrigin": 459.2,
+  "kmTrack": 463.97,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 114 crossing",
+  "params": {
+   "ref": "NH 114",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 23.253,
+  "lon": 87.842,
+  "nearStation": "BWN",
+  "kmFromOrigin": 464.92,
+  "kmTrack": 469.68,
+  "lengthM": 80,
+  "side": 1,
+  "offsetM": 2246,
+  "name": "Shiva temples of Nawabhat",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "temple_mh"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Bardhaman"
+ },
+ {
+  "type": "road",
+  "lat": 23.25149,
+  "lon": 87.86911,
+  "nearStation": "BWN",
+  "kmFromOrigin": 466.62,
+  "kmTrack": 471.38,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 116A crossing",
+  "params": {
+   "ref": "NH 116A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "town",
+  "lat": 23.25011,
+  "lon": 87.87002,
+  "nearStation": "BWN",
+  "kmFromOrigin": 466.79,
+  "kmTrack": 471.56,
+  "lengthM": 7450,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bardhaman",
+  "params": {
+   "pop": 347016,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Bardhaman"
+ },
+ {
+  "type": "river",
+  "lat": 23.2283,
+  "lon": 87.89781,
+  "nearStation": "GRP",
+  "kmFromOrigin": 470.63,
+  "kmTrack": 475.39,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Banka",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.2283,
+  "lon": 87.89781,
+  "nearStation": "GRP",
+  "kmFromOrigin": 470.63,
+  "kmTrack": 475.39,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Banka bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 5,
+   "river": "Banka",
+   "spanM": 18.3,
+   "spans": 3,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 23.2061,
+  "lon": 87.97168,
+  "nearStation": "SKG",
+  "kmFromOrigin": 478.64,
+  "kmTrack": 483.4,
+  "lengthM": 600,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Saktigarh junction",
+  "params": {
+   "branches": "Howrah main line"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "road",
+  "lat": 23.19731,
+  "lon": 87.99374,
+  "nearStation": "PRAE",
+  "kmFromOrigin": 481.11,
+  "kmTrack": 485.87,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 19 crossing",
+  "params": {
+   "ref": "NH 19",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 23.04476,
+  "lon": 88.10161,
+  "nearStation": "JPQ",
+  "kmFromOrigin": 501.41,
+  "kmTrack": 506.15,
+  "lengthM": 35,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kunti river",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 23.04476,
+  "lon": 88.10161,
+  "nearStation": "JPQ",
+  "kmFromOrigin": 501.41,
+  "kmTrack": 506.15,
+  "lengthM": 35,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kunti river bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 4,
+   "river": "Kunti river",
+   "spanM": 18.3,
+   "spans": 2,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 23.03672,
+  "lon": 88.10553,
+  "nearStation": "GRAE",
+  "kmFromOrigin": 502.39,
+  "kmTrack": 507.13,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Gurap",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "landmark",
+  "lat": 23.02623,
+  "lon": 88.1145,
+  "nearStation": "GRAE",
+  "kmFromOrigin": 503.86,
+  "kmTrack": 508.6,
+  "lengthM": 40,
+  "side": -1,
+  "offsetM": 280,
+  "name": "Mosque at Gurap",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical small town mosque, artistic"
+ },
+ {
+  "type": "river",
+  "lat": 22.81382,
+  "lon": 88.2087,
+  "nearStation": "KQU",
+  "kmFromOrigin": 529.38,
+  "kmTrack": 534.1,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kana Damodar",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 22.81382,
+  "lon": 88.2087,
+  "nearStation": "KQU",
+  "kmFromOrigin": 529.38,
+  "kmTrack": 534.1,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kana Damodar bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 4,
+   "river": "Kana Damodar",
+   "spanM": 18.3,
+   "spans": 2,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 22.7498,
+  "lon": 88.24793,
+  "nearStation": "BPAE",
+  "kmFromOrigin": 537.56,
+  "kmTrack": 542.28,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Begampur",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 22.68646,
+  "lon": 88.28526,
+  "nearStation": "GBRA",
+  "kmFromOrigin": 545.59,
+  "kmTrack": 550.3,
+  "lengthM": 25,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Saraswati river at Dankuni",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 22.68646,
+  "lon": 88.28526,
+  "nearStation": "GBRA",
+  "kmFromOrigin": 545.59,
+  "kmTrack": 550.3,
+  "lengthM": 25,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Saraswati river at Dankuni bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 3,
+   "river": "Saraswati river at Dankuni",
+   "spanM": 12.2,
+   "spans": 2,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "town",
+  "lat": 22.67682,
+  "lon": 88.29193,
+  "nearStation": "DKAE",
+  "kmFromOrigin": 546.86,
+  "kmTrack": 551.57,
+  "lengthM": 4267,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Dankuni",
+  "params": {
+   "pop": 94936,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "junction",
+  "lat": 22.67661,
+  "lon": 88.29208,
+  "nearStation": "DKAE",
+  "kmFromOrigin": 546.89,
+  "kmTrack": 551.6,
+  "lengthM": 1500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Dankuni junction",
+  "params": {
+   "branches": "Sealdah, freight yard"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "road",
+  "lat": 22.65505,
+  "lon": 88.30929,
+  "nearStation": "BLY",
+  "kmFromOrigin": 549.9,
+  "kmTrack": 554.6,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 16 crossing",
+  "params": {
+   "ref": "NH 16",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 22.655,
+  "lon": 88.35778,
+  "nearStation": "BLY",
+  "kmFromOrigin": 553.19,
+  "kmTrack": 557.9,
+  "lengthM": 60,
+  "side": -1,
+  "offsetM": 1893,
+  "name": "Dakshineswar Kali Temple",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "temple_mh",
+   "note": "nine-spired Bengal temple; stand-in model"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple"
+ },
+ {
+  "type": "landmark",
+  "lat": 22.655,
+  "lon": 88.3576,
+  "nearStation": "BLY",
+  "kmFromOrigin": 553.19,
+  "kmTrack": 557.9,
+  "lengthM": 120,
+  "side": -1,
+  "offsetM": 1875,
+  "name": "Dakshineswar Kali temple",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple"
+ },
+ {
+  "type": "landmark",
+  "lat": 22.6325,
+  "lon": 88.35639,
+  "nearStation": "BEQ",
+  "kmFromOrigin": 555.1,
+  "kmTrack": 559.81,
+  "lengthM": 80,
+  "side": -1,
+  "offsetM": 1705,
+  "name": "Belur Math",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "dargah_dome",
+   "note": "closest dome model we have; the real temple is 34.3 m high"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Belur_Math"
+ },
+ {
+  "type": "landmark",
+  "lat": 22.62129,
+  "lon": 88.34207,
+  "nearStation": "LLH",
+  "kmFromOrigin": 556.4,
+  "kmTrack": 561.1,
+  "lengthM": 900,
+  "side": -1,
+  "offsetM": 300,
+  "name": "Liluah railway workshops",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "town",
+  "lat": 22.58448,
+  "lon": 88.341,
+  "nearStation": "HWH",
+  "kmFromOrigin": 560.98,
+  "kmTrack": 565.68,
+  "lengthM": 12125,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Howrah and Kolkata",
+  "params": {
+   "pop": 1077075,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "landmark",
+  "lat": 22.5851,
+  "lon": 88.3468,
+  "nearStation": "HWH",
+  "kmFromOrigin": 561.0,
+  "kmTrack": 566.1,
+  "lengthM": 700,
+  "side": -1,
+  "offsetM": 324,
+  "name": "Howrah Bridge",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Howrah_Bridge"
+ }
+]

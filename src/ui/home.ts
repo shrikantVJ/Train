@@ -20,7 +20,7 @@ import { seatSheet } from './seat';
 import { creditsSheet, languageSheet } from './sheets';
 import { ticketSheet } from './ticket';
 
-const FEATURED = ['22102', '12951', '12301', '12625', '12137', '12841'], WIDE = 760;
+const FEATURED = ['22102', '12123', '26401', '10103', '12779', '12301', '22436', '12951'], WIDE = 760;
 const tidy = tidyName;
 type Tab = 'featured' | 'saved' | 'near';
 

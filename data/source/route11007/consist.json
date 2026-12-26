@@ -1,0 +1,136 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "electric; a WDP-4D diesel of Pune since April 2025 per Wikipedia",
+   "approx": true
+  },
+  {
+   "label": "PWR",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN5",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "D5",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GRD",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "EV1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "Vistadome with glass roof; AC chair car used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, power car, five general, C3 to C1, D5 to D1, guard, glass-roofed EV1); ixigo has D6. Wikipedia: LHB rake with a Vistadome coach. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 16,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/11007/schedule",
+  "https://www.ixigo.com/trains/11007",
+  "https://en.wikipedia.org/wiki/Deccan_Express"
+ ]
+}

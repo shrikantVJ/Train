@@ -1,0 +1,168 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 of Howrah or Siliguri Junction shed",
+   "approx": true
+  },
+  {
+   "label": "SLR",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S3",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S4",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S5",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S6",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S7",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "PC",
+   "kind": "pantry",
+   "asset": "lhb_pantry",
+   "real": "pantry car",
+   "approx": true
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B5",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "HA1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class and AC 2-tier in one coach; AC-2 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GRD",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "VP",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "high capacity parcel van; generator car body used as stand-in",
+   "approx": true
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, guard and luggage, two general, S1 to S7, pantry, B1 to B5, A1, A2, HA1, two general, guard, parcel van); ixigo has the same passenger coaches. Wikipedia: 22 LHB coaches, WAP-7 of Howrah or Siliguri. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 23,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/12345/schedule",
+  "https://www.ixigo.com/trains/12345",
+  "https://en.wikipedia.org/wiki/Saraighat_Express"
+ ]
+}

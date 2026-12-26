@@ -1,0 +1,139 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "not listed on the page read",
+   "approx": true
+  },
+  {
+   "label": "HCP",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "high capacity parcel van; generator car body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GRD",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "LPR",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "high capacity parcel van; generator car body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "M6",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M5",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "PWR",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info. The page also lists a mail van (RMS), drawn as a luggage van. LHB coaches in red and grey are our estimate. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 17,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/11058/schedule"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "coaches": [
+  {
+   "label": "C7",
+   "kind": "loco",
+   "asset": "vande_dtc",
+   "real": "driving car, chair car",
+   "approx": true
+  },
+  {
+   "label": "C6",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "E1",
+   "kind": "chair",
+   "asset": "vande_tc",
+   "real": "pantograph car, executive class",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C5",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "vande_tc",
+   "real": "pantograph car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "vande_dtc",
+   "real": "driving car, chair car",
+   "approx": true
+  }
+ ],
+ "livery": "vandebharat",
+ "source": "Order from ixigo.com (C7, C6, E1, C5 to C1). Drawn as the real kind of trainset: a cab at each end, no separate engine. Which colours this rake wears is our estimate.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 8,
+ "reversals": [],
+ "runningDays": "every day but Friday",
+ "days": 95,
+ "sources": [
+  "https://www.ixigo.com/trains/22229"
+ ]
+}

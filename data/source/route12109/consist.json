@@ -1,0 +1,181 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "not listed on the pages read",
+   "approx": true
+  },
+  {
+   "label": "PWR1",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN5",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN6",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "D12",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D11",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D10",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D9",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D8",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D7",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D6",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D5",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "PWR2",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, power car, six general, D12 to D1, C2, C1, power car); ixigo lists nine general and D9 to D1. LHB coaches in red and grey are our estimate. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 22,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/12109/schedule",
+  "https://www.ixigo.com/trains/12109"
+ ]
+}

@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import detail_geom as geom
 from detail_geom import ROOT, STEP, gauss
 from gaz import stations as GS, rivers as GR, places as GP, towns as GT, facts as GF
-for m in ('east', 'south', 'satpura', 'central', 'karnataka', 'khandesh', 'punjab', 'konkan', 'west', 'kerala', 'coromandel', 'sahyadri', 'kashmir', 'palar', 'teesta', 'aravali', 'majha', 'shirdi', 'bastar', 'doab', 'vidarbha'):  # one file a region, each may hold ST, NOW, ELEV_EST, GUESS, RIVERS, PLACES, TOWNS, CHECKED, FACTS
+for m in ('east', 'south', 'satpura', 'central', 'karnataka', 'khandesh', 'punjab', 'konkan', 'west', 'kerala', 'coromandel', 'sahyadri', 'kashmir', 'palar', 'teesta', 'aravali', 'majha', 'shirdi', 'bastar', 'doab', 'vidarbha', 'joins', 'far', 'more'):  # one file a region, each may hold ST, NOW, ELEV_EST, GUESS, RIVERS, PLACES, TOWNS, CHECKED, FACTS
     if not os.path.exists(f'{ROOT}/tools/data/gaz/{m}.py'): continue
     q = importlib.import_module(f'gaz.{m}')
     for mod, names in ((GS, 'ST ELEV_EST GUESS NOW'), (GR, 'RIVERS'), (GP, 'PLACES'), (GT, 'TOWNS CHECKED'), (GF, 'FACTS')):
@@ -75,9 +75,9 @@ def highways(L, path):
         if not k or s - k[-1][1] > 900: k.append((r, s))
     dump(path, [dict(ref=a, s=round(s)) for a, s in k]); return k
 
-ASSET = dict(loco=('wap7', None), eog=('lhb_eog', None), general=('lhb_general', 'int_sleeper'), sleeper=('lhb_sleeper', 'int_sleeper'), ac3=('lhb_ac3', 'int_ac3'), ac2=('lhb_ac2', 'int_ac3'), ac1=('lhb_ac2', 'int_ac3'), chair=('lhb_chair', 'int_ac3'), pantry=('lhb_ac3', None))
-KIND = [(r'ENG', 'loco', None), (r'PWR|EOG', 'eog', 'generator car'), (r'HCP', 'eog', 'high capacity parcel van; generator car body used as stand-in'), (r'RMS', 'eog', 'mail van; generator car body used as stand-in'), (r'GRD|SLR', 'general', 'guard, luggage and disabled-access coach'), (r'GN|GS', 'general', None), (r'D\d|DL', 'general', 'second sitting; general coach used as stand-in'), (r'S\d', 'sleeper', None),
-        (r'PC', 'pantry', 'pantry car; AC-3 body used as stand-in'), (r'DC', 'pantry', 'dining car; AC-3 body used as stand-in'), (r'M\d', 'ac3', 'AC 3-tier economy; ordinary AC-3 used as stand-in'), (r'B\d', 'ac3', None), (r'HA', 'ac1', 'AC first class and AC 2-tier in one coach; AC-2 body used as stand-in'), (r'H\d', 'ac1', 'AC first class; AC-2 body and AC-3 interior used as stand-in'), (r'A\d', 'ac2', None), (r'K\d', 'chair', 'Anubhuti, the top class of seat; AC chair car used as stand-in'), (r'EV', 'chair', 'Vistadome with glass roof; AC chair car used as stand-in'), (r'C\d|E\d', 'chair', 'AC chair car; AC-3 interior used as stand-in')]
+ASSET = dict(loco=('wap7', None), eog=('lhb_eog', None), general=('lhb_general', 'int_sleeper'), sleeper=('lhb_sleeper', 'int_sleeper'), ac3=('lhb_ac3', 'int_ac3'), ac2=('lhb_ac2', 'int_ac3'), ac1=('lhb_ac2', 'int_ac3'), chair=('lhb_chair', 'int_chair'), pantry=('lhb_ac3', None))
+KIND = [(r'ENG', 'loco', None), (r'PWR|EOG', 'eog', 'generator car'), (r'HCP|VP|LPR', 'eog', 'high capacity parcel van; generator car body used as stand-in'), (r'RMS', 'eog', 'mail van; generator car body used as stand-in'), (r'GRD|SLR', 'general', 'guard, luggage and disabled-access coach'), (r'GN|GS', 'general', None), (r'D\d|DL', 'general', 'second sitting; general coach used as stand-in'), (r'S\d|SE', 'sleeper', None),
+        (r'PC', 'pantry', 'pantry car; AC-3 body used as stand-in'), (r'DC', 'pantry', 'dining car; AC-3 body used as stand-in'), (r'M\d|BE|ME', 'ac3', 'AC 3-tier economy; ordinary AC-3 used as stand-in'), (r'B\d', 'ac3', None), (r'HA', 'ac1', 'AC first class and AC 2-tier in one coach; AC-2 body used as stand-in'), (r'H\d', 'ac1', 'AC first class; AC-2 body and AC-3 interior used as stand-in'), (r'A\d', 'ac2', None), (r'K\d', 'chair', 'Anubhuti, the top class of seat; AC chair car used as stand-in'), (r'EV', 'chair', 'Vistadome with glass roof; AC chair car used as stand-in'), (r'C\d|E\d', 'chair', 'AC chair car')]
 BORROWED = {}
 def consist(M):
     out, seen = [], Counter()
@@ -93,11 +93,13 @@ def consist(M):
 
 def build(no):
     M = importlib.import_module(f'routes.r{no}'); OUT = f'{ROOT}/data/source/route{no}'; os.makedirs(OUT, exist_ok=True); T = M.T; codes = [t[0] for t in T]; km = [t[2] for t in T]
-    old = getattr(M, 'OLD_NO', no); way = [c for c, *_ in TR[old] if S[c].get('ll')] if old in TR else list(M.WAY); way = [c for c in way if c not in getattr(M, 'DROP', ())]; ll = {c: S[c]['ll'] for c in way}
+    if hasattr(M, 'PARTS'): from nice import junk as jk; from routes import parts as PT; PT.joined(M, no, TR, S, jk, NAMES)
+    old = getattr(M, 'OLD_NO', no); way = [c for c, *_ in TR[old] if S[c].get('ll')] if old in TR and not hasattr(M, 'COVER') else list(M.WAY); way = [c for c in way if c not in getattr(M, 'DROP', ())]; ll = {c: S[c]['ll'] if S.get(c, {}).get('ll') else M.PLACE[c] for c in way}
+    for c in way: S.setdefault(c, dict(code=c, name=c, ll=ll[c], approx=True))
     way = way[way.index(M.FIRST) if hasattr(M, 'FIRST') else 0:way.index(M.LAST) + 1 if hasattr(M, 'LAST') else None]; ll = {c: ll[c] for c in way}  # a train that covers part of an older one's run
     for after, c, la, lo_ in getattr(M, 'ADD', ()): way.insert(way.index(after) + 1, c); ll[c] = (lo_, la); S.setdefault(c, dict(code=c, name=c, ll=(lo_, la), approx=True))
     ll.update({c: p for c, p in getattr(M, 'PLACE', {}).items()})
-    L = geom.load(no, {**ll, **getattr(M, 'PASS', {})}, getattr(M, 'VIA', codes), M.LEAD, M.TAIL, getattr(M, 'RMIN', 400.0), getattr(M, 'TIGHT', ()), FRESH, [l for l in LINKS if min(geom.hv(l[0], p) for p in ll.values()) < 8000], getattr(M, 'TURN', ())); N, LEN = L.N, L.len; sv = np.arange(N) * STEP
+    L = geom.Line(*(np.array(v) for v in zip(*M.RAILS))) if hasattr(M, 'RAILS') else geom.load(no, {**ll, **getattr(M, 'PASS', {})}, getattr(M, 'VIA', codes), M.LEAD, M.TAIL, getattr(M, 'RMIN', 400.0), getattr(M, 'TIGHT', ()), FRESH, [l for l in LINKS if min(geom.hv(l[0], p) for p in ll.values()) < 8000], getattr(M, 'TURN', ())); N, LEN = L.N, L.len; sv = np.arange(N) * STEP
     for r in getattr(M, 'BORROW', ()):  # station names and layouts another route's researchers wrote, where the shared gazetteer has none
         for c, o in json.loads(gzip.open(f'{ROOT}/public/data/route_{r[0]}.json.gz').read())['stations'].items():
             if c in ll and c not in NAMES and o.get('names'): NAMES[c] = o['names']; BORROWED[c] = o
@@ -207,9 +209,11 @@ def build(no):
     for q in stops:
         if 'elev' not in q: q['elev'] = st[q['code']]['elev']; q['elevApprox'] = True
     # ---- land types: the base spans of the route file with towns laid over them
-    cut = [(max(0.0, ch[c] + k * 1000), b) for c, k, b in M.BIO]; cut[0] = (0.0, cut[0][1]); assert all(a[0] < b[0] for a, b in zip(cut, cut[1:])), cut
+    BIO = getattr(M, 'BIO', None) or [(M.WAY[0], -1, next((x[0] for r, a, b, *x in M.PARTS if r == 'gap' and x), 'gangetic'))] + [(a, 0, x[0]) for r, a, b, *x in M.PARTS if r == 'gap' and x and a != M.WAY[0]]
+    cut = [(max(0.0, ch[c] + k * 1000), b) for c, k, b in BIO]; cut[0] = (0.0, cut[0][1]); assert all(a[0] < b[0] for a, b in zip(cut, cut[1:])), cut
     lab = np.empty(N, object)
     for (a, b), (e, _) in zip(cut, cut[1:] + [(LEN + 1, '')]): lab[(sv >= a) & (sv < e)] = b
+    if COV_LAND := getattr(M, 'COVER', None): PT.land(M, L, ch, lab, sv)
     for g in G:
         if g['type'] == 'town' and g['side'] == 0 and g['params'].get('pop', 0) >= 40000:
             s = g['kmTrack'] * 1000 + ss[0]; m = (sv > s - g['lengthM'] * .4) & (sv < s + g['lengthM'] * .4) & (lab != 'mumbai_urban'); lab[m] = 'urban'
@@ -224,10 +228,14 @@ def build(no):
     # ---- captions; km is a share of the whole curve, as the ride reads it
     fa = []
     def fact(s, side, ti, tx, src): assert len(tx) <= 140, (len(tx), tx); fa.append(dict(km=round(s / LEN * km[-1], 1), side=side, title=ti, text=tx, source=src))
-    for at, ti, tx, src, *opt in GF.FACTS:
+    from gaz.joins import FACTS as JF; from gaz.far import FACTS as FF; JOIN = {f[1] for f in JF + FF} - {f[1] for f in GF.FACTS if f[4:] and 'only' in f[4]}
+    COV = [(min(ch[a], ch[b]) - 900, max(ch[a], ch[b]) + 900) for _, a, b in getattr(M, 'COVER', ())]
+    for f in PT.captions(M, L, ch, GF.REVERSED) if COV else (): fact(*f)
+    for at, ti, tx, src, *opt in list(GF.FACTS) + [(*f[:4], {'own': 1}) for f in getattr(M, 'FACTS', ())]:
         o = opt[0] if opt else {}
         if no in o.get('skip', ()) or 'only' in o and no not in o['only']: continue
         p = place(at)
+        if p and 'own' not in o and any(a <= p[0] <= b for a, b in COV) and (ti not in JOIN or any(abs(f['km'] - p[0] / LEN * km[-1]) < 1.5 for f in fa)): continue  # the pieces bring their own; what joins.py says is newer than most of them
         if p and (isinstance(at[0], str) or p[4] < o.get('max', 9000)) and A0 < p[0] < A1 and (p[4] < 30 or not isinstance(at[0], str) or True): fact(p[0], 0 if p[4] < 40 else p[3], ti, tx, src)
     for r, want in getattr(M, 'BORROW_FACTS', {}).items():
         rt = json.loads(gzip.open(f'{ROOT}/public/data/route_{r}.json.gz').read()); P = rt['points']; n = len(P) // 3; tot = rt['stops'][-1]['km']; fs = {f['title']: f for f in json.load(open(f'{ROOT}/public/data/facts_{r}.json'))}

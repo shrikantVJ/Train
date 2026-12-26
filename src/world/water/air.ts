@@ -8,7 +8,10 @@ import type { Ctx } from '../../core/contracts';
 import { clamp, hash2, lerp, smooth } from '../../core/rng';
 import { BIOMES } from '../biomes';
 import { ATMO, FOG_GLSL } from '../sky/fog';
-import { fieldMaskAt } from '../terrain';
+import { fieldMaskAt, landAt } from '../terrain';
+
+/** Winter fog country: the northern plain, the Bengal fields and the floor of the Kashmir valley keep their ground fog well into the morning. */
+const FOG: Record<string, number> = { punjab_plain: 1, gangetic: 0.9, bengal_delta: 0.7, kashmir_valley: 0.75, sal_upland: 0.4, rajputana: 0.35 };
 
 export interface Air { update(c: Ctx): void; setQuality(c: Ctx): void; dispose(): void }
 const N = { low: [500, 22, 3, 60], medium: [1100, 40, 5, 130], high: [2200, 64, 7, 220], ultra: [3600, 90, 9, 320] } as const;
@@ -72,9 +75,9 @@ export function createAir(c: Ctx, noise: THREE.Texture): Air {
   build(c);
   return {
     update(ctx) {
-      const e = ctx.env, o = ctx.origin, cam = ctx.camera.position, b = ctx.track.biomeAt(ctx.visualS), A = BIOMES[b.a], B = BIOMES[b.b], water = lerp(A.water, B.water, b.mix), field = lerp(A.field.share, B.field.share, b.mix), H = e.hourLocal, out = e.inTunnel < 0.5, f = ctx.track.frameAt(ctx.visualS); frame++;
+      const e = ctx.env, o = ctx.origin, cam = ctx.camera.position, b = landAt(ctx.visualS, ctx.track), cold = lerp(FOG[b.a] ?? 0, FOG[b.b] ?? 0, b.mix), A = BIOMES[b.a], B = BIOMES[b.b], water = lerp(A.water, B.water, b.mix), field = lerp(A.field.share, B.field.share, b.mix), H = e.hourLocal, out = e.inTunnel < 0.5, f = ctx.track.frameAt(ctx.visualS); frame++;
       const key = e.sunIntensity > 0.0008 ? e.sunIntensity : 0; uE.value.setRGB(e.ambient.r + e.sunColor.r * key * 0.09 + e.moonIntensity * 0.06, e.ambient.g + e.sunColor.g * key * 0.09 + e.moonIntensity * 0.075, e.ambient.b + e.sunColor.b * key * 0.09 + e.moonIntensity * 0.095);
-      const dawn = smooth(3.2, 5.6, H) * (1 - smooth(7.6, 9.3, H)), eve = smooth(17.1, 18.4, H) * (1 - smooth(21, 23.5, H)), damp = clamp(0.25 + water * 1.3, 0, 1) * smooth(0.05, 0.4, field + water * 0.4), am = out ? M(dawn * 0.75 * damp, eve * 0.3 * smooth(0.05, 0.5, field)) : 0; mistM.uniforms.uAmt.value = am; mistM.uniforms.uH.value = dawn > 0.05 ? 1 : 0.8; (mistM.uniforms.uTint.value as THREE.Color).setRGB(lerp(0.8, 1.02, dawn), lerp(0.86, 1.02, dawn), 1); mist.m.visible = am > 0.02;
+      const dawn = smooth(3.2, 5.6, H) * (1 - smooth(7.6 + 1.8 * cold, 9.3 + 2 * cold, H)), eve = smooth(17.1, 18.4, H) * (1 - smooth(21, 23.5, H)), damp = clamp(0.25 + water * 1.3, 0, 1) * smooth(0.05, 0.4, field + water * 0.4), am = out ? M(dawn * M(0.75 * damp, 0.95 * cold), eve * 0.3 * smooth(0.05, 0.5, field)) : 0; mistM.uniforms.uAmt.value = am; mistM.uniforms.uH.value = dawn > 0.05 ? 1 : 0.8; (mistM.uniforms.uTint.value as THREE.Color).setRGB(lerp(0.8, 1.02, dawn), lerp(0.86, 1.02, dawn), 1); mist.m.visible = am > 0.02;
       const cook = M(eve, smooth(5.8, 6.8, H) * (1 - smooth(8.6, 10, H))), sm = out ? M(cook, 0.45 * smooth(10, 11, H) * (1 - smooth(16.6, 17.4, H))) * smooth(0.05, 0.4, field) * (1 - e.rain) : 0; smokeM.uniforms.uAmt.value = sm; smoke.m.visible = sm > 0.02 && smoke.g.instanceCount > 0;
       const night = smooth(0.75, 1, e.night), fl = out ? night * (moth === 1 ? 0.9 * e.lamps : smooth(0.12, 0.4, water) * 0.55) * (1 - M(e.rain, smooth(23, 24, H))) : 0; flyM.uniforms.uAmt.value = fl; flyM.uniforms.uMoth.value = M(0, moth); fly.m.visible = fl > 0.03;
       const x = cam.x + o.x, z = cam.z + o.z, far = Math.hypot(x - at.x, z - at.z); if ((mist.m.visible || smoke.m.visible || fly.m.visible) && (far > 45 || (moth === 1) !== !!ctx.route.stops.some((v) => Math.abs(stopS(ctx.route, v) - ctx.visualS) < 320))) { if (!job && (far > 90 || frame % 40 === 0 || moth < 0)) job = seat(ctx, x, z); } if (job) { const cut = far > 2000, end = performance.now() + 0.6; do if (job.next().done) { job = null; break; } while (cut || performance.now() < end); } uBase.value.set(at.x - o.x, at.y - o.y, at.z - o.z);

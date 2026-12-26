@@ -1,0 +1,166 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7",
+   "approx": true
+  },
+  {
+   "label": "PWR",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "HA1",
+   "kind": "ac1",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3",
+   "real": "AC first class and AC 2-tier in one coach; AC-2 body used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "A1",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "A2",
+   "kind": "ac2",
+   "asset": "lhb_ac2",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "B4",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3"
+  },
+  {
+   "label": "M1",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M2",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "M3",
+   "kind": "ac3",
+   "asset": "lhb_ac3",
+   "interior": "int_ac3",
+   "real": "AC 3-tier economy; ordinary AC-3 used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "S1",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S2",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "PC",
+   "kind": "pantry",
+   "asset": "lhb_pantry",
+   "real": "pantry car",
+   "approx": true
+  },
+  {
+   "label": "S3",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S4",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "S5",
+   "kind": "sleeper",
+   "asset": "lhb_sleeper",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GRD",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, power car, two general, HA1, A1, A2, B1 to B4, M1 to M3, S1, S2, pantry, S3 to S5, two general, guard); ixigo has B1 to B7 where etrain has B and M. Wikipedia: LHB coaches, WAP-7. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 22,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://www.ixigo.com/trains/12622",
+  "https://etrain.info/train/12622/schedule",
+  "https://en.wikipedia.org/wiki/Tamil_Nadu_Express"
+ ]
+}

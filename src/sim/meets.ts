@@ -6,7 +6,7 @@ import { typicalConsist } from '../data/consists';
 import type { Coach, RouteData, TrainSummary } from '../core/contracts';
 import { clamp } from '../core/rng';
 import { istDate, istMidnight, istWeekday } from './runs';
-import { COACH_LENGTH, LOCO_LENGTH } from './stops';
+import { rakeLength } from './stops';
 
 export interface Meet {
   /** stays the same when a delay moves the meeting */ id: number; no: string; name: string; type: TrainSummary['type']; from: string; to: string; /** the moment the two engines are side by side, and where */ ms: number; s: number; /** the other line is on the right in India */ side: 1;
@@ -22,7 +22,7 @@ export function findMeets(net: Timetable, me: Mine, fromMs = -Infinity): Meet[] 
   for (const p of [...route.passing].sort((x, y) => x.s - y.s)) { const st = net.stIndex.get(p.code); if (st === undefined || at.has(st)) continue; const h = halt.get(p.code), t = h === undefined ? me.timeAt(p.s) : 0; at.set(st, K.length); K.push({ s: p.s, a: h === undefined ? t : h ? me.arrivalMs(h) : start - 20 * 60000, d: h === undefined ? t : h < n - 1 ? me.departureMs(h) : end + 20 * 60000 }); }
   const out: Meet[] = [], add = (t: number, day: number, ms: number, s: number, speed: number, k: number | null, stand: Meet['stand']) => {
     const q = net.trains[t], mask = net.days[t], date = istDate(day + DAY / 2); if (ms < fromMs || ms < start - 60000 || ms > end || (mask && !(mask & (1 << istWeekday(date))))) return; if (out.some((m) => Math.abs(m.ms - ms) < 25000 && Math.abs(m.s - s) < 600)) return; // one train that runs under two numbers
-    const c = typicalConsist(q.type, q), length = c.coaches.reduce((l, x) => l + (x.kind === 'loco' ? LOCO_LENGTH : COACH_LENGTH), 0); out.push({ id: 1e6 + Number(q.no.replace(/\D/g, '')) * 8 + (((day / DAY) | 0) % 8), no: q.no, name: q.name, type: q.type, from: q.from, to: q.to, ms, s, side: 1, speed, station: k === null ? null : (route.passing.find((p) => net.stIndex.get(p.code) === net.sqSt[k])?.name ?? null), stand, sure: mask !== 0, coaches: c.coaches, livery: c.livery, length });
+    const c = typicalConsist(q.type, q), length = rakeLength(c.coaches); out.push({ id: 1e6 + Number(q.no.replace(/\D/g, '')) * 8 + (((day / DAY) | 0) % 8), no: q.no, name: q.name, type: q.type, from: q.from, to: q.to, ms, s, side: 1, speed, station: k === null ? null : (route.passing.find((p) => net.stIndex.get(p.code) === net.sqSt[k])?.name ?? null), stand, sure: mask !== 0, coaches: c.coaches, livery: c.livery, length });
   };
   /** midnights of the start days that put a clock time between two moments */
   const days = (lo: number, hi: number, f: (zero: number) => void) => { for (let z = istMidnight(istDate(lo)); z <= hi; z += DAY) if (z >= lo && z <= hi) f(z); };

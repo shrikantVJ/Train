@@ -31,6 +31,7 @@ export const ta: Table = {
   'Test the sound': 'ஒலியைச் சோதி',
   'Turn the alarm off': 'அலாரத்தை நிறுத்து',
   'Locomotive': 'இன்ஜின்',
+  'Driving car, cab at the end': 'ஓட்டுநர் அறை உள்ள முனைப் பெட்டி',
   'Power, luggage and guard': 'மின்சாரம், சரக்கு, கார்டு',
   'General, no reservation': 'பொது, முன்பதிவு இல்லை',
   'Sleeper': 'ஸ்லீப்பர்',

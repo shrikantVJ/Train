@@ -1,6 +1,6 @@
 """Station facts that carry a page: platforms p, height e in metres, page src; bld = building model, tier 1 to 3. NOW: today's code where the 2016 station table still has the old one."""
 W = 'https://en.wikipedia.org/wiki/'
-NOW = dict(CSTM='CSMT', MGS='DDU', ALD='PRYJ', JHS='VGLJ', HBD='NDPM', HBJ='RKMP', GR='KLBG', SBC='SBC', BCT='MMCT')
+NOW = dict(CSTM='CSMT', MGS='DDU', ALD='PRYJ', JHS='VGLJ', HBD='NDPM', HBJ='RKMP', GR='KLBG', SBC='SBC', BCT='MMCT', MUV='BNRS')
 q = lambda p, e, page, **k: dict(src=page if page.startswith('http') else W + page, **({'p': p} if p else {}), **({'e': e} if e is not None else {}), **k)
 ST = {
  'CSTM': q(18, None, 'Chhatrapati_Shivaji_Terminus', tier=1, bld='stn_heritage', roof='terminal', note='11 main line and 7 suburban platforms; the World Heritage building of 1888 is drawn with our plain heritage model.'),

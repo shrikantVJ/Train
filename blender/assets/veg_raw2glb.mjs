@@ -1,0 +1,11 @@
+// Turns the arrays of veg_dump.py into blender/out/veg_hills.lod{0,1}.glb or blender/out/veg_palms_lod2.glb, which the pack scripts read. Usage: node blender/assets/veg_raw2glb.mjs hills|palms
+import { Document, NodeIO } from '@gltf-transform/core'; import fs from 'node:fs'; const what = process.argv[2] ?? 'hills', D = 'blender/out/veg_raw/', index = JSON.parse(fs.readFileSync(`${D}${what}.json`)), io = new NodeIO(), lods = [...new Set(Object.values(index).map((q) => q.lod))];
+for (const l of lods) {
+  const d = new Document(), buf = d.createBuffer(), scene = d.createScene(), mats = new Map(), mat = (n) => { if (!mats.has(n)) mats.set(n, d.createMaterial(n).setMetallicFactor(0).setRoughnessFactor(0.8)); return mats.get(n); }, meshes = new Map(); let tris = 0;
+  for (const [f, q] of Object.entries(index)) {
+    if (q.lod !== l) continue; const b = fs.readFileSync(`${D}${f}.v`), v = new Float32Array(b.buffer, b.byteOffset, b.length / 4), t = fs.readFileSync(`${D}${f}.i`), ix = new Uint32Array(t.buffer.slice(t.byteOffset, t.byteOffset + t.length)), n = v.length / 11, pick = (o, k) => { const a = new Float32Array(n * k); for (let i = 0; i < n; i++) for (let c = 0; c < k; c++) a[i * k + c] = v[i * 11 + o + c]; return a; }, acc = (a, ty) => d.createAccessor().setType(ty).setArray(a).setBuffer(buf), col = new Float32Array(n * 4); for (let i = 0; i < n; i++) col[i * 4 + 3] = v[i * 11 + 10];
+    const name = what === 'palms' ? `${q.name}_${q.part}` : q.name; let m = meshes.get(name); if (!m) { m = d.createMesh(name); meshes.set(name, m); const node = d.createNode(name).setMesh(m); if (what === 'palms') { let p = d.getRoot().listNodes().find((x) => x.getName() === q.name); if (!p) scene.addChild((p = d.createNode(q.name))); p.addChild(node); } else scene.addChild(node); }
+    m.addPrimitive(d.createPrimitive().setMaterial(mat(q.mat)).setAttribute('POSITION', acc(pick(0, 3), 'VEC3')).setAttribute('NORMAL', acc(pick(3, 3), 'VEC3')).setAttribute('TEXCOORD_0', acc(pick(6, 2), 'VEC2')).setAttribute('TEXCOORD_1', acc(pick(8, 2), 'VEC2')).setAttribute('COLOR_0', acc(col, 'VEC4')).setIndices(acc(ix, 'SCALAR'))); tris += ix.length / 3;
+  }
+  const f = what === 'palms' ? `blender/out/veg_palms_lod${l}.glb` : `blender/out/veg_hills.lod${l}.glb`; await io.write(f, d); console.log(f, tris, 'tris');
+}

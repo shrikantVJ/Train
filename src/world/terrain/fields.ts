@@ -3,20 +3,19 @@
  * is planted exactly where the ground is painted as cotton.
  *
  *   parcelAt(x, z, biome) -> { id, crop, edge, dir, path, fallow }
- *     x, z   world metres (doubles). biome: BiomeId, used only until the terrain system has registered the route (setFieldContext).
+ *     x, z   world metres (doubles). biome: LandId, used only until the terrain system has registered the route (setFieldContext).
  *     crop   key of BIOMES[].crops, or 'ploughed' (bare tilled soil) or 'fallow' (natural ground, scrub allowed)
  *     edge   metres to the nearest parcel boundary: the bund or grass strip sits at edge < BUND_HALF
  *     dir    furrow / row direction in radians: rows run along (cos dir, sin dir) in (x, z)
  *     path   metres to the nearest cart track (3 m wide, tree-lined in real life): keep crops out of path < 2.2
  * The caller must also check fieldMaskAt() from ./index (0 on hills, railway land, rivers, stations).
  */
-import type { BiomeId } from '../../core/contracts';
 import { hash2 } from '../../core/rng';
-import { BIOMES } from '../biomes';
+import { BIOMES, type LandId } from '../biomes';
 
 export const BUND_HALF = 0.55, PATH_HALF = 1.7, DOMAIN = 760, SLOTS = 32;
-export const BIOME_LIST = Object.keys(BIOMES) as BiomeId[];
-export const BIOME_INDEX = Object.fromEntries(BIOME_LIST.map((b, i) => [b, i])) as Record<BiomeId, number>;
+export const BIOME_LIST = Object.keys(BIOMES) as LandId[];
+export const BIOME_INDEX = Object.fromEntries(BIOME_LIST.map((b, i) => [b, i])) as Record<LandId, number>;
 export interface Parcel { id: number; crop: string; edge: number; dir: number; path: number; fallow: boolean; /** 0..1 random per parcel */ rnd: number; slot: number }
 
 /** Look of each crop from a distance: canopy colour, soil cover 0..1, row spacing in metres (0 = broadcast), standing height in metres, late-December growth. */
@@ -25,29 +24,31 @@ export const CROP_LOOKS: Record<string, CropLook> = {
   paddy: { color: '#6c7640', alt: '#93874f', cover: 0.93, row: 0.25, wet: 0.35, height: 0.75 }, stubble: { color: '#a08c62', alt: '#947c56', cover: 0.62, row: 0.3, wet: 0, height: 0.2 }, cotton: { color: '#62603f', alt: '#706248', cover: 0.6, row: 0.95, wet: 0, height: 1.05 },
   sugarcane: { color: '#6b7a43', alt: '#83854f', cover: 0.96, row: 1.3, wet: 0.05, height: 2.7 }, jowar: { color: '#667343', alt: '#868052', cover: 0.8, row: 0.55, wet: 0, height: 1.75 }, tur: { color: '#5a663b', alt: '#756d42', cover: 0.78, row: 1.1, wet: 0, height: 1.6 },
   banana: { color: '#54713a', alt: '#667f42', cover: 0.85, row: 1.9, wet: 0.1, height: 3.0 }, wheat: { color: '#627e42', alt: '#73874b', cover: 0.9, row: 0.23, wet: 0.05, height: 0.6 }, mustard: { color: '#a3963f', alt: '#7f8543', cover: 0.9, row: 0.4, wet: 0, height: 1.1 },
+  wheat_young: { color: '#5f7f3a', alt: '#6f8a44', cover: 0.52, row: 0.23, wet: 0.08, height: 0.12 }, flooded: { color: '#6d7a4a', alt: '#5e6a48', cover: 0.1, row: 0.25, wet: 0.9, height: 0.1 }, saffron: { color: '#77664a', alt: '#6d6a45', cover: 0.12, row: 0.5, wet: 0, height: 0.1 },
+  orchard: { color: '#85784f', alt: '#7a6b48', cover: 0.5, row: 0, wet: 0, height: 0.12 }, poplars: { color: '#6f7a45', alt: '#7a7048', cover: 0.55, row: 0.23, wet: 0.05, height: 0.12 }, cashew: { color: '#8a7a4c', alt: '#8f6a45', cover: 0.4, row: 0, wet: 0, height: 0.1 }, areca_garden: { color: '#5f7038', alt: '#6a6a3e', cover: 0.7, row: 0, wet: 0.2, height: 0.2 }, mango_orchard: { color: '#77734a', alt: '#80704a', cover: 0.45, row: 0, wet: 0, height: 0.1 },
   ploughed: { color: '#8a7355', alt: '#7a6448', cover: 0, row: 0.7, wet: 0, height: 0 }, fallow: { color: '#8f8052', alt: '#8f8052', cover: 0, row: 0, wet: 0, height: 0 },
 };
 export const CROP_KEYS = Object.keys(CROP_LOOKS);
 
 /** 32 equal slots per biome: crops by weight, about one parcel in nine freshly ploughed, the rest fallow. The shader reads the same list as a texture. */
-const slotCache = new Map<BiomeId, string[]>();
-export function cropSlots(b: BiomeId): string[] {
+const slotCache = new Map<LandId, string[]>();
+export function cropSlots(b: LandId): string[] {
   let s = slotCache.get(b); if (s) return s; const B = BIOMES[b], n = Math.round(SLOTS * Math.min(1, B.field.share)), ploughed = Math.round(n * 0.11), k = n - ploughed, e = Object.entries(B.crops), sum = e.reduce((a, [, w]) => a + w, 0) || 1; s = [];
   let acc = 0; for (const [c, w] of e) { acc += w; while (s.length < Math.round((acc / sum) * k)) s.push(c); } while (s.length < n) s.push('ploughed'); while (s.length < SLOTS) s.push('fallow'); slotCache.set(b, s); return s;
 }
 
-let biomeOf: ((x: number, z: number) => BiomeId) | null = null; const domains = new Map<string, Domain>();
+let biomeOf: ((x: number, z: number) => LandId) | null = null; const domains = new Map<string, Domain>();
 /** Called by the terrain system so whole farming neighbourhoods take one biome from the route. */
-export function setFieldContext(f: ((x: number, z: number) => BiomeId) | null) { biomeOf = f; domains.clear(); }
-export interface Domain { biome: BiomeId; angByte: number; cos: number; sin: number; w: number; h: number }
-export function domainOf(i: number, j: number, fallback: BiomeId): Domain {
+export function setFieldContext(f: ((x: number, z: number) => LandId) | null) { biomeOf = f; domains.clear(); }
+export interface Domain { biome: LandId; angByte: number; cos: number; sin: number; w: number; h: number }
+export function domainOf(i: number, j: number, fallback: LandId): Domain {
   const key = `${i},${j}`; let d = domains.get(key); if (d) return d; const biome = biomeOf ? biomeOf((i + 0.5) * DOMAIN, (j + 0.5) * DOMAIN) : fallback, angByte = Math.floor(hash2(i + 71, j - 33) * 255), a = (angByte / 255) * Math.PI, size = BIOMES[biome].field.size;
   d = { biome, angByte, cos: Math.cos(a), sin: Math.sin(a), w: size * 1.05, h: size * 0.56 }; if (biomeOf) { if (domains.size > 6000) domains.clear(); domains.set(key, d); } return d;
 }
 const h1 = (a: number, b: number) => hash2(a, b) - 0.5;
 /** Large-scale warp so cart tracks and field rows bend; same sines in GLSL with phases kept small. */
 export const WARP = [173, 311, 197, 283] as const;
-export function parcelAt(x: number, z: number, biome: BiomeId, out: Parcel = {} as Parcel): Parcel {
+export function parcelAt(x: number, z: number, biome: LandId, out: Parcel = {} as Parcel): Parcel {
   const wx = x + 16 * Math.sin(z / WARP[0]) + 22 * Math.sin(z / WARP[1]), wz = z + 16 * Math.sin(x / WARP[2]) + 22 * Math.sin(x / WARP[3]);
   // neighbourhood ("domain") on a jittered brick lattice
   let v = wz / DOMAIN, dj = Math.floor(v); const rb = (j: number) => j + h1(j, 911) * 0.5; if (v < rb(dj)) dj--; else if (v >= rb(dj + 1)) dj++;

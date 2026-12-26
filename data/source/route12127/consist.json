@@ -1,0 +1,140 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "not listed on the pages read",
+   "approx": true
+  },
+  {
+   "label": "GRD",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "guard, luggage and disabled-access coach"
+  },
+  {
+   "label": "D1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D4",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D5",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D6",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "D7",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D8",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "D9",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper",
+   "real": "second sitting; general coach used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "GN1",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN2",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "GN3",
+   "kind": "general",
+   "asset": "lhb_general",
+   "interior": "int_sleeper"
+  },
+  {
+   "label": "PWR",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "lhb_red",
+ "source": "Order from etrain.info (engine, guard, D1 to D6, C1, C2, D7 to D9, three general, power car); ixigo has D10 and two general. LHB coaches in red and grey are our estimate. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 16,
+ "reversals": [],
+ "runningDays": "daily",
+ "days": 127,
+ "sources": [
+  "https://etrain.info/train/12127/schedule",
+  "https://www.ixigo.com/trains/12127"
+ ]
+}

@@ -38,7 +38,7 @@ abstract class Onboard implements Rig {
 }
 
 /** Where a numbered berth puts your head. Bay order as in LHB coaches: 1-3 facing 4-6 on the left, 7 and 8 along the right. */
-interface Berth { bay: number; side: -1 | 1; facing: -1 | 1; x: number; y: number; z: number; lying: boolean; /** first look from straight ahead, degrees */ look?: number }
+interface Berth { bay: number; side: -1 | 1; facing: -1 | 1; x: number; y: number; z: number; lying: boolean; /** first look from straight ahead, degrees */ look?: number; /** degrees more on an upright screen */ turn?: number }
 function berth(n: number, bays: number, bay0: number): Berth {
   const i = clamp(Math.floor((n - 1) / 8), 0, bays - 1), k = ((n - 1) % 8) + 1, c = bay0 + i * LHB.bay, fl = LHB.floor;
   if (k === 7) return { bay: i, side: 1, facing: 1, x: c - 0.5, y: fl + 1.19, z: 1.0, lying: false };
@@ -49,21 +49,21 @@ function berth(n: number, bays: number, bay0: number): Berth {
 
 /** The window seat. */
 export class SeatRig extends Onboard {
-  readonly mode = 'seat'; label = 'S5'; number = 39; private b: Berth = berth(39, 10, LHB.bay0); out = new THREE.Vector3(0, 0, 1); private standing = false; private up = new Spring(0, 5.5); private walkX = 0; private vx = 0; private lean = new Spring(0, 4.5); private pos = new THREE.Vector3(); private placed = false; private chosen = false;
+  readonly mode = 'seat'; label = 'S5'; number = 39; private b: Berth = berth(39, 10, LHB.bay0); out = new THREE.Vector3(0, 0, 1); private standing = false; private up = new Spring(0, 5.5); private walkX = 0; private vx = 0; private lean = new Spring(0, 4.5); private pos = new THREE.Vector3(); private placed = false; private chosen = false; /** a berth or seat was named, not only a coach */ private numbered = false;
   enter(f: RigFrame) { this.resolve(f.ctx); this.snap(); this.standing = false; this.up.set(0); this.walkX = this.vx = 0; this.lean.set(0); this.placed = false; this.frameUp(f); }
   /** "S5-33", "S5", 33, "bay:6" or "side:L", as the interior system reads them. */
   choose(ctx: Ctx, v: string | number | boolean | undefined): boolean {
-    const w = /^\s*(bay|side)?[:= ]?\s*(\d+|[LR])\s*$/i.exec(String(v ?? '')); if (w && (w[1] || /[LR]/i.test(w[2]))) { const right = this.b.side > 0, bay = this.b.bay; const own = ctx.route.consist.coaches[this.index]?.interior; if (isSeatInterior(own)) this.number = seatAtBay(own, w[1]?.toLowerCase() === 'bay' ? +w[2] : bay + 1, w[1]?.toLowerCase() === 'bay' ? this.b.side : /R/i.test(w[2]) ? 1 : -1); else this.number = w[1]?.toLowerCase() === 'bay' ? (clamp(+w[2], 1, 10) - 1) * 8 + (right ? 7 : 1) : bay * 8 + (/R/i.test(w[2]) ? 7 : 1); this.chosen = true; this.resolve(ctx); return true; }
-    const m = /^\s*([A-Za-z]+\d*)?\s*[-\s/]?\s*(\d+)?\s*$/.exec(String(v ?? '')); if (!m || (!m[1] && !m[2])) return false; if (m[1] && /[A-Za-z]/.test(m[1])) { const l = m[1].toUpperCase(); if (!ctx.route.consist.coaches.some((c) => c.label.toUpperCase() === l)) return false; this.label = l; } if (m[2]) this.number = clamp(+m[2], 1, 90); this.chosen = true; this.resolve(ctx); return true;
+    const w = /^\s*(bay|side)?[:= ]?\s*(\d+|[LR])\s*$/i.exec(String(v ?? '')); if (w && (w[1] || /[LR]/i.test(w[2]))) { const right = this.b.side > 0, bay = this.b.bay; const own = ctx.route.consist.coaches[this.index]?.interior; if (isSeatInterior(own)) this.number = seatAtBay(own, w[1]?.toLowerCase() === 'bay' ? +w[2] : bay + 1, w[1]?.toLowerCase() === 'bay' ? this.b.side : /R/i.test(w[2]) ? 1 : -1); else this.number = w[1]?.toLowerCase() === 'bay' ? (clamp(+w[2], 1, 10) - 1) * 8 + (right ? 7 : 1) : bay * 8 + (/R/i.test(w[2]) ? 7 : 1); this.chosen = this.numbered = true; this.resolve(ctx); return true; }
+    const m = /^\s*([A-Za-z]+\d*)?\s*[-\s/]?\s*(\d+)?\s*$/.exec(String(v ?? '')); if (!m || (!m[1] && !m[2])) return false; if (m[1] && /[A-Za-z]/.test(m[1])) { const l = m[1].toUpperCase(); if (!ctx.route.consist.coaches.some((c) => c.label.toUpperCase() === l)) return false; this.label = l; } if (m[2]) { this.number = clamp(+m[2], 1, 90); this.numbered = true; } this.chosen = true; this.resolve(ctx); return true;
   }
   resolve(ctx: Ctx) {
     const c = ctx.route.consist.coaches; let i = c.findIndex((q) => q.label.toUpperCase() === this.label); if (i < 0 || (!this.chosen && c[i].kind === 'loco')) { const s = c.map((q, k) => [q, k] as const).filter(([q]) => q.interior || q.kind === 'sleeper'); i = (s[Math.floor(s.length / 2)] ?? [null, Math.min(1, c.length - 1)])[1]; if (c[i]) this.label = c[i].label.toUpperCase(); }
-    this.index = Math.max(0, i); const own = c[this.index]?.interior, ac = own === 'int_ac3'; if (isSeatInterior(own)) { if (!this.chosen || this.number > seatCount(own)) this.number = defaultSeat(own); const v = seatView(own, this.number); this.b = { bay: v.bay - 1, side: v.side, facing: v.facing, x: v.x, y: v.y, z: v.z, lying: false, look: v.look }; } else this.b = ac ? berth(Math.min(this.number, 72), 9, -7.2) : berth(this.number, 10, LHB.bay0); this.out.set(0, 0.06, this.b.side);
+    this.index = Math.max(0, i); const own = c[this.index]?.interior, ac = own === 'int_ac3'; if (!this.numbered) this.number = 39; if (isSeatInterior(own)) { if (!this.numbered || this.number > seatCount(own)) this.number = defaultSeat(own); const v = seatView(own, this.number); this.b = { bay: v.bay - 1, side: v.side, facing: v.facing, x: v.x, y: v.y, z: v.z - (own === 'int_emu' ? v.side * 0.13 : 0), lying: false, look: v.look, turn: own === 'int_chair' ? -4 : -5 /* the pane is a hand's breadth away: looking out squarely would show no coach at all */ }; } else this.b = ac ? berth(Math.min(this.number, 72), 9, -7.2) : berth(this.number, 10, LHB.bay0); this.out.set(0, 0.06, this.b.side);
   }
   /** First look: past the window frame, the land running toward you. */
   frameUp(f: RigFrame) { const v = this.view(f.tall); this.look.set(v.yaw, v.pitch, lerp(60, 72, f.tall)); }
   /** Upper berths have no window of their own: from up there you look down across the bay to the far windows. */
-  private view(tall: number) { const { side, facing, lying, look } = this.b, off = (lying ? -34 : look !== undefined ? look + 24 * tall : lerp(48, 39, tall)) * RAD; return { yaw: facing > 0 ? side * off : side * (Math.PI - off), pitch: lying ? -0.42 : -0.045 }; }
+  private view(tall: number) { const { side, facing, lying, look, turn } = this.b, off = (lying ? -34 : look !== undefined ? look + (turn ?? 24) * tall : lerp(48, 39, tall)) * RAD; return { yaw: facing > 0 ? side * off : side * (Math.PI - off), pitch: lying ? -0.42 : -0.045 }; }
   toggleStand() { this.standing = !this.standing; if (!this.standing) { this.vx = 0; const v = this.view(this.tall); this.look.glide(v.yaw, v.pitch); } else this.look.glide(this.b.facing > 0 ? this.b.side * 0.07 : this.b.side * (Math.PI - 0.07), -0.1); }
   private tall = 0;
   get stands() { return this.standing; }

@@ -1,0 +1,141 @@
+{
+ "coaches": [
+  {
+   "label": "C14",
+   "kind": "loco",
+   "asset": "vande_dtc",
+   "real": "driving car, chair car",
+   "approx": true
+  },
+  {
+   "label": "C13",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C12",
+   "kind": "chair",
+   "asset": "vande_tc",
+   "real": "pantograph car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C11",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C10",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C9",
+   "kind": "chair",
+   "asset": "vande_tc",
+   "real": "pantograph car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C8",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "E2",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, executive class",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "E1",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, executive class",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C7",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C6",
+   "kind": "chair",
+   "asset": "vande_tc",
+   "real": "pantograph car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C5",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "vande_tc",
+   "real": "pantograph car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "vande_mc",
+   "real": "saloon car, chair car",
+   "approx": true,
+   "interior": "int_chair"
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "vande_dtc",
+   "real": "driving car, chair car",
+   "approx": true
+  }
+ ],
+ "livery": "vandebharat",
+ "source": "Order from etrain.info (C14 to C8, E2, E1, C7 to C1). Drawn as the real kind of trainset: a cab at each end, no separate engine. Which colours this rake wears is our estimate.",
+ "approx": true,
+ "vmaxKmh": 130,
+ "coachCount": 16,
+ "reversals": [],
+ "runningDays": "every day but Wednesday",
+ "days": 119,
+ "sources": [
+  "https://etrain.info/train/20902/schedule"
+ ]
+}

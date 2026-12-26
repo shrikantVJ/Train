@@ -4,7 +4,7 @@ import { unpack } from './pack';
 export const DAY = 1440, IST = 330, D2R = Math.PI / 180, MISSING = 65535;
 export const metres = (la: number, lo: number, lb: number, lp: number) => 111195 * Math.hypot(la - lb, (lo - lp) * Math.cos(((la + lb) / 2) * D2R));
 
-export class Network {
+class Timetable {
   readonly code: string[]; readonly name: string[]; readonly state: string[]; readonly zone: string[]; readonly lat: Float64Array; readonly lon: Float64Array; /** bit 0: place estimated, bit 1: timing point without a platform */ readonly approx: Uint8Array;
   readonly trains: TrainSummary[]; readonly index = new Map<string, number>(); readonly stIndex = new Map<string, number>();
   /** per train: first row in the stop arrays (length n+1) */ readonly first: Uint32Array; readonly dep: Uint16Array; readonly days: Uint8Array; readonly flag: Uint8Array;
@@ -12,7 +12,8 @@ export class Network {
   /** hop i -> i+1: edge number, negative-1 coded when travelled backwards */ readonly hop: Int32Array;
   readonly edFirst: Uint32Array; readonly px: Float32Array; readonly py: Float32Array; readonly pl: Float32Array; readonly edLen: Uint32Array; readonly edA: Uint16Array; readonly edB: Uint16Array;
   constructor(buf: ArrayBuffer) {
-    const { head, sec } = unpack(buf), split = (s: string) => s.split('|'); this.code = split(head.stCode); this.name = split(head.stName); this.state = split(head.stState); this.zone = split(head.stZone); this.code.forEach((c, i) => this.stIndex.set(c, i));
+    // Sections used as they are get their own memory, so the file itself can go.
+    const { head, sec: view } = unpack(buf), own = new Set(['stFlag', 'edA', 'trDep', 'trDays', 'trFlag', 'sqSt']), sec = (k: string) => (own.has(k) ? view(k).slice() : view(k)) as ReturnType<typeof view>, split = (s: string) => s.split('|'); this.code = split(head.stCode); this.name = split(head.stName); this.state = split(head.stState); this.zone = split(head.stZone); this.code.forEach((c, i) => this.stIndex.set(c, i));
     this.lat = Float64Array.from(sec('stLat'), (v) => v / 1e5); this.lon = Float64Array.from(sec('stLon'), (v) => v / 1e5); this.approx = sec('stFlag') as Uint8Array;
     // edges
     const eA = (this.edA = sec('edA') as Uint16Array), dB = sec('edB'), eN = sec('edN'), dx = sec('edX'), dy = sec('edY'), ne = eA.length; this.edB = Uint16Array.from(eA, (a, i) => a + dB[i]); this.edLen = new Uint32Array(ne); this.edFirst = new Uint32Array(ne + 1); this.px = new Float32Array(dx.length); this.py = new Float32Array(dx.length); this.pl = new Float32Array(dx.length);
@@ -73,3 +74,7 @@ export class Network {
     const w = this.pl[i + 1] > this.pl[i] ? (x - this.pl[i]) / (this.pl[i + 1] - this.pl[i]) : 0, dx = this.px[i + 1] - this.px[i], dy = this.py[i + 1] - this.py[i], s = h < 0 ? -1 : 1; out[o] = this.px[i] + dx * w; out[o + 1] = this.py[i] + dy * w; out[o + 2] = Math.atan2(dx * s * Math.cos(this.py[i] * D2R), dy * s);
   }
 }
+/** The map, the ride and the panels all ask for the timetable; one copy (15 MB) serves them all. */
+let shared: { size: number; net: WeakRef<Timetable> } | null = null;
+export type Network = Timetable;
+export const Network = function (buf: ArrayBuffer): Timetable { const had = shared?.size === buf.byteLength ? shared.net.deref() : undefined; if (had) return had; const net = new Timetable(buf); shared = { size: buf.byteLength, net: new WeakRef(net) }; return net; } as unknown as new (buf: ArrayBuffer) => Timetable;

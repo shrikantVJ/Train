@@ -1,0 +1,4466 @@
+[
+ {
+  "type": "town",
+  "lat": 14.82062,
+  "lon": 74.18278,
+  "nearStation": "KAWR",
+  "kmFromOrigin": 0.02,
+  "kmTrack": 0.02,
+  "lengthM": 3902,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Karwar",
+  "params": {
+   "pop": 77139,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Karwar"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.80235,
+  "lon": 74.18432,
+  "nearStation": "KAWR",
+  "kmFromOrigin": 2.05,
+  "kmTrack": 2.04,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 79",
+  "params": {
+   "number": 79,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.76855,
+  "lon": 74.204,
+  "nearStation": "KAWR",
+  "kmFromOrigin": 6.82,
+  "kmTrack": 6.8,
+  "lengthM": 2950,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Karwar tunnel (no. 80)",
+  "params": {
+   "number": 80,
+   "lengthSourced": 1,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (2,950 m, Karwar to Harwada); place between them estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 14.76125,
+  "lon": 74.20038,
+  "nearStation": "KAWR",
+  "kmFromOrigin": 6.82,
+  "kmTrack": 6.8,
+  "lengthM": 5000,
+  "side": 1,
+  "offsetM": 1245,
+  "name": "Hills behind Karwar",
+  "params": {
+   "height": 230,
+   "radius": 1500,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "road",
+  "lat": 14.76323,
+  "lon": 74.21553,
+  "nearStation": "HAA",
+  "kmFromOrigin": 8.19,
+  "kmTrack": 8.16,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 14.73687,
+  "lon": 74.21923,
+  "nearStation": "HAA",
+  "kmFromOrigin": 9.55,
+  "kmTrack": 9.52,
+  "lengthM": 5000,
+  "side": 1,
+  "offsetM": 2500,
+  "name": "Karwar naval base",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Karwar"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.7503,
+  "lon": 74.24536,
+  "nearStation": "HAA",
+  "kmFromOrigin": 11.74,
+  "kmTrack": 11.7,
+  "lengthM": 300,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 81",
+  "params": {
+   "number": 81,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "road",
+  "lat": 14.74046,
+  "lon": 74.26323,
+  "nearStation": "HAA",
+  "kmFromOrigin": 14.08,
+  "kmTrack": 14.03,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.73644,
+  "lon": 74.27789,
+  "nearStation": "HAA",
+  "kmFromOrigin": 15.8,
+  "kmTrack": 15.74,
+  "lengthM": 180,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 82",
+  "params": {
+   "number": 82,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.72767,
+  "lon": 74.2878,
+  "nearStation": "HAA",
+  "kmFromOrigin": 17.24,
+  "kmTrack": 17.18,
+  "lengthM": 230,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 83",
+  "params": {
+   "number": 83,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.69982,
+  "lon": 74.30328,
+  "nearStation": "HAA",
+  "kmFromOrigin": 20.82,
+  "kmTrack": 20.75,
+  "lengthM": 2830,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Honnavar tunnel (no. 84)",
+  "params": {
+   "number": 84,
+   "lengthSourced": 1,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (2,830 m; the list puts it between Harwada and Ankola); place between them estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 14.73034,
+  "lon": 74.33991,
+  "nearStation": "HAA",
+  "kmFromOrigin": 20.82,
+  "kmTrack": 20.75,
+  "lengthM": 12000,
+  "side": -1,
+  "offsetM": 5200,
+  "name": "Sahyadri wall behind Ankola",
+  "params": {
+   "height": 480,
+   "radius": 3600,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "road",
+  "lat": 14.6923,
+  "lon": 74.30997,
+  "nearStation": "ANKL",
+  "kmFromOrigin": 21.92,
+  "kmTrack": 21.84,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 52 crossing",
+  "params": {
+   "ref": "NH 52",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "town",
+  "lat": 14.64562,
+  "lon": 74.33181,
+  "nearStation": "ANKL",
+  "kmFromOrigin": 27.95,
+  "kmTrack": 27.85,
+  "lengthM": 2286,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Ankola",
+  "params": {
+   "pop": 22249,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "landmark",
+  "lat": 14.64785,
+  "lon": 74.33477,
+  "nearStation": "ANKL",
+  "kmFromOrigin": 28.0,
+  "kmTrack": 27.9,
+  "lengthM": 30,
+  "side": -1,
+  "offsetM": 400,
+  "name": "Village temple near Ankola",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "temple_village",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village shrine, artistic"
+ },
+ {
+  "type": "river",
+  "lat": 14.61709,
+  "lon": 74.35287,
+  "nearStation": "ANKL",
+  "kmFromOrigin": 32.0,
+  "kmTrack": 31.8,
+  "lengthM": 460,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gangavali",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 14.61709,
+  "lon": 74.35287,
+  "nearStation": "ANKL",
+  "kmFromOrigin": 32.0,
+  "kmTrack": 31.8,
+  "lengthM": 460,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gangavali bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 11,
+   "river": "Gangavali",
+   "spanM": 33,
+   "spans": 14,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 14.61634,
+  "lon": 74.35319,
+  "nearStation": "GOK",
+  "kmFromOrigin": 32.09,
+  "kmTrack": 31.89,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 14.55634,
+  "lon": 74.30391,
+  "nearStation": "GOK",
+  "kmFromOrigin": 36.0,
+  "kmTrack": 35.7,
+  "lengthM": 800,
+  "side": 1,
+  "offsetM": 7500,
+  "name": "Gokarna, temple town by the sea",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 14.51962,
+  "lon": 74.40953,
+  "nearStation": "GOK",
+  "kmFromOrigin": 44.75,
+  "kmTrack": 44.4,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 14.50952,
+  "lon": 74.42073,
+  "nearStation": "KT",
+  "kmFromOrigin": 46.45,
+  "kmTrack": 46.09,
+  "lengthM": 520,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Aghanashini",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 14.50952,
+  "lon": 74.42073,
+  "nearStation": "KT",
+  "kmFromOrigin": 46.45,
+  "kmTrack": 46.09,
+  "lengthM": 520,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Aghanashini bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 11,
+   "river": "Aghanashini",
+   "spanM": 33,
+   "spans": 16,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 14.48242,
+  "lon": 74.431,
+  "nearStation": "KT",
+  "kmFromOrigin": 49.7,
+  "kmTrack": 49.33,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.47774,
+  "lon": 74.42925,
+  "nearStation": "KT",
+  "kmFromOrigin": 50.25,
+  "kmTrack": 49.88,
+  "lengthM": 340,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 85",
+  "params": {
+   "number": 85,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "landmark",
+  "lat": 14.43616,
+  "lon": 74.4173,
+  "nearStation": "KT",
+  "kmFromOrigin": 55.0,
+  "kmTrack": 54.6,
+  "lengthM": 30,
+  "side": 1,
+  "offsetM": 400,
+  "name": "Village temple near Kumta",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "temple_village",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village shrine, artistic"
+ },
+ {
+  "type": "town",
+  "lat": 14.43732,
+  "lon": 74.42089,
+  "nearStation": "KT",
+  "kmFromOrigin": 55.07,
+  "kmTrack": 54.67,
+  "lengthM": 2572,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kumta",
+  "params": {
+   "pop": 29266,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 14.43196,
+  "lon": 74.42408,
+  "nearStation": "KT",
+  "kmFromOrigin": 55.78,
+  "kmTrack": 55.35,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "cutting",
+  "lat": 14.42077,
+  "lon": 74.42484,
+  "nearStation": "KT",
+  "kmFromOrigin": 57.1,
+  "kmTrack": 56.62,
+  "lengthM": 500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Laterite cutting near Kumta",
+  "params": {
+   "depth": 12,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "laterite uplands of the Malabar coast, general geography; place and depth estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.40293,
+  "lon": 74.42852,
+  "nearStation": "KT",
+  "kmFromOrigin": 59.2,
+  "kmTrack": 58.65,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 86",
+  "params": {
+   "number": 86,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.37889,
+  "lon": 74.43321,
+  "nearStation": "KT",
+  "kmFromOrigin": 62.0,
+  "kmTrack": 61.35,
+  "lengthM": 450,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 87",
+  "params": {
+   "number": 87,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "hill",
+  "lat": 14.37881,
+  "lon": 74.44435,
+  "nearStation": "KT",
+  "kmFromOrigin": 62.0,
+  "kmTrack": 61.35,
+  "lengthM": 4500,
+  "side": -1,
+  "offsetM": 1245,
+  "name": "Ridge near Kumta",
+  "params": {
+   "height": 150,
+   "radius": 1500,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.34853,
+  "lon": 74.42894,
+  "nearStation": "HNA",
+  "kmFromOrigin": 65.5,
+  "kmTrack": 64.72,
+  "lengthM": 300,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 88",
+  "params": {
+   "number": 88,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "town",
+  "lat": 14.31776,
+  "lon": 74.43262,
+  "nearStation": "HNA",
+  "kmFromOrigin": 69.05,
+  "kmTrack": 68.15,
+  "lengthM": 2142,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Honnavar",
+  "params": {
+   "pop": 19109,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 14.28429,
+  "lon": 74.45379,
+  "nearStation": "HNA",
+  "kmFromOrigin": 73.62,
+  "kmTrack": 72.77,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 69 crossing",
+  "params": {
+   "ref": "NH 69",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 14.2645,
+  "lon": 74.46276,
+  "nearStation": "HNA",
+  "kmFromOrigin": 76.07,
+  "kmTrack": 75.25,
+  "lengthM": 2060,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sharavati",
+  "params": {},
+  "approx": false,
+  "source": "https://icjonline.com/static/downloads/pdf/concrete-bridges/section-4/3.pdf (2.06 km, 55 spans of 33 m and 11 of 22.8 m) ; https://en.wikipedia.org/wiki/Sharavati_Bridge"
+ },
+ {
+  "type": "bridge",
+  "lat": 14.2645,
+  "lon": 74.46276,
+  "nearStation": "HNA",
+  "kmFromOrigin": 76.07,
+  "kmTrack": 75.25,
+  "lengthM": 2060,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sharavati bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 11,
+   "river": "Sharavati",
+   "spanM": 31.2,
+   "spans": 66,
+   "node": "psc_girder_span",
+   "note": "66 spans; the average length is used"
+  },
+  "approx": false,
+  "source": "https://icjonline.com/static/downloads/pdf/concrete-bridges/section-4/3.pdf (2.06 km, 55 spans of 33 m and 11 of 22.8 m) ; https://en.wikipedia.org/wiki/Sharavati_Bridge"
+ },
+ {
+  "type": "hill",
+  "lat": 14.22453,
+  "lon": 74.49515,
+  "nearStation": "MANK",
+  "kmFromOrigin": 81.32,
+  "kmTrack": 80.56,
+  "lengthM": 7000,
+  "side": -1,
+  "offsetM": 2600,
+  "name": "Honnavar hills",
+  "params": {
+   "height": 210,
+   "radius": 2200,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 14.14658,
+  "lon": 74.50357,
+  "nearStation": "MANK",
+  "kmFromOrigin": 89.96,
+  "kmTrack": 89.3,
+  "lengthM": 220,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 89",
+  "params": {
+   "number": 89,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "cutting",
+  "lat": 14.11968,
+  "lon": 74.50615,
+  "nearStation": "MRDW",
+  "kmFromOrigin": 92.9,
+  "kmTrack": 92.28,
+  "lengthM": 500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Laterite cutting near Murdeshwar",
+  "params": {
+   "depth": 10,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "laterite uplands of the Malabar coast, general geography; place and depth estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 14.0943,
+  "lon": 74.4852,
+  "nearStation": "MRDW",
+  "kmFromOrigin": 95.54,
+  "kmTrack": 94.92,
+  "lengthM": 60,
+  "side": 1,
+  "offsetM": 2229,
+  "name": "Great Shiva of Murdeshwar",
+  "params": {
+   "note": "statue 37 m high on a headland; no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Murdeshwar"
+ },
+ {
+  "type": "landmark",
+  "lat": 14.0943,
+  "lon": 74.486,
+  "nearStation": "MRDW",
+  "kmFromOrigin": 95.54,
+  "kmTrack": 94.93,
+  "lengthM": 60,
+  "side": 1,
+  "offsetM": 2143,
+  "name": "Raja Gopura, Murdeshwar",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "rajagopuram_srirangam",
+   "note": "stand-in tower; the real one has 20 storeys"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Murdeshwar"
+ },
+ {
+  "type": "hill",
+  "lat": 14.07015,
+  "lon": 74.59057,
+  "nearStation": "CTTP",
+  "kmFromOrigin": 104.0,
+  "kmTrack": 103.16,
+  "lengthM": 14000,
+  "side": -1,
+  "offsetM": 7000,
+  "name": "Sahyadri wall behind Bhatkal",
+  "params": {
+   "height": 620,
+   "radius": 4200,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "river",
+  "lat": 14.02175,
+  "lon": 74.54638,
+  "nearStation": "CTTP",
+  "kmFromOrigin": 105.61,
+  "kmTrack": 104.73,
+  "lengthM": 130,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Venkatapur",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 14.02175,
+  "lon": 74.54638,
+  "nearStation": "CTTP",
+  "kmFromOrigin": 105.61,
+  "kmTrack": 104.73,
+  "lengthM": 130,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Venkatapur bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Venkatapur",
+   "spanM": 30.5,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.98583,
+  "lon": 74.56153,
+  "nearStation": "BTJL",
+  "kmFromOrigin": 110.0,
+  "kmTrack": 109.0,
+  "lengthM": 40,
+  "side": 1,
+  "offsetM": 600,
+  "name": "Mosque at Bhatkal",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "mosque_small",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical small town mosque, artistic"
+ },
+ {
+  "type": "town",
+  "lat": 13.9884,
+  "lon": 74.56643,
+  "nearStation": "BTJL",
+  "kmFromOrigin": 110.02,
+  "kmTrack": 109.02,
+  "lengthM": 2673,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bhatkal",
+  "params": {
+   "pop": 32000,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "river",
+  "lat": 13.97119,
+  "lon": 74.57469,
+  "nearStation": "BTJL",
+  "kmFromOrigin": 112.14,
+  "kmTrack": 111.13,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sharabi",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.97119,
+  "lon": 74.57469,
+  "nearStation": "BTJL",
+  "kmFromOrigin": 112.14,
+  "kmTrack": 111.13,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sharabi bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Sharabi",
+   "spanM": 18.3,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 13.95533,
+  "lon": 74.58595,
+  "nearStation": "SHMI",
+  "kmFromOrigin": 114.29,
+  "kmTrack": 113.26,
+  "lengthM": 280,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 90",
+  "params": {
+   "number": 90,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "road",
+  "lat": 13.94532,
+  "lon": 74.59117,
+  "nearStation": "SHMI",
+  "kmFromOrigin": 115.55,
+  "kmTrack": 114.51,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 13.89972,
+  "lon": 74.60827,
+  "nearStation": "SHMI",
+  "kmFromOrigin": 121.07,
+  "kmTrack": 120.0,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Konkan tunnel 91",
+  "params": {
+   "number": 91,
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "https://konkanrailway.com/salient_features (91 tunnels) ; https://www.mdwiki.org/wiki/List_of_rail_tunnels_in_India_by_length (numbers of its neighbours); place and length distributed by us"
+ },
+ {
+  "type": "road",
+  "lat": 13.88896,
+  "lon": 74.61796,
+  "nearStation": "BYNR",
+  "kmFromOrigin": 122.66,
+  "kmTrack": 121.57,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 66 crossing",
+  "params": {
+   "ref": "NH 66",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "cutting",
+  "lat": 13.85977,
+  "lon": 74.64068,
+  "nearStation": "BYNR",
+  "kmFromOrigin": 126.78,
+  "kmTrack": 125.64,
+  "lengthM": 500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Laterite cutting near Byndoor",
+  "params": {
+   "depth": 9,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "laterite uplands of the Malabar coast, general geography; place and depth estimated"
+ },
+ {
+  "type": "road",
+  "lat": 13.85623,
+  "lon": 74.64092,
+  "nearStation": "BYNR",
+  "kmFromOrigin": 127.18,
+  "kmTrack": 126.03,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 766C crossing",
+  "params": {
+   "ref": "NH 766C",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 13.85061,
+  "lon": 74.77484,
+  "nearStation": "BYNR",
+  "kmFromOrigin": 127.96,
+  "kmTrack": 126.8,
+  "lengthM": 16000,
+  "side": -1,
+  "offsetM": 14500,
+  "name": "Kodachadri range",
+  "params": {
+   "height": 900,
+   "radius": 5200,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.73575,
+  "lon": 74.65293,
+  "nearStation": "SEN",
+  "kmFromOrigin": 140.71,
+  "kmTrack": 139.29,
+  "lengthM": 2500,
+  "side": 1,
+  "offsetM": 1200,
+  "name": "Maravanthe beach",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 13.68175,
+  "lon": 74.71922,
+  "nearStation": "SEN",
+  "kmFromOrigin": 151.25,
+  "kmTrack": 149.61,
+  "lengthM": 330,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Souparnika",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.68175,
+  "lon": 74.71922,
+  "nearStation": "SEN",
+  "kmFromOrigin": 151.25,
+  "kmTrack": 149.61,
+  "lengthM": 330,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Souparnika bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Souparnika",
+   "spanM": 30.5,
+   "spans": 11,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 13.64451,
+  "lon": 74.72459,
+  "nearStation": "KUDA",
+  "kmFromOrigin": 155.48,
+  "kmTrack": 153.75,
+  "lengthM": 420,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Panchagangavali",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.64451,
+  "lon": 74.72459,
+  "nearStation": "KUDA",
+  "kmFromOrigin": 155.48,
+  "kmTrack": 153.75,
+  "lengthM": 420,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Panchagangavali bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Panchagangavali",
+   "spanM": 30.5,
+   "spans": 14,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "town",
+  "lat": 13.61389,
+  "lon": 74.72887,
+  "nearStation": "KUDA",
+  "kmFromOrigin": 158.95,
+  "kmTrack": 157.15,
+  "lengthM": 2616,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kundapura",
+  "params": {
+   "pop": 30444,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.61387,
+  "lon": 74.73214,
+  "nearStation": "KUDA",
+  "kmFromOrigin": 159.0,
+  "kmTrack": 157.2,
+  "lengthM": 30,
+  "side": -1,
+  "offsetM": 350,
+  "name": "Village temple near Kundapura",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "temple_village",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village shrine, artistic"
+ },
+ {
+  "type": "river",
+  "lat": 13.58573,
+  "lon": 74.73273,
+  "nearStation": "KUDA",
+  "kmFromOrigin": 162.2,
+  "kmTrack": 160.28,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Haladi",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.58573,
+  "lon": 74.73273,
+  "nearStation": "KUDA",
+  "kmFromOrigin": 162.2,
+  "kmTrack": 160.28,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Haladi bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Haladi",
+   "spanM": 30.5,
+   "spans": 9,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 13.49615,
+  "lon": 74.74839,
+  "nearStation": "BKJ",
+  "kmFromOrigin": 172.6,
+  "kmTrack": 170.29,
+  "lengthM": 230,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sita",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.49615,
+  "lon": 74.74839,
+  "nearStation": "BKJ",
+  "kmFromOrigin": 172.6,
+  "kmTrack": 170.29,
+  "lengthM": 230,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sita bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Sita",
+   "spanM": 30.5,
+   "spans": 8,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.47569,
+  "lon": 74.75549,
+  "nearStation": "BKJ",
+  "kmFromOrigin": 175.0,
+  "kmTrack": 172.6,
+  "lengthM": 40,
+  "side": 1,
+  "offsetM": 500,
+  "name": "Church at Barkur",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "church_village",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village church, artistic"
+ },
+ {
+  "type": "river",
+  "lat": 13.4071,
+  "lon": 74.76599,
+  "nearStation": "BKJ",
+  "kmFromOrigin": 182.5,
+  "kmTrack": 180.8,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Swarna",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.4071,
+  "lon": 74.76599,
+  "nearStation": "BKJ",
+  "kmFromOrigin": 182.5,
+  "kmTrack": 180.8,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Swarna bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Swarna",
+   "spanM": 30.5,
+   "spans": 9,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 13.3454,
+  "lon": 74.77046,
+  "nearStation": "UD",
+  "kmFromOrigin": 188.96,
+  "kmTrack": 187.86,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 169A crossing",
+  "params": {
+   "ref": "NH 169A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.3412,
+  "lon": 74.7519,
+  "nearStation": "UD",
+  "kmFromOrigin": 189.32,
+  "kmTrack": 188.25,
+  "lengthM": 80,
+  "side": 1,
+  "offsetM": 2045,
+  "name": "Udupi Krishna temple",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "temple_village"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Udupi"
+ },
+ {
+  "type": "town",
+  "lat": 13.33515,
+  "lon": 74.77136,
+  "nearStation": "UD",
+  "kmFromOrigin": 190.0,
+  "kmTrack": 189.0,
+  "lengthM": 5119,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Udupi",
+  "params": {
+   "pop": 144960,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Udupi"
+ },
+ {
+  "type": "river",
+  "lat": 13.30949,
+  "lon": 74.7585,
+  "nearStation": "UD",
+  "kmFromOrigin": 193.36,
+  "kmTrack": 192.19,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Udyavara",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.30949,
+  "lon": 74.7585,
+  "nearStation": "UD",
+  "kmFromOrigin": 193.36,
+  "kmTrack": 192.19,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Udyavara bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Udyavara",
+   "spanM": 30.5,
+   "spans": 8,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "cutting",
+  "lat": 13.27331,
+  "lon": 74.75791,
+  "nearStation": "INJ",
+  "kmFromOrigin": 197.69,
+  "kmTrack": 196.28,
+  "lengthM": 500,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Laterite cutting near Innanje",
+  "params": {
+   "depth": 9,
+   "rock": "laterite"
+  },
+  "approx": true,
+  "source": "laterite uplands of the Malabar coast, general geography; place and depth estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.19641,
+  "lon": 74.76427,
+  "nearStation": "PDD",
+  "kmFromOrigin": 206.79,
+  "kmTrack": 204.9,
+  "lengthM": 30,
+  "side": 1,
+  "offsetM": 400,
+  "name": "Village temple near Padubidri",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "temple_village",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village shrine, artistic"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.13042,
+  "lon": 74.79222,
+  "nearStation": "NAND",
+  "kmFromOrigin": 216.19,
+  "kmTrack": 213.8,
+  "lengthM": 900,
+  "side": 1,
+  "offsetM": 1500,
+  "name": "Udupi power plant, Nandikoor",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "thermal_plant"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; stand-in model"
+ },
+ {
+  "type": "river",
+  "lat": 13.08254,
+  "lon": 74.80583,
+  "nearStation": "MULK",
+  "kmFromOrigin": 222.44,
+  "kmTrack": 219.72,
+  "lengthM": 210,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Shambhavi",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.08254,
+  "lon": 74.80583,
+  "nearStation": "MULK",
+  "kmFromOrigin": 222.44,
+  "kmTrack": 219.72,
+  "lengthM": 210,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Shambhavi bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Shambhavi",
+   "spanM": 30.5,
+   "spans": 7,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.06829,
+  "lon": 74.80911,
+  "nearStation": "MULK",
+  "kmFromOrigin": 224.0,
+  "kmTrack": 221.2,
+  "lengthM": 40,
+  "side": -1,
+  "offsetM": 400,
+  "name": "Church at Mulki",
+  "params": {
+   "asset": "lm_tamil",
+   "node": "church_village",
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical village church, artistic"
+ },
+ {
+  "type": "town",
+  "lat": 13.06884,
+  "lon": 74.80543,
+  "nearStation": "MULK",
+  "kmFromOrigin": 224.03,
+  "kmTrack": 221.23,
+  "lengthM": 2051,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Mulki",
+  "params": {
+   "pop": 17274,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "river",
+  "lat": 13.03737,
+  "lon": 74.80483,
+  "nearStation": "MULK",
+  "kmFromOrigin": 227.6,
+  "kmTrack": 224.84,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Nandini",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 13.03737,
+  "lon": 74.80483,
+  "nearStation": "MULK",
+  "kmFromOrigin": 227.6,
+  "kmTrack": 224.84,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Nandini bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Nandini",
+   "spanM": 30.5,
+   "spans": 6,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 12.94475,
+  "lon": 74.8741,
+  "nearStation": "SL",
+  "kmFromOrigin": 243.64,
+  "kmTrack": 240.16,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Phalguni",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.94475,
+  "lon": 74.8741,
+  "nearStation": "SL",
+  "kmFromOrigin": 243.64,
+  "kmTrack": 240.16,
+  "lengthM": 260,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Phalguni bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 9,
+   "river": "Phalguni",
+   "spanM": 30.5,
+   "spans": 9,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 12.88684,
+  "lon": 74.88588,
+  "nearStation": "SL",
+  "kmFromOrigin": 251.19,
+  "kmTrack": 247.15,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 169 crossing",
+  "params": {
+   "ref": "NH 169",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 12.88251,
+  "lon": 75.01482,
+  "nearStation": "BNTL",
+  "kmFromOrigin": 267.96,
+  "kmTrack": 262.68,
+  "lengthM": 320,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Netravati at Bantwal",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.88251,
+  "lon": 75.01482,
+  "nearStation": "BNTL",
+  "kmFromOrigin": 267.96,
+  "kmTrack": 262.68,
+  "lengthM": 320,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Netravati at Bantwal bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 12,
+   "river": "Netravati at Bantwal",
+   "spanM": 30.5,
+   "spans": 10,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 12.88216,
+  "lon": 75.03305,
+  "nearStation": "BNTL",
+  "kmFromOrigin": 270.49,
+  "kmTrack": 265.03,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 73 crossing",
+  "params": {
+   "ref": "NH 73",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "town",
+  "lat": 12.87784,
+  "lon": 75.03405,
+  "nearStation": "BNTL",
+  "kmFromOrigin": 271.02,
+  "kmTrack": 265.52,
+  "lengthM": 2947,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bantwal",
+  "params": {
+   "pop": 40155,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 12.79497,
+  "lon": 75.14426,
+  "nearStation": "KBPR",
+  "kmFromOrigin": 288.58,
+  "kmTrack": 282.45,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 275 crossing",
+  "params": {
+   "ref": "NH 275",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "town",
+  "lat": 12.76904,
+  "lon": 75.20399,
+  "nearStation": "KBPR",
+  "kmFromOrigin": 296.0,
+  "kmTrack": 289.6,
+  "lengthM": 3322,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Puttur",
+  "params": {
+   "pop": 53061,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Puttur,_Karnataka"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 12.73474,
+  "lon": 75.33003,
+  "nearStation": "NRJ",
+  "kmFromOrigin": 310.58,
+  "kmTrack": 304.15,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Narimogaru",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "landmark",
+  "lat": 12.73232,
+  "lon": 75.34387,
+  "nearStation": "KNYR",
+  "kmFromOrigin": 312.24,
+  "kmTrack": 305.8,
+  "lengthM": 12000,
+  "side": 1,
+  "offsetM": 60,
+  "name": "Rubber and areca gardens",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "levelcrossing",
+  "lat": 12.7188,
+  "lon": 75.49343,
+  "nearStation": "KDBA",
+  "kmFromOrigin": 330.23,
+  "kmTrack": 323.75,
+  "lengthM": 10,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Village road crossing near Kodimbala",
+  "params": {
+   "gated": 1,
+   "roadM": 4,
+   "typical": 1
+  },
+  "approx": true,
+  "source": "typical spacing, not surveyed; may be a bridge or underpass today"
+ },
+ {
+  "type": "river",
+  "lat": 12.71863,
+  "lon": 75.54499,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 335.89,
+  "kmTrack": 329.4,
+  "lengthM": 200,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kumaradhara",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.71863,
+  "lon": 75.54499,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 335.89,
+  "kmTrack": 329.4,
+  "lengthM": 200,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kumaradhara bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 10,
+   "river": "Kumaradhara",
+   "spanM": 30.5,
+   "spans": 7,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.74203,
+  "lon": 75.56695,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 339.65,
+  "kmTrack": 333.12,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 40",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 20,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.7438,
+  "lon": 75.57141,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 340.18,
+  "kmTrack": 333.64,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 39",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 4,
+   "pierHeightM": 21,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.74702,
+  "lon": 75.57497,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 340.72,
+  "kmTrack": 334.16,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 38",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 4,
+   "pierHeightM": 19,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.75024,
+  "lon": 75.57854,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 341.25,
+  "kmTrack": 334.68,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 57",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.75343,
+  "lon": 75.58214,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 341.78,
+  "kmTrack": 335.21,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 56",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.75662,
+  "lon": 75.58574,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 342.31,
+  "kmTrack": 335.73,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 37",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 21,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 12.66,
+  "lon": 75.69,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 342.49,
+  "kmTrack": 335.9,
+  "lengthM": 12000,
+  "side": 1,
+  "offsetM": 15588,
+  "name": "Pushpagiri",
+  "params": {
+   "height": 1450,
+   "radius": 4500,
+   "rock": "granite",
+   "shape": "ridge"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.76037,
+  "lon": 75.58849,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 342.85,
+  "kmTrack": 336.25,
+  "lengthM": 70,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 55",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.76457,
+  "lon": 75.58665,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 343.38,
+  "kmTrack": 336.77,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 36",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 27,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.76897,
+  "lon": 75.58795,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 343.91,
+  "kmTrack": 337.29,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 54",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.77355,
+  "lon": 75.58905,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 344.45,
+  "kmTrack": 337.82,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 53",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "river",
+  "lat": 12.77464,
+  "lon": 75.59005,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 344.61,
+  "kmTrack": 337.98,
+  "lengthM": 130,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gundia",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.77464,
+  "lon": 75.59005,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 344.61,
+  "kmTrack": 337.98,
+  "lengthM": 130,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Gundia bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 16,
+   "river": "Gundia",
+   "spanM": 30.5,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.77494,
+  "lon": 75.59322,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 344.98,
+  "kmTrack": 338.34,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 35",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 19,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.77495,
+  "lon": 75.59795,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 345.51,
+  "kmTrack": 338.86,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 52",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.77515,
+  "lon": 75.60267,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 346.04,
+  "kmTrack": 339.38,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 34",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 4,
+   "pierHeightM": 21,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 12.74,
+  "lon": 75.65,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 346.16,
+  "kmTrack": 339.5,
+  "lengthM": 12000,
+  "side": 1,
+  "offsetM": 6432,
+  "name": "Bisle forest hills",
+  "params": {
+   "height": 640,
+   "radius": 3400,
+   "rock": "granite",
+   "shape": "ridge"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.77925,
+  "lon": 75.60453,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 346.58,
+  "kmTrack": 339.91,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 51",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.78334,
+  "lon": 75.60226,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 347.11,
+  "kmTrack": 340.43,
+  "lengthM": 310,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 50",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.78592,
+  "lon": 75.59859,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 347.64,
+  "kmTrack": 340.95,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 33",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 4,
+   "pierHeightM": 37,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.7884,
+  "lon": 75.59551,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 348.18,
+  "kmTrack": 341.47,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 49",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.78958,
+  "lon": 75.59164,
+  "nearStation": "SBHR",
+  "kmFromOrigin": 348.71,
+  "kmTrack": 341.99,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 32",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 2,
+   "pierHeightM": 42,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.79388,
+  "lon": 75.59299,
+  "nearStation": "YDK",
+  "kmFromOrigin": 349.24,
+  "kmTrack": 342.52,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 48",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.79789,
+  "lon": 75.59493,
+  "nearStation": "YDK",
+  "kmFromOrigin": 349.77,
+  "kmTrack": 343.04,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 47",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.80206,
+  "lon": 75.59703,
+  "nearStation": "YDK",
+  "kmFromOrigin": 350.31,
+  "kmTrack": 343.56,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 31",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 16,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.80468,
+  "lon": 75.59386,
+  "nearStation": "YDK",
+  "kmFromOrigin": 350.84,
+  "kmTrack": 344.08,
+  "lengthM": 310,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 46",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.80132,
+  "lon": 75.59073,
+  "nearStation": "YDK",
+  "kmFromOrigin": 351.37,
+  "kmTrack": 344.6,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 30",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 33,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.79884,
+  "lon": 75.58715,
+  "nearStation": "YDK",
+  "kmFromOrigin": 351.9,
+  "kmTrack": 345.13,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 45",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.80269,
+  "lon": 75.58482,
+  "nearStation": "YDK",
+  "kmFromOrigin": 352.44,
+  "kmTrack": 345.65,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 44",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.80424,
+  "lon": 75.58075,
+  "nearStation": "YDK",
+  "kmFromOrigin": 352.97,
+  "kmTrack": 346.17,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 29",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 30,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.80676,
+  "lon": 75.57776,
+  "nearStation": "YDK",
+  "kmFromOrigin": 353.5,
+  "kmTrack": 346.69,
+  "lengthM": 310,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 43",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.81082,
+  "lon": 75.57981,
+  "nearStation": "YDK",
+  "kmFromOrigin": 354.04,
+  "kmTrack": 347.22,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 28",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 34,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "river",
+  "lat": 12.8149,
+  "lon": 75.57905,
+  "nearStation": "YDK",
+  "kmFromOrigin": 354.53,
+  "kmTrack": 347.7,
+  "lengthM": 140,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kempuhole",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.8149,
+  "lon": 75.57905,
+  "nearStation": "YDK",
+  "kmFromOrigin": 354.53,
+  "kmTrack": 347.7,
+  "lengthM": 140,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kempuhole bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 24,
+   "river": "Kempuhole",
+   "spanM": 30.5,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8151,
+  "lon": 75.57933,
+  "nearStation": "YDK",
+  "kmFromOrigin": 354.57,
+  "kmTrack": 347.74,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 42",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.81697,
+  "lon": 75.58359,
+  "nearStation": "YDK",
+  "kmFromOrigin": 355.1,
+  "kmTrack": 348.26,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 41",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82104,
+  "lon": 75.5859,
+  "nearStation": "YDK",
+  "kmFromOrigin": 355.63,
+  "kmTrack": 348.78,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 27",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 17,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82167,
+  "lon": 75.59056,
+  "nearStation": "YDK",
+  "kmFromOrigin": 356.17,
+  "kmTrack": 349.3,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 40",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82243,
+  "lon": 75.59533,
+  "nearStation": "YDK",
+  "kmFromOrigin": 356.7,
+  "kmTrack": 349.83,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 26",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 2,
+   "pierHeightM": 20,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82219,
+  "lon": 75.60017,
+  "nearStation": "YDK",
+  "kmFromOrigin": 357.23,
+  "kmTrack": 350.35,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 39",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8186,
+  "lon": 75.603,
+  "nearStation": "YDK",
+  "kmFromOrigin": 357.77,
+  "kmTrack": 350.87,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 38",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82062,
+  "lon": 75.60664,
+  "nearStation": "YDK",
+  "kmFromOrigin": 358.3,
+  "kmTrack": 351.39,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 25",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 2,
+   "pierHeightM": 22,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82127,
+  "lon": 75.61119,
+  "nearStation": "YDK",
+  "kmFromOrigin": 358.83,
+  "kmTrack": 351.91,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 37",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.8227,
+  "lon": 75.61579,
+  "nearStation": "YDK",
+  "kmFromOrigin": 359.36,
+  "kmTrack": 352.44,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 24",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 23,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8228,
+  "lon": 75.62057,
+  "nearStation": "YDK",
+  "kmFromOrigin": 359.9,
+  "kmTrack": 352.96,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 36",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82323,
+  "lon": 75.6254,
+  "nearStation": "YDK",
+  "kmFromOrigin": 360.43,
+  "kmTrack": 353.48,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 35",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82085,
+  "lon": 75.62944,
+  "nearStation": "YDK",
+  "kmFromOrigin": 360.96,
+  "kmTrack": 354.0,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 23",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 42,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.81765,
+  "lon": 75.6329,
+  "nearStation": "YDK",
+  "kmFromOrigin": 361.5,
+  "kmTrack": 354.53,
+  "lengthM": 70,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 34",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.81333,
+  "lon": 75.63319,
+  "nearStation": "YDK",
+  "kmFromOrigin": 362.03,
+  "kmTrack": 355.05,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 22",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 26,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.81016,
+  "lon": 75.63544,
+  "nearStation": "YDK",
+  "kmFromOrigin": 362.56,
+  "kmTrack": 355.57,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 33",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.81297,
+  "lon": 75.63922,
+  "nearStation": "YDK",
+  "kmFromOrigin": 363.09,
+  "kmTrack": 356.09,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 32",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.81659,
+  "lon": 75.64233,
+  "nearStation": "YDK",
+  "kmFromOrigin": 363.63,
+  "kmTrack": 356.61,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 21",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 26,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82111,
+  "lon": 75.64325,
+  "nearStation": "YDK",
+  "kmFromOrigin": 364.16,
+  "kmTrack": 357.14,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 31",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82108,
+  "lon": 75.64771,
+  "nearStation": "YDK",
+  "kmFromOrigin": 364.69,
+  "kmTrack": 357.66,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 20",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 4,
+   "pierHeightM": 16,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82151,
+  "lon": 75.65249,
+  "nearStation": "YDK",
+  "kmFromOrigin": 365.23,
+  "kmTrack": 358.18,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 30",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82516,
+  "lon": 75.65543,
+  "nearStation": "YDK",
+  "kmFromOrigin": 365.76,
+  "kmTrack": 358.7,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 29",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82524,
+  "lon": 75.65945,
+  "nearStation": "YDK",
+  "kmFromOrigin": 366.29,
+  "kmTrack": 359.22,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 19",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 21,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82079,
+  "lon": 75.65845,
+  "nearStation": "YDK",
+  "kmFromOrigin": 366.82,
+  "kmTrack": 359.75,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 28",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.81936,
+  "lon": 75.66192,
+  "nearStation": "YDK",
+  "kmFromOrigin": 367.36,
+  "kmTrack": 360.27,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 18",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 23,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82339,
+  "lon": 75.66437,
+  "nearStation": "YDK",
+  "kmFromOrigin": 367.89,
+  "kmTrack": 360.79,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 27",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82284,
+  "lon": 75.66873,
+  "nearStation": "YDK",
+  "kmFromOrigin": 368.42,
+  "kmTrack": 361.31,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 26",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82339,
+  "lon": 75.67267,
+  "nearStation": "YDK",
+  "kmFromOrigin": 368.95,
+  "kmTrack": 361.84,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 17",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 30,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8274,
+  "lon": 75.67505,
+  "nearStation": "YDK",
+  "kmFromOrigin": 369.49,
+  "kmTrack": 362.36,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 25",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82715,
+  "lon": 75.67965,
+  "nearStation": "YDK",
+  "kmFromOrigin": 370.02,
+  "kmTrack": 362.88,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 16",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 23,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82277,
+  "lon": 75.68079,
+  "nearStation": "YDK",
+  "kmFromOrigin": 370.55,
+  "kmTrack": 363.4,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 24",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.81972,
+  "lon": 75.68338,
+  "nearStation": "YDK",
+  "kmFromOrigin": 371.09,
+  "kmTrack": 363.92,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 23",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82202,
+  "lon": 75.68755,
+  "nearStation": "YDK",
+  "kmFromOrigin": 371.62,
+  "kmTrack": 364.45,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 15",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 36,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82437,
+  "lon": 75.69167,
+  "nearStation": "YDK",
+  "kmFromOrigin": 372.15,
+  "kmTrack": 364.97,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 22",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82545,
+  "lon": 75.69631,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 372.68,
+  "kmTrack": 365.49,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 14",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 4,
+   "pierHeightM": 38,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 12.8,
+  "lon": 75.72,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 373.1,
+  "kmTrack": 365.9,
+  "lengthM": 16000,
+  "side": 1,
+  "offsetM": 3725,
+  "name": "Ghat wall south of Yedakumeri",
+  "params": {
+   "height": 820,
+   "radius": 4200,
+   "rock": "granite",
+   "shape": "ridge"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.82778,
+  "lon": 75.70046,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 373.22,
+  "kmTrack": 366.01,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 21",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.83039,
+  "lon": 75.69799,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 373.75,
+  "kmTrack": 366.54,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 20",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.82916,
+  "lon": 75.69346,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 374.28,
+  "kmTrack": 367.06,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 13",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 2,
+   "pierHeightM": 18,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.83304,
+  "lon": 75.69107,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 374.82,
+  "kmTrack": 367.58,
+  "lengthM": 310,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 19",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.83641,
+  "lon": 75.69388,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 375.35,
+  "kmTrack": 368.1,
+  "lengthM": 110,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 12",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 4,
+   "pierHeightM": 20,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.83939,
+  "lon": 75.69759,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 375.88,
+  "kmTrack": 368.62,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 18",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.84137,
+  "lon": 75.70195,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 376.41,
+  "kmTrack": 369.15,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 17",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.84174,
+  "lon": 75.70675,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 376.95,
+  "kmTrack": 369.67,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 11",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 26,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.84578,
+  "lon": 75.70846,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 377.48,
+  "kmTrack": 370.19,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 16",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.85044,
+  "lon": 75.70928,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 378.01,
+  "kmTrack": 370.71,
+  "lengthM": 60,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 10",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 2,
+   "pierHeightM": 21,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 12.86,
+  "lon": 75.7,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 378.42,
+  "kmTrack": 371.11,
+  "lengthM": 16000,
+  "side": -1,
+  "offsetM": 3270,
+  "name": "Ghat wall north of Yedakumeri",
+  "params": {
+   "height": 780,
+   "radius": 4200,
+   "rock": "granite",
+   "shape": "ridge"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8548,
+  "lon": 75.71106,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 378.55,
+  "kmTrack": 371.23,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 15",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8579,
+  "lon": 75.7147,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 379.08,
+  "kmTrack": 371.76,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 14",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.86059,
+  "lon": 75.71847,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 379.61,
+  "kmTrack": 372.28,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 9",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 19,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.86163,
+  "lon": 75.72295,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 380.14,
+  "kmTrack": 372.8,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 13",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.86529,
+  "lon": 75.72603,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 380.68,
+  "kmTrack": 373.32,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 8",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 31,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.86986,
+  "lon": 75.72679,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 381.21,
+  "kmTrack": 373.85,
+  "lengthM": 70,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 12",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8744,
+  "lon": 75.72726,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 381.74,
+  "kmTrack": 374.37,
+  "lengthM": 310,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 11",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.87863,
+  "lon": 75.72824,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 382.27,
+  "kmTrack": 374.89,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 7",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 16,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.88269,
+  "lon": 75.73067,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 382.81,
+  "kmTrack": 375.41,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 10",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.8872,
+  "lon": 75.73153,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 383.34,
+  "kmTrack": 375.93,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 6",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 38,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.89163,
+  "lon": 75.7317,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 383.87,
+  "kmTrack": 376.46,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 9",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.8961,
+  "lon": 75.73259,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 384.41,
+  "kmTrack": 376.98,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 8",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "road",
+  "lat": 12.89687,
+  "lon": 75.73329,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 384.52,
+  "kmTrack": 377.09,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 75 crossing",
+  "params": {
+   "ref": "NH 75",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.90027,
+  "lon": 75.73457,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 384.94,
+  "kmTrack": 377.5,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 5",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 17,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.90501,
+  "lon": 75.73469,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 385.47,
+  "kmTrack": 378.02,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 7",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.90972,
+  "lon": 75.73519,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 386.0,
+  "kmTrack": 378.54,
+  "lengthM": 80,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 4",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 3,
+   "pierHeightM": 30,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.91418,
+  "lon": 75.73612,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 386.54,
+  "kmTrack": 379.07,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 6",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.91828,
+  "lon": 75.73849,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 387.07,
+  "kmTrack": 379.59,
+  "lengthM": 380,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 5",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.92112,
+  "lon": 75.74238,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 387.6,
+  "kmTrack": 380.11,
+  "lengthM": 150,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 3",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 5,
+   "pierHeightM": 32,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.92388,
+  "lon": 75.74633,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 388.14,
+  "kmTrack": 380.63,
+  "lengthM": 240,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 4",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 12.917,
+  "lon": 75.757,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 388.27,
+  "kmTrack": 380.77,
+  "lengthM": 150,
+  "side": 1,
+  "offsetM": 1369,
+  "name": "Manjarabad Fort",
+  "params": {
+   "asset": "lm_deccan",
+   "node": "fort_hill"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Sakleshpur"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.92801,
+  "lon": 75.74851,
+  "nearStation": "DOGL",
+  "kmFromOrigin": 388.67,
+  "kmTrack": 381.16,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 2",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 21,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.9321,
+  "lon": 75.7508,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 389.2,
+  "kmTrack": 381.68,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 3",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.93592,
+  "lon": 75.75342,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 389.73,
+  "kmTrack": 382.2,
+  "lengthM": 190,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 2",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.93974,
+  "lon": 75.75555,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 390.27,
+  "kmTrack": 382.72,
+  "lengthM": 40,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat bridge 1",
+  "params": {
+   "kind": "girder",
+   "spanM": 30.5,
+   "spans": 1,
+   "pierHeightM": 14,
+   "viaduct": 1
+  },
+  "approx": true,
+  "source": "one of the bridges of this ghat (226 per https://pib.gov.in/PressReleasePage.aspx?PRID=2209922, about 109 per https://en.wikipedia.org/wiki/Green_Route); place, length and height estimated"
+ },
+ {
+  "type": "tunnel",
+  "lat": 12.94041,
+  "lon": 75.76036,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 390.8,
+  "kmTrack": 383.24,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur ghat tunnel 1",
+  "params": {
+   "asset": "lm_tunnels",
+   "node": "portal_masonry_single",
+   "tracks": 1
+  },
+  "approx": true,
+  "source": "one of the 57 tunnels of this ghat, https://pib.gov.in/PressReleasePage.aspx?PRID=2209922; place and length estimated"
+ },
+ {
+  "type": "town",
+  "lat": 12.94545,
+  "lon": 75.7786,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 392.97,
+  "kmTrack": 385.37,
+  "lengthM": 2334,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Sakleshpur",
+  "params": {
+   "pop": 23352,
+   "year": 2011,
+   "popChecked": 1
+  },
+  "approx": false,
+  "source": "https://en.wikipedia.org/wiki/Sakleshpur"
+ },
+ {
+  "type": "river",
+  "lat": 12.95684,
+  "lon": 75.78722,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 394.65,
+  "kmTrack": 387.02,
+  "lengthM": 160,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Hemavathi at Sakleshpur",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.95684,
+  "lon": 75.78722,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 394.65,
+  "kmTrack": 387.02,
+  "lengthM": 160,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Hemavathi at Sakleshpur bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 10,
+   "river": "Hemavathi at Sakleshpur",
+   "spanM": 30.5,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 12.96511,
+  "lon": 75.85614,
+  "nearStation": "SKLR",
+  "kmFromOrigin": 403.98,
+  "kmTrack": 396.2,
+  "lengthM": 9000,
+  "side": -1,
+  "offsetM": 80,
+  "name": "Coffee estates",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "river",
+  "lat": 12.9929,
+  "lon": 76.08466,
+  "nearStation": "HAS",
+  "kmFromOrigin": 431.36,
+  "kmTrack": 423.12,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Yagachi",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.9929,
+  "lon": 76.08466,
+  "nearStation": "HAS",
+  "kmFromOrigin": 431.36,
+  "kmTrack": 423.12,
+  "lengthM": 90,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Yagachi bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 7,
+   "river": "Yagachi",
+   "spanM": 18.3,
+   "spans": 5,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 12.99911,
+  "lon": 76.10147,
+  "nearStation": "HAS",
+  "kmFromOrigin": 433.36,
+  "kmTrack": 425.08,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 373 crossing",
+  "params": {
+   "ref": "NH 373",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 13.00284,
+  "lon": 76.11605,
+  "nearStation": "HAS",
+  "kmFromOrigin": 435.0,
+  "kmTrack": 426.7,
+  "lengthM": 900,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Hassan junction",
+  "params": {
+   "branches": "Mysuru, Arsikere"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 13.00294,
+  "lon": 76.11643,
+  "nearStation": "HAS",
+  "kmFromOrigin": 435.04,
+  "kmTrack": 426.74,
+  "lengthM": 5268,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Hassan",
+  "params": {
+   "pop": 155006,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 13.00067,
+  "lon": 76.13263,
+  "nearStation": "HAS",
+  "kmFromOrigin": 436.97,
+  "kmTrack": 428.63,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 75 crossing",
+  "params": {
+   "ref": "NH 75",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "town",
+  "lat": 12.89624,
+  "lon": 76.38722,
+  "nearStation": "CNPA",
+  "kmFromOrigin": 468.02,
+  "kmTrack": 459.02,
+  "lengthM": 2956,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Channarayapatna",
+  "params": {
+   "pop": 40440,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "landmark",
+  "lat": 12.854,
+  "lon": 76.484,
+  "nearStation": "SBGA",
+  "kmFromOrigin": 479.59,
+  "kmTrack": 470.46,
+  "lengthM": 60,
+  "side": 1,
+  "offsetM": 1646,
+  "name": "Vindhyagiri with Gommateshwara",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Shravanabelagola"
+ },
+ {
+  "type": "hill",
+  "lat": 12.854,
+  "lon": 76.486,
+  "nearStation": "SBGA",
+  "kmFromOrigin": 479.81,
+  "kmTrack": 470.68,
+  "lengthM": 900,
+  "side": 1,
+  "offsetM": 1612,
+  "name": "Vindhyagiri",
+  "params": {
+   "height": 140,
+   "radius": 420,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "https://en.wikipedia.org/wiki/Shravanabelagola; height estimated"
+ },
+ {
+  "type": "hill",
+  "lat": 12.861,
+  "lon": 76.488,
+  "nearStation": "SBGA",
+  "kmFromOrigin": 479.89,
+  "kmTrack": 470.75,
+  "lengthM": 900,
+  "side": 1,
+  "offsetM": 810,
+  "name": "Chandragiri of Shravanabelagola",
+  "params": {
+   "height": 60,
+   "radius": 380,
+   "rock": "granite"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated; height and width estimated"
+ },
+ {
+  "type": "road",
+  "lat": 12.96344,
+  "lon": 76.65959,
+  "nearStation": "SBGA",
+  "kmFromOrigin": 502.91,
+  "kmTrack": 493.52,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 75 crossing",
+  "params": {
+   "ref": "NH 75",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "road",
+  "lat": 12.9693,
+  "lon": 76.75704,
+  "nearStation": "KIGL",
+  "kmFromOrigin": 514.28,
+  "kmTrack": 504.76,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 150A crossing",
+  "params": {
+   "ref": "NH 150A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "river",
+  "lat": 12.96979,
+  "lon": 76.77212,
+  "nearStation": "KIGL",
+  "kmFromOrigin": 515.91,
+  "kmTrack": 506.38,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Shimsha",
+  "params": {},
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "bridge",
+  "lat": 12.96979,
+  "lon": 76.77212,
+  "nearStation": "KIGL",
+  "kmFromOrigin": 515.91,
+  "kmTrack": 506.38,
+  "lengthM": 120,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Shimsha bridge",
+  "params": {
+   "kind": "girder",
+   "pierHeightM": 8,
+   "river": "Shimsha",
+   "spanM": 30.5,
+   "spans": 4,
+   "spansEstimated": 1
+  },
+  "approx": true,
+  "source": "crossing between these stations from general geography; place and bridge size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 12.96466,
+  "lon": 76.78342,
+  "nearStation": "KIGL",
+  "kmFromOrigin": 517.38,
+  "kmTrack": 507.82,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 75 crossing",
+  "params": {
+   "ref": "NH 75",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "road",
+  "lat": 13.00218,
+  "lon": 76.95905,
+  "nearStation": "KIGL",
+  "kmFromOrigin": 537.31,
+  "kmTrack": 527.53,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 75 crossing",
+  "params": {
+   "ref": "NH 75",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "town",
+  "lat": 13.01804,
+  "lon": 77.0296,
+  "nearStation": "KIGL",
+  "kmFromOrigin": 545.31,
+  "kmTrack": 535.44,
+  "lengthM": 2749,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Kunigal",
+  "params": {
+   "pop": 34155,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "road",
+  "lat": 13.0713,
+  "lon": 77.27004,
+  "nearStation": "SDVL",
+  "kmFromOrigin": 573.28,
+  "kmTrack": 563.1,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 948A crossing",
+  "params": {
+   "ref": "NH 948A",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "road",
+  "lat": 13.10208,
+  "lon": 77.38235,
+  "nearStation": "SDVL",
+  "kmFromOrigin": 586.85,
+  "kmTrack": 576.51,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 48 crossing",
+  "params": {
+   "ref": "NH 48",
+   "lanes": 4,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "landmark",
+  "lat": 13.04472,
+  "lon": 77.53164,
+  "nearStation": "YPR",
+  "kmFromOrigin": 606.88,
+  "kmTrack": 596.32,
+  "lengthM": 2000,
+  "side": 1,
+  "offsetM": 700,
+  "name": "Peenya works",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "road",
+  "lat": 13.0393,
+  "lon": 77.54301,
+  "nearStation": "YPR",
+  "kmFromOrigin": 608.06,
+  "kmTrack": 597.48,
+  "lengthM": 24,
+  "side": 0,
+  "offsetM": 0,
+  "name": "NH 75 crossing",
+  "params": {
+   "ref": "NH 75",
+   "lanes": 2,
+   "crossing": "overbridge"
+  },
+  "approx": true,
+  "source": "https://github.com/datta07/INDIAN-SHAPEFILES (INDIA_NATIONAL_HIGHWAY.geojson, MIT) crossed with the rail alignment; bridge type and lanes estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 13.02394,
+  "lon": 77.55133,
+  "nearStation": "YPR",
+  "kmFromOrigin": 610.0,
+  "kmTrack": 599.4,
+  "lengthM": 1000,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Yesvantpur junction",
+  "params": {
+   "branches": "Tumakuru, Hassan, Yelahanka"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ },
+ {
+  "type": "town",
+  "lat": 13.0238,
+  "lon": 77.55141,
+  "nearStation": "YPR",
+  "kmFromOrigin": 610.02,
+  "kmTrack": 599.42,
+  "lengthM": 18000,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bengaluru",
+  "params": {
+   "pop": 8443675,
+   "year": 2011
+  },
+  "approx": true,
+  "source": "Census of India 2011 figure from general knowledge, not checked again"
+ },
+ {
+  "type": "landmark",
+  "lat": 12.9797,
+  "lon": 77.5907,
+  "nearStation": "SBC",
+  "kmFromOrigin": 614.21,
+  "kmTrack": 604.2,
+  "lengthM": 200,
+  "side": -1,
+  "offsetM": 2330,
+  "name": "Vidhana Soudha",
+  "params": {
+   "note": "no model used"
+  },
+  "approx": true,
+  "source": "place from general geography on the open station coordinates; size estimated"
+ },
+ {
+  "type": "junction",
+  "lat": 12.9774,
+  "lon": 77.56762,
+  "nearStation": "SBC",
+  "kmFromOrigin": 615.0,
+  "kmTrack": 605.1,
+  "lengthM": 900,
+  "side": 0,
+  "offsetM": 0,
+  "name": "Bengaluru City junction",
+  "params": {
+   "branches": "Mysuru, Salem"
+  },
+  "approx": true,
+  "source": "general rail map knowledge"
+ }
+]

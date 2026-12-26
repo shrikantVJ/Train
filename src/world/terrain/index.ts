@@ -10,7 +10,9 @@
  *   parcelAt (./fields), bodies (./waterShape), FORMATION_DROP / CENTRE (./heightField)
  */
 import * as THREE from 'three';
-import type { Ctx, System } from '../../core/contracts';
+import { riding } from '../../assets/turn';
+import type { Ctx, RouteTrack, System } from '../../core/contracts';
+import type { LandId } from '../biomes';
 import { clamp } from '../../core/rng';
 import { setFieldContext } from './fields';
 import { CENTRE, FORMATION_DROP, HeightField, RIBBON_W, newSample, type Sample } from './heightField';
@@ -22,6 +24,10 @@ export { parcelAt } from './fields'; export { bodies } from './waterShape'; expo
 
 let field: HeightField | null = null; const shared = newSample();
 export const groundAt = (x: number, z: number, hintS: number, out: Sample = shared): Sample => (field ? field.sample(x, z, hintS, out) : out);
+/** For tests and tools: answer groundAt and landAt from this field without starting the system. */
+export const useField = (f: HeightField | null) => { field = f; };
+/** The land at a chainage, finer than the route's own biomes: a, b and how far a has turned into b. */
+export const landAt = (s: number, track: RouteTrack): { a: LandId; b: LandId; mix: number } => (field ? field.landAt(s) : track.biomeAt(s));
 export const fieldMaskAt = (x: number, z: number, hintS: number): number => (field ? field.sample(x, z, hintS, shared).field : 0);
 export const pondsNear = (x: number, z: number, r: number, hintS: number): WaterBody[] => (field ? field.pondsNear(x, z, r, hintS) : []);
 
@@ -114,7 +120,7 @@ export function createTerrainSystem(): System {
 
   // ---------- queries ----------
   /** Building time this frame. It follows the clock, not the frame count, so slow phones fill the land as fast as quick ones; after a jump the first pictures wait a little for ground. */
-  function share(): number { const now = performance.now(), gap = Math.min(900, now - last); last = now; return hole ? clamp(gap * 0.5, 24, 260) : clamp(gap * (jobs.length > 60 ? 0.24 : 0.12), jobs.length > 120 ? 9 : 2.6, 160); }
+  function share(): number { const now = performance.now(), gap = Math.min(900, now - last); last = now; if (riding()) return Math.min(hole ? 14 : 8, Math.max(2.6, gap * (jobs.length > 60 ? 0.24 : 0.12))); return hole ? clamp(gap * 0.5, 24, 260) : clamp(gap * (jobs.length > 60 ? 0.24 : 0.12), jobs.length > 120 ? 9 : 2.6, 160); }
 
   const loc = { s: 0, d: 0 };
   /** Height of the drawn triangles: the ribbon's own grid near the line, the finest tile next, the pure function beyond. */

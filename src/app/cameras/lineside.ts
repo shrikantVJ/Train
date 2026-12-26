@@ -8,6 +8,8 @@ import type { Pose, Rig, RigFrame } from './types';
 const A: Pt = { x: 0, y: 0, z: 0 }, B: Pt = { x: 0, y: 0, z: 0 }, C: Pt = { x: 0, y: 0, z: 0 }, D = new THREE.Vector3();
 interface Spot { s: number; d: number; x: number; y: number; z: number; score: number; still: boolean; /** still shots: where along the train to look, metres from nose */ look: number; fov: number; over: boolean }
 
+/** How far short of a mast to stand so that no mast crosses the picture: the last one is then 30 m or more up the line and looks thin, the next stays outside the view while we watch the coaches run away. */
+export const shortOfMast = (d: number) => clamp((d < 0 ? -d - 3.1 : d - 8.4) * 4.7, 7, 24);
 /** A photographer by the line: finds a place ahead, lets the train thunder past, moves on. */
 export class TracksideRig implements Rig {
   readonly mode = 'trackside'; readonly inside = false; readonly fixed = true; private spot: Spot | null = null; private lastSide = 1; private n = 0; private t = 0; private passed = 0; private want = false; private look = new Look(16, 70); private zoom = 1; private tz = 1; private yaw = new Spring(0, 7); private pitch = new Spring(0, 5); private fov = new Spring(50, 3); private fresh = true; private slow = 0;
@@ -25,7 +27,7 @@ export class TracksideRig implements Rig {
   }
   private pick(f: RigFrame) {
     const { ctx } = f, v = ctx.speed, head = ctx.visualS, L = trainLength(ctx); this.n++; this.want = false; this.t = this.passed = this.slow = 0; this.fresh = true; this.zoom = this.tz = 1; this.look.set(0, 0, 50); let best: Spot | null = null; const r = (k: number) => hash2(this.n * 31 + k, Math.round(head / 50));
-    if (v > 2.5) for (let i = 0; i < 16; i++) { const s0 = head + v * lerp(3, 7.5, i / 15) + 25, s = Math.round(s0 / 54) * 54 + 4 + r(i + 70) * 5; /* just past a mast, so the next one up the line is far enough to look thin */ for (const side of [-1, 1] as const) { const over = featureAt(ctx, 'bridge', s, 0) > 0.99, d = side < 0 ? -(over ? lerp(11, 20, r(i)) : lerp(4.9, 7.6, r(i) ** 1.5)) : over ? lerp(16, 24, r(i)) : lerp(10.2, 12.5, r(i + 40)), up = lerp(0.75, 1.75, r(i + 9)), q = this.score(ctx, s, side, d, up); if (!best || q > best.score) { this.place(ctx, s, d, up, C); if (over) ctx.track.at(s, d, lerp(-1.2, 3, r(i + 3)), C); best = { s, d, ...C, score: q, still: false, look: 0, fov: 50, over }; } } }
+    if (v > 2.5) for (let i = 0; i < 16; i++) { const s0 = head + v * lerp(3, 7.5, i / 15) + 25, m = Math.round(s0 / 54) * 54; for (const side of [-1, 1] as const) { const over = featureAt(ctx, 'bridge', m - 8, 0) > 0.99, d = side < 0 ? -(over ? lerp(11, 20, r(i)) : lerp(4.9, 7.6, r(i) ** 1.5)) : over ? lerp(16, 24, r(i)) : lerp(10.2, 12.5, r(i + 40)), up = lerp(0.75, 1.75, r(i + 9)), s = m - shortOfMast(d) - r(i + 70) * 3, q = this.score(ctx, s, side, d, up); if (!best || q > best.score) { this.place(ctx, s, d, up, C); if (over) ctx.track.at(s, d, lerp(-1.2, 3, r(i + 3)), C); best = { s, d, ...C, score: q, still: false, look: 0, fov: 50, over }; } } }
     if (!best || best.score < -10) best = v > 4 ? this.between(f) : this.standing(f, L); this.lastSide = Math.sign(best.d); this.spot = best;
   }
   /** Fast, but walls or platforms on both sides: crouch between the two lines and let it come past at arm's length. */

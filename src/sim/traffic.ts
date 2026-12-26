@@ -6,7 +6,7 @@
 import type { Coach, CoachKind, RouteData, RouteTrack } from '../core/contracts';
 import { clamp, hash2, noise2, smooth } from '../core/rng';
 import { meetPlace, shownMeets } from './meets';
-import { COACH_LENGTH, LOCO_LENGTH } from './stops';
+import { rakeLength } from './stops';
 
 export type TrafficKind = 'superfast' | 'express' | 'passenger' | 'light';
 export interface TrafficTrain {
@@ -25,9 +25,9 @@ const coach = (kind: CoachKind, asset: string, label = ''): Coach => ({ label, k
 const L = coach('loco', 'wap7'), G = coach('general', 'lhb_general'), S = coach('sleeper', 'lhb_sleeper'), B = coach('ac3', 'lhb_ac3'), A = coach('ac2', 'lhb_ac2'), E = coach('eog', 'lhb_eog');
 const KINDS: { kind: TrafficKind; share: number; livery: string; coaches: Coach[] }[] = [
   { kind: 'express', share: 0.38, livery: 'lhb_red', coaches: [L, E, G, ...many(7, S), ...many(5, B), ...many(2, A), G, E] }, { kind: 'superfast', share: 0.3, livery: 'lhb_red', coaches: [L, E, ...many(4, S), ...many(10, B), ...many(3, A), E] },
-  { kind: 'passenger', share: 0.24, livery: 'icf_blue', coaches: [L, ...many(12, G)] }, { kind: 'light', share: 0.08, livery: 'lhb_red', coaches: [L] },
+  { kind: 'passenger', share: 0.24, livery: 'icf_blue', coaches: [L, ...many(12, coach('general', 'icf_general'))] }, { kind: 'light', share: 0.08, livery: 'lhb_red', coaches: [L] },
 ];
-const lengthOf = (c: Coach[]) => c.reduce((l, x) => l + (x.kind === 'loco' ? LOCO_LENGTH : COACH_LENGTH), 0), LENGTHS = KINDS.map((k) => lengthOf(k.coaches));
+const LENGTHS = KINDS.map((k) => rakeLength(k.coaches));
 
 export function createTraffic(route: RouteData, track: RouteTrack): Traffic {
   const n = Math.max(2, Math.ceil(track.length / CELL) + 1), W = new Float64Array(n), V = new Float64Array(n), R = track.length, seed = [...route.trainNo].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, SEED);

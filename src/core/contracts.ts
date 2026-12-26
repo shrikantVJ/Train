@@ -104,7 +104,7 @@ export interface AssetLibrary {
   load(id: string, maxLod?: number): Promise<AssetHandle>;
   /** named child of a kit file, with its own LODs */
   part(id: string, node: string): Promise<AssetHandle>;
-  texture(id: string, opts?: { srgb?: boolean; repeat?: boolean }): Promise<THREE.Texture>;
+  texture(id: string, opts?: { srgb?: boolean; repeat?: boolean; /** plain pixels to copy from; not meant to be drawn */ read?: boolean }): Promise<THREE.Texture>;
   json<T>(id: string): Promise<T>;
 }
 export interface Uniforms { uTime: { value: number }; uWind: { value: THREE.Vector2 }; uNight: { value: number }; uLamp: { value: number }; uSkyTint: { value: THREE.Color }; uSunDir: { value: THREE.Vector3 }; uWet: { value: number } }

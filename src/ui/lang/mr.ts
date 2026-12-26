@@ -31,6 +31,7 @@ export const mr: Table = {
   'Test the sound': 'आवाज तपासा',
   'Turn the alarm off': 'अलार्म बंद करा',
   'Locomotive': 'इंजिन',
+  'Driving car, cab at the end': 'ड्रायव्हिंग डबा, टोकाला चालक केबिन',
   'Power, luggage and guard': 'वीज, सामान आणि गार्ड',
   'General, no reservation': 'जनरल, आरक्षण नाही',
   'Sleeper': 'स्लीपर',

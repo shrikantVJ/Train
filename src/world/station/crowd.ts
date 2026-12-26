@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { AssetHandle, Ctx } from '../../core/contracts';
 import { patchBaked } from '../../assets/bakedLight';
+import { turn } from '../../assets/turn';
 import { Batch, BATCH_GLSL } from './batch';
 import type { Placed, PoolGroup } from './pool';
 
@@ -19,14 +20,14 @@ export class Crowd {
   constructor(private ctx: Ctx, private root: THREE.Object3D) { this.feet = this.shade(); }
   has(n: string) { return this.kinds.has(n); }
   /** Build from the loaded models. Call once, when all of them are here. */
-  build(list: Map<string, AssetHandle>) {
+  async build(list: Map<string, AssetHandle>): Promise<void> {
     if (this.body || !list.size) return; const layers = new Map<string, number>(), pics: { img: CanvasImageSource; paint: boolean }[] = [], layerOf = (m: THREE.MeshStandardMaterial) => { const key = m.name; let l = layers.get(key); if (l === undefined) { l = pics.length; layers.set(key, l); pics.push({ img: (m.map?.image ?? blank(m.color)) as CanvasImageSource, paint: m.name === 'life_paint' }); } return l; };
     // The palette must be layer 0: the shader reads it without filtering.
     for (const h of list.values()) h.lods[0].traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.name === 'life_paint') layerOf(m); });
     const flat = (root: THREE.Object3D, name: string): THREE.BufferGeometry | null => { const l: THREE.BufferGeometry[] = []; root.updateMatrixWorld(true); root.traverse((o) => { const me = o as THREE.Mesh; if (!me.isMesh) return; const s = me.geometry, n = s.getAttribute('position').count, g = new THREE.BufferGeometry(), m = me.material as THREE.MeshStandardMaterial; for (const [k, w] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 4]] as const) { const a = s.getAttribute(k), f = new Float32Array(n * w); for (let i = 0; i < n; i++) for (let j = 0; j < w; j++) f[i * w + j] = a && j < a.itemSize ? a.getComponent(i, j) : k === 'color' && j === 3 ? 1 : 0; g.setAttribute(k, new THREE.BufferAttribute(f, w)); } g.setIndex(s.index ? new THREE.BufferAttribute(new Uint32Array(s.index.array), 1) : new THREE.BufferAttribute(Uint32Array.from({ length: n }, (_, i) => i), 1)); g.applyMatrix4(me.matrixWorld);
         const L = layerOf(m), fixed = /news|^hide|^crow|^pigeon/.test(m.name) ? 1 : 0, y = new Float32Array(n * 2).map((_, i) => (i % 2 ? fixed : L)); g.setAttribute('aLayer', new THREE.BufferAttribute(y, 2)); l.push(g); }); if (!l.length) return null; const g = l.length > 1 ? mergeGeometries(l)! : l[0]; limbs(g, name); return g; };
-    const near: [string, THREE.BufferGeometry, THREE.BufferGeometry][] = []; for (const [n, h] of list) { const a = flat(h.lods[0], n), b = h.lods.length > 1 ? flat(h.lods[h.lods.length - 1], n) : a; if (a && b) near.push([n, a, b]); }
-    this.cloth = arrayOf(pics); this.root.userData.cloth = this.cloth.image.data; const mat = this.material(); this.mats.push(mat); const body = (this.body = new Batch('people', mat, this.root, this.ctx.quality.shadows)); let row = 0;
+    const near: [string, THREE.BufferGeometry, THREE.BufferGeometry][] = []; for (const [n, h] of list) { await turn(); const a = flat(h.lods[0], n), b = h.lods.length > 1 ? flat(h.lods[h.lods.length - 1], n) : a; if (a && b) near.push([n, a, b]); }
+    await turn(); if (this.gone) return; this.cloth = arrayOf(pics); this.root.userData.cloth = this.cloth.image.data; { const t = this.cloth; t.onUpdate = () => { delete this.root.userData.cloth; (t.image as { data: unknown }).data = null; (t as unknown as { onUpdate: null }).onUpdate = null; }; } /* 5 MB that nobody reads again */ const mat = this.material(); this.mats.push(mat); const body = (this.body = new Batch('people', mat, this.root, this.ctx.quality.shadows)); let row = 0;
     for (const [name, a, b] of near) { b.computeBoundingBox(); const q = b.boundingBox!, w = Math.max(Math.hypot(q.max.x, q.max.z), Math.hypot(q.min.x, q.min.z), Math.hypot(q.max.x, q.min.z), Math.hypot(q.min.x, q.max.z)) + 0.02, h = Math.max(q.max.y + 0.03, w * 4), k: Kind = { name, near: body.shape(a), mid: body.shape(b), row: row++, h, w: h / 4, ground: q.max.y < 0.5 }; this.kinds.set(name, k); this.lastGeo.push({ k, g: b }); }
     this.bakeCards(); this.makeCards();
   }
@@ -77,12 +78,13 @@ export class Crowd {
         if (dist < 70 && !k.ground && f < this.cap) { const o = f * 16, w = /family|floor|squat|sit_b/.test(name) ? 1.15 : /crow|pigeon/.test(name) ? 0.22 : /dog/.test(name) ? 0.8 : 0.74; fm.fill(0, o, o + 16); fm[o] = w * s; fm[o + 5] = 1; fm[o + 10] = w * s; fm[o + 12] = x; fm[o + 13] = y - (p.lift ?? 0) + 0.012; fm[o + 14] = z; fm[o + 15] = 1; f++; } } } }
     B.end(); C.count = n; C.visible = n > 0; this.feet.count = f; this.feet.visible = f > 0; for (const [a, c] of [[C.instanceMatrix, n], [this.aInfo, n], [this.aLight, n], [this.feet.instanceMatrix, f]] as const) if (c) { a.clearUpdateRanges(); a.addUpdateRange(0, c * a.itemSize); a.needsUpdate = true; } this.tris = B.tris + n * 2 + f * 2;
   }
-  dispose() { this.body?.dispose(); this.cards?.removeFromParent(); this.cards?.dispose(); this.feet.removeFromParent(); this.feet.dispose(); this.atlas?.dispose(); this.cloth?.dispose(); for (const m of this.mats) m.dispose(); this.body = this.cards = null; this.kinds.clear(); }
+  private gone = false;
+  dispose() { this.gone = true; this.body?.dispose(); this.cards?.removeFromParent(); this.cards?.dispose(); this.feet.removeFromParent(); this.feet.dispose(); this.atlas?.dispose(); this.cloth?.dispose(); for (const m of this.mats) m.dispose(); this.body = this.cards = null; this.kinds.clear(); }
 }
 
 /** Every person's clothes take their own hue and depth; greys and whites stay as they are because turning them changes nothing. */
 const HUE = 'vec3 dye(vec3 r, float h) { float a = h * 6.2832, c = cos(a); vec3 k = vec3(0.57735); r = r * c + cross(k, r) * sin(a) + k * dot(k, r) * (1.0 - c); float g = dot(r, vec3(0.3,0.6,0.1)); return clamp(mix(vec3(g), r, 0.62 + 0.4 * fract(h * 5.7)), 0.012, 0.86) * mix(0.55, 1.18, fract(h * 7.3)); }';
-const LAMP = '{ vec3 wn = inverseTransformDirection(normal, viewMatrix); float w = 0.30 + 0.70 * smoothstep(-0.9, 0.9, wn.y + 0.3 * dot(normal, normalize(vViewPosition))); reflectedLight.indirectDiffuse *= vIL.a; reflectedLight.indirectSpecular *= mix(vIL.a, 1.0, 0.2); reflectedLight.indirectDiffuse += vIL.rgb * uStnLamp * w * diffuseColor.rgb; }';
+const LAMP = '{ vec3 wn = inverseTransformDirection(normal, viewMatrix); float w = 0.30 + 0.70 * smoothstep(-0.9, 0.9, wn.y + 0.3 * dot(normal, normalize(vViewPosition))); reflectedLight.indirectDiffuse *= vIL.a; reflectedLight.indirectSpecular *= mix(vIL.a, 1.0, 0.2); reflectedLight.indirectDiffuse += vIL.rgb * uStnLamp * w * 0.42 * diffuseColor.rgb; }';
 function blank(c: THREE.Color): HTMLCanvasElement { const q = document.createElement('canvas'); q.width = q.height = 4; const g = q.getContext('2d')!; g.fillStyle = `#${c.getHexString()}`; g.fillRect(0, 0, 4, 4); return q; }
 /** All prints in one array texture. The palette comes first and is never filtered between its cells. */
 function arrayOf(pics: { img: CanvasImageSource; paint: boolean }[]): THREE.DataArrayTexture {

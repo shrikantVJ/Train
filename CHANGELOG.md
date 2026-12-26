@@ -4,6 +4,13 @@ Newest first. Dates are in Indian time.
 
 ## 26 December 2026
 
+- 145 trains are now detailed from sources, up from 31.
+- Land follows the place: Kashmir valley and Pir Panjal forests, Punjab wheat, Bengal ponds, Konkan coast, wet Ghats, Araku.
+- Nights are readable: coaches, people and platforms are lit by the lamps around them.
+- Coaches have real window frames, blinds and seals. The green cast and the milky glass are gone.
+- Phones use about a third less memory, and boarding many trains in a row no longer fills it up.
+- Fixed: train missing from the outside view after a jump, wrong driver's seat in some engines, trains stopping past the platform, cards that never closed, solid white valley under the Chenab bridge.
+
 - Sky with real clouds, sun and shade, sunsets, moonlit nights and town glow. The picture adapts to light like a phone camera.
 - Stations with people, vendors, tea stalls, standing trains and lit platforms. Outside cameras avoid houses, hills and bridges.
 - Coach interiors: worn berths, window bars, tiffin, tea and fellow passengers. New chair car and suburban interiors.
@@ -18,7 +25,7 @@ Newest first. Dates are in Indian time.
 - New ground from CC0 photo scans, with plots, bunds, crop rows, ditches and hills placed from height data.
 - Villages and towns with lanes, yards, walls, washing lines and lit windows.
 - New trains: blue ICF coaches, suburban multiple units, a twin-cab diesel and chair cars.
-- 31 routes are now detailed from sources, up from 2. They include Deccan Queen, Howrah Rajdhani, Tamil Nadu Express, Karnataka Express, Punjab Mail, Mandovi Express, the Srinagar Vande Bharat and Araku.
+- 31 trains were detailed from sources in the first round. They include Deccan Queen, Howrah Rajdhani, Tamil Nadu Express, Karnataka Express, Punjab Mail, Mandovi Express, the Srinagar Vande Bharat and Araku.
 - Long bridges draw less than half as many triangles.
 
 - A ride on a phone now downloads about 40 MB in the first quarter minute instead of 85 MB. Models are stored compressed and phones start from lighter versions.

@@ -1,0 +1,142 @@
+{
+ "coaches": [
+  {
+   "label": "WAP-7",
+   "kind": "loco",
+   "asset": "wap7",
+   "real": "WAP-7 or WAP-5 of Royapuram or Erode shed",
+   "approx": true
+  },
+  {
+   "label": "PWR1",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  },
+  {
+   "label": "K1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "Anubhuti, the top class of seat; AC chair car used as stand-in",
+   "approx": true
+  },
+  {
+   "label": "E1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "E2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C1",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C2",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C3",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C4",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C5",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C6",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C7",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C8",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C9",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C10",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C11",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "C12",
+   "kind": "chair",
+   "asset": "lhb_chair",
+   "interior": "int_chair",
+   "real": "AC chair car"
+  },
+  {
+   "label": "PWR2",
+   "kind": "eog",
+   "asset": "lhb_eog",
+   "real": "generator car"
+  }
+ ],
+ "livery": "shatabdi",
+ "source": "Order from etrain.info (engine, power car, K1, E1, E2, C1 to C12, power car); ixigo lists the same seated coaches. Wikipedia: LHB coaches since 2013, one Anubhuti coach. The order on a given day can change.",
+ "approx": true,
+ "vmaxKmh": 110,
+ "coachCount": 17,
+ "reversals": [],
+ "runningDays": "every day but Thursday",
+ "days": 111,
+ "sources": [
+  "https://www.ixigo.com/trains/12008",
+  "https://etrain.info/train/12008/schedule",
+  "https://en.wikipedia.org/wiki/Chennai_Central%E2%80%93Mysore_Shatabdi_Express"
+ ]
+}

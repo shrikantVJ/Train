@@ -24,7 +24,7 @@ export function createTrackSystem(): System {
     },
     update(ctx) {
       const c = ctx.camera.position, near = ctx.track.nearest(c.x + ctx.origin.x, c.z + ctx.origin.z, ctx.visualS, 1200), f = ctx.track.frameAt(near.s), h = c.y + ctx.origin.y - f.y, jump = !(Math.abs(near.s - lastS) < 400); lastS = near.s;
-      const R = sleepers.ranges(); tu.uPaint.value = R.far * 0.92; tu.uPom.value = ctx.quality.tier === 'low' ? 0.01 : ctx.quality.tier === 'medium' ? 8 : 18;
+      const R = sleepers.ranges(Math.max(0, h)); tu.uPaint.value = R.far * 0.92; tu.uPom.value = ctx.quality.tier === 'low' ? 0.01 : ctx.quality.tier === 'medium' ? 8 : 18;
       ctx.track.at(ctx.visualS + 0.4, 0, 3.3, w); a.set(w.x - ctx.origin.x, w.y - ctx.origin.y, w.z - ctx.origin.z); ctx.track.at(ctx.visualS + 60, 0, 0.4, w); b.set(w.x - ctx.origin.x, w.y - ctx.origin.y, w.z - ctx.origin.z).sub(a).normalize(); p.copy(a).applyMatrix4(ctx.camera.matrixWorldInverse); tu.uHead.value.copy(p); tu.uHeadDir.value.copy(b).transformDirection(ctx.camera.matrixWorldInverse); tu.uHeadI.value = 0.04 + 0.96 * Math.max(ctx.env.night, ctx.env.inTunnel, ctx.env.lamps * 0.6);
       cells.update(near.s, Math.hypot(near.d, h) * 0.7, jump); sleepers.openDecks = str.kit; sleepers.update(near.s, near.d, Math.max(0, h)); ohe.update(near.s, jump);
       glows.begin(ctx.env.fogDensity); str.update(near.s, glows, ctx.origin, c); side.update(near.s, glows, c, jump); glows.end();

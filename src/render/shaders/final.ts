@@ -81,7 +81,7 @@ void main() {
   if (wet > 0.0) col = mix(col, glow, 0.15 * wet);
 #endif
 #ifdef USE_SHAFTS
-  col += uShaftColor * textureLod(tShafts, uv, 0.0).r * uShaft;
+  if (uShaft > 0.0) { vec2 st = 1.0 / vec2(textureSize(tShafts, 0)); float sh = 0.0; for (int i = 0; i < 4; i++) sh += textureLod(tShafts, uv + vec2((i & 1) == 0 ? -st.x : st.x, (i >> 1) == 0 ? -st.y : st.y), 0.0).r; col += uShaftColor * sh * 0.25 * uShaft; } // four soft taps: the gathering pass is dithered, and its grain must not show in dark corners
 #endif
 #ifdef USE_BLOOM
   // Phone cameras expose each part of the picture a little on its own: a dim coach opens up while the bright window holds.

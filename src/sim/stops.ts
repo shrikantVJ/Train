@@ -1,12 +1,15 @@
-import type { RouteData, RouteTrack } from '../core/contracts';
+import type { Coach, RouteData, RouteTrack } from '../core/contracts';
+import { dimsOf } from '../world/train/consist';
 import { clamp, hash2 } from '../core/rng';
 import type { Limits } from './profile';
 
 const R = 6371008.8, D = Math.PI / 180;
-export const LOCO_LENGTH = 20.56, COACH_LENGTH = 24;
-export function trainLength(route: RouteData): number { let l = 0; for (const c of route.consist.coaches) l += c.kind === 'loco' ? LOCO_LENGTH : COACH_LENGTH; return l || 300; }
+/** Real length of each make (LHB 24.0 m, ICF 22.3 m, suburban 21.3 m, engines their own), the same numbers the 3D train is drawn with. */
+const lengthOf = (c: Coach) => dimsOf(c).length;
+export const rakeLength = (l: readonly Coach[]): number => l.reduce((n, c) => n + lengthOf(c), 0);
+export function trainLength(route: RouteData): number { return rakeLength(route.consist.coaches) || 300; }
 /** Distance from the front of the train to the middle of a coach, for turning a phone's position into the train's. */
-export function coachOffset(route: RouteData, index: number): number { let l = 0; const c = route.consist.coaches; for (let i = 0; i < Math.min(index, c.length); i++) l += c[i].kind === 'loco' ? LOCO_LENGTH : COACH_LENGTH; return l + COACH_LENGTH / 2; }
+export function coachOffset(route: RouteData, index: number): number { let l = 0; const c = route.consist.coaches; for (let i = 0; i < Math.min(index, c.length); i++) l += lengthOf(c[i]); return l + (c[index] ? lengthOf(c[index]) : 24) / 2; }
 
 /** Chainage of a place, searched between two chainages. `off` is the distance from the line in metres. */
 export function projectLatLon(route: RouteData, track: RouteTrack, lat: number, lon: number, from = 0, to = track.length, near?: number): { s: number; off: number } {

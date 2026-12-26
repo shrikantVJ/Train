@@ -1,4 +1,6 @@
 /** Share this moment: a picture with its place and time, and a link that opens the same train at the same spot and minute. No seat, name or ticket is ever in it. */
+import { stopS } from '../core/stations';
+import { kmScale } from './scale';
 import type { CameraMode, RouteData } from '../core/contracts';
 import { getSeat } from '../world/interior';
 import { el, istTime } from './dom';
@@ -11,7 +13,7 @@ const stamp = (ms: number) => new Date(ms + 198e5).toISOString().slice(0, 19), s
 export function momentLink(m: Moment, page: string): string { const q = new URLSearchParams({ train: m.train, t: stamp(m.ms), at: String(Math.round(m.s)), cam: m.cam }); if (m.side) q.set('side', m.side); return `${page.split(/[?#]/)[0].replace(/index\.html$/, '')}?${q.toString().replace(/%3A/g, ':')}`; }
 /** Only what a link of ours can hold; anything else is ignored. */
 export function readMoment(q: URLSearchParams): Moment | null { const train = q.get('train') ?? '', at = Number(q.get('at')), t = q.get('t') ?? '', ms = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?$/.test(t) ? Date.parse(`${t}+05:30`) : NaN, cam = q.get('cam') ?? 'seat', side = q.get('side'); if (!/^\d{5}$/.test(train) || !q.has('at') || !Number.isFinite(at) || at < 0 || !Number.isFinite(ms)) return null; return { train, ms, s: at, cam: (['seat', 'door', 'cab', 'chase', 'drone', 'trackside', 'platform', 'orbit'].includes(cam) ? cam : 'seat') as CameraMode, ...(side === 'L' || side === 'R' ? { side } : {}) }; }
-export function placeText(route: RouteData, s: number, length: number): string { const S = route.stops, km = (s / length) * S[S.length - 1].km, p = route.passing.length ? route.passing.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a)) : null; if (p) return tr(Math.abs(p.s - s) < 700 ? 'At {s}' : 'Near {s}', { s: short(p.name) }); return tr('Near {s}', { s: short(S.reduce((a, b) => (Math.abs(b.km - km) < Math.abs(a.km - km) ? b : a)).name) }); }
+export function placeText(route: RouteData, s: number, length: number): string { const S = route.stops, km = kmScale(S, S.map((q) => stopS(route, q))).km(s), p = route.passing.length ? route.passing.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a)) : null; if (p) return tr(Math.abs(p.s - s) < 700 ? 'At {s}' : 'Near {s}', { s: short(p.name) }); return tr('Near {s}', { s: short(S.reduce((a, b) => (Math.abs(b.km - km) < Math.abs(a.km - km) ? b : a)).name) }); }
 export function momentText(route: RouteData, s: number, length: number, ms: number): string[] { const S = route.stops; return [`${route.trainNo} ${tr('{a} to {b}', { a: short(S[0].name), b: short(S[S.length - 1].name) })}`, `${placeText(route, s, length)}, ${dayName(ms)}, ${istTime(ms)}`]; }
 export function here(d: UIDeps): { m: Moment; text: string[]; link: string } | null { const r = d.ride(); if (!r) return null; const c = r.ctx, side = c.cameraMode === 'seat' ? getSeat()?.side : undefined, m: Moment = { train: c.route.trainNo, ms: d.now(), s: c.visualS, cam: c.cameraMode, ...(side ? { side } : {}) }; return { m, text: momentText(c.route, m.s, c.track.length, m.ms), link: momentLink(m, location.href) }; }
 

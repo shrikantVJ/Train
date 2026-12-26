@@ -30,7 +30,7 @@ void main(){
     // a drop is a tiny lens: the world upside down, sky at its foot, a dark upper rim and one spark
     float q = dot(rn.xy, rn.xy); vec3 lens = mix(uSkyLow * 0.5, uSkyLow * 1.05 + uSkyUp * 0.2, smoothstep(0.35, -0.75, rn.y)); lens *= 1.0 - 0.45 * smoothstep(0.45, 1.0, q); float hl = smoothstep(0.3, 0.0, length(rn.xy - vec2(-0.32, 0.42))); float k = rn.z * (0.1 + 0.4 * smoothstep(0.1, 0.95, q)); col = mix(col, lens + hl * (uSkyUp + uFilm) * 0.8, k); alpha = mix(alpha, 1.0, k * 0.8); N = normalize(N + vec3(rn.x, rn.y, 0.0) * rn.z * 0.35); }
   if (uCubeMix > 0.0) {
-    N.xy += (d.rg - 0.5) * 0.006; vec3 r = reflect(V, N) + 1e-5; vec3 refl = mirror(vL, r, 1.2) * 0.62 + mirror(vL + vec3(0.0, 0.006, 0.0), r, 2.4) * 0.38;
+    N.xy += (d.rg - 0.5) * 0.006; vec3 r = reflect(V, N) + 1e-5; vec3 refl = mirror(vL, r, 0.6) * 0.7 + mirror(vL + vec3(0.0, 0.006, 0.0), r, 2.0) * 0.3;
     // your own outline: the reflected ray passes your head and shoulders
     vec3 toH = uHead - vL; float th = max(dot(toH, r), 0.0); vec3 q = vL + r * th - uHead; float head = length(q * vec3(1.0, 0.8, 1.0)), body = length(vec3(q.x, max(q.y + 0.34, 0.0), q.z) * vec3(0.55, 1.0, 1.0)); float who = max(1.0 - smoothstep(0.075, 0.125, head), 1.0 - smoothstep(0.1, 0.17, body)); who *= step(q.y, 0.2); refl = mix(refl, refl * 0.13 + uFilm * 0.012, who * 0.93);
     col += refl * R * uCubeMix * uReflect; alpha = max(alpha, R * 0.6); }

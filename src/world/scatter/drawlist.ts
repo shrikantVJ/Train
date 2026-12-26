@@ -14,7 +14,7 @@ export class DrawList {
     if (atlas) { const quad = new THREE.PlaneGeometry(2, 2), g = new THREE.InstancedBufferGeometry(); g.setIndex(quad.index); g.setAttribute('position', quad.attributes.position); g.setAttribute('normal', quad.attributes.normal); g.setAttribute('uv', quad.attributes.uv); this.extra = this.makeExtra(); this.bind(g); add(g, createImpostorMaterial(shared, this.uniforms, atlas), null, 'scatter:far'); add(g, createShadeMaterial(shared, this.uniforms), null, 'scatter:shade'); this.meshes[1].renderOrder = 1; }
     else for (const p of model!.lods[lod]) {
       const g = new THREE.InstancedBufferGeometry(); g.setIndex(p.geometry.index); for (const k in p.geometry.attributes) g.setAttribute(k, p.geometry.attributes[k]); this.bind(g);
-      const m = p.material.clone(), blades = v!.layer === 'ground' && lod > 0 && (v!.shape === 'blades'); m.userData = {}; if (v!.gain && p.leaf) m.color.multiply(new THREE.Color(...v!.gain)); patchFoliage(m, shared, this.uniforms, { leaf: p.leaf, spray: p.spray, blades }); const d = new THREE.MeshDepthMaterial(); patchFoliage(d, shared, this.uniforms, { leaf: p.leaf, spray: p.spray, blades }); add(g, m, d, `scatter:${v!.id}:${lod}`);
+      const m = p.material.clone(), blades = v!.layer === 'ground' && lod > 0 && (v!.shape === 'blades' || v!.id === 'reeds'), tuft = /^(grass|weeds|reeds)/.test(v!.id); m.userData = {}; if (v!.gain && (p.leaf || v!.asset === 'veg_clutter')) m.color.multiply(new THREE.Color(...v!.gain)); patchFoliage(m, shared, this.uniforms, { leaf: p.leaf, spray: p.spray, blades, tuft }); const d = new THREE.MeshDepthMaterial(); patchFoliage(d, shared, this.uniforms, { leaf: p.leaf, spray: p.spray, blades, tuft }); add(g, m, d, `scatter:${v!.id}:${lod}`);
     }
   }
   private makeBuffer() { const b = new THREE.InstancedInterleavedBuffer(this.data, STRIDE, 1); b.setUsage(THREE.DynamicDrawUsage); return b; }
@@ -23,7 +23,7 @@ export class DrawList {
   begin(x: number, y: number, z: number) { this.count = 0; this.anchor.x = x; this.anchor.y = y; this.anchor.z = z; }
   /** Copies one plant from a cell; ox/oy/oz is the cell origin relative to the anchor. */
   push(src: Float32Array, o: number, ox: number, oy: number, oz: number, column = -1, halfWidth = 1, height = 1) {
-    let k = this.count * STRIDE; if (k >= this.data.length) this.grow(); const d = this.data; d[k] = src[o] + ox; d[k + 1] = src[o + 1] + oy; d[k + 2] = src[o + 2] + oz; d[k + 3] = src[o + 3]; d[k + 4] = src[o + 4]; d[k + 5] = src[o + 5]; d[k + 6] = src[o + 6]; d[k + 7] = column < 0 ? src[o + 7] : column;
+    let k = this.count * STRIDE; if (k >= this.data.length) this.grow(); const d = this.data; d[k] = src[o] + ox; d[k + 1] = src[o + 1] + oy; d[k + 2] = src[o + 2] + oz; d[k + 3] = src[o + 3]; d[k + 4] = src[o + 4]; d[k + 5] = src[o + 5]; d[k + 6] = src[o + 6]; d[k + 7] = column < 0 ? src[o + 7] : column + 64 * (Math.floor(src[o + 7] / 4096) * 256 + Math.floor((src[o + 7] % 1024) / 4)); // far pictures: atlas slot and the lie of the ground in one number
     if (this.extra) { const e = this.extra.array as Float32Array; k = this.count * 2; e[k] = halfWidth; e[k + 1] = height; } this.count++;
   }
   private grow() { const old = this.data, oldExtra = this.extra; this.data = new Float32Array(old.length * 2); this.data.set(old); this.ib = this.makeBuffer(); if (oldExtra) { this.extra = this.makeExtra(); (this.extra.array as Float32Array).set(oldExtra.array as Float32Array); } for (const m of this.meshes) this.bind(m.geometry as THREE.InstancedBufferGeometry); }
@@ -33,6 +33,7 @@ export class DrawList {
   }
   fade(inA: number, inB: number, outA: number, outB: number) { this.uniforms.uFade.value.set(inA, inB, outA, outB); }
   place(o: { x: number; y: number; z: number }) { for (const m of this.meshes) m.position.set(this.anchor.x - o.x, this.anchor.y - o.y, this.anchor.z - o.z); }
-  shadows(on: boolean) { for (const m of this.meshes) m.castShadow = on; }
+  casts = false;
+  shadows(on: boolean) { this.casts = on; for (const m of this.meshes) m.castShadow = on; }
   dispose() { for (const m of this.meshes) { m.removeFromParent(); m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.customDepthMaterial?.dispose(); } }
 }

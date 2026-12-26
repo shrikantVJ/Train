@@ -31,6 +31,7 @@ export const hi: Table = {
   'Test the sound': 'आवाज़ जाँचें',
   'Turn the alarm off': 'अलार्म बंद करें',
   'Locomotive': 'इंजन',
+  'Driving car, cab at the end': 'ड्राइविंग कोच, सिरे पर चालक केबिन',
   'Power, luggage and guard': 'बिजली, सामान और गार्ड',
   'General, no reservation': 'जनरल, बिना आरक्षण',
   'Sleeper': 'स्लीपर',
